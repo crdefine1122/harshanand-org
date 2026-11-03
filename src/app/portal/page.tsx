@@ -878,22 +878,22 @@ export default function UserPortalPage() {
                 <span>{language === "kn" ? "ಪರಿಹಾರ ಪ್ರಕ್ರಿಯೆ ಪ್ರಗತಿ" : "Resolution Progress"}</span>
                 <span className="text-blue-600 uppercase font-black">
                   {concern.status === "resolved"
-                    ? "Resolved / ಮುಕ್ತಾಯ"
+                    ? "Resolution Recorded / ಪರಿಹಾರ ದಾಖಲಿಸಲಾಗಿದೆ"
                     : concern.status === "in_progress"
-                      ? "Action In Progress / ಪ್ರಗತಿಯಲ್ಲಿದೆ"
+                      ? "Action Required / ಕ್ರಮ ಅಗತ್ಯ"
                       : concern.status === "under_review"
-                        ? "Under Review / ಪರಿಶೀಲನೆ"
-                        : "Submitted / ಸ್ವೀಕರಿಸಲಾಗಿದೆ"}
+                        ? "Under Review / ಪರಿಶೀಲನೆಯಲ್ಲಿದೆ"
+                        : "Received / ಸ್ವೀಕರಿಸಲಾಗಿದೆ"}
                 </span>
               </div>
 
-              {/* Progress Steps Visual */}
+              {/* Progress Steps Visual (Exact from Harsha S Guttedar.docx Page 4) */}
               <div className="grid grid-cols-4 gap-1 sm:gap-2">
                 {[
-                  { key: "submitted", labelKn: "ಸ್ವೀಕರಿಸಲಾಗಿದೆ", labelEn: "Submitted" },
-                  { key: "under_review", labelKn: "ಪರಿಶೀಲನೆ", labelEn: "Under Review" },
-                  { key: "in_progress", labelKn: "ಕಾಮಗಾರಿ ಪ್ರಗತಿ", labelEn: "In Progress" },
-                  { key: "resolved", labelKn: "ಪರಿಹರಿಸಲಾಗಿದೆ", labelEn: "Resolved" },
+                  { key: "submitted", labelKn: "ಸ್ವೀಕರಿಸಲಾಗಿದೆ", labelEn: "Received" },
+                  { key: "under_review", labelKn: "ಪರಿಶೀಲನೆಯಲ್ಲಿದೆ", labelEn: "Under Review" },
+                  { key: "in_progress", labelKn: "ಕ್ರಮ ಅಗತ್ಯ", labelEn: "Action Required" },
+                  { key: "resolved", labelKn: "ಪರಿಹಾರ ದಾಖಲಿಸಲಾಗಿದೆ", labelEn: "Resolution Recorded" },
                 ].map((step, idx) => {
                   const isDone = currentStepIdx >= idx;
                   const isCurrent = currentStepIdx === idx;
@@ -1330,7 +1330,7 @@ export default function UserPortalPage() {
                   title={citizenDisplayName}
                 >
                   <img
-                    src="/images/hero.jpg"
+                    src="/images/portrait-harshanand.jpg"
                     alt="Profile Avatar"
                     className="w-full h-full rounded-full object-cover object-top"
                   />
@@ -1406,7 +1406,7 @@ export default function UserPortalPage() {
                   <div className="flex items-center gap-3">
                     <div className="w-13 h-13 rounded-2xl border-2 border-amber-400/80 p-0.5 bg-white/20 shadow-md overflow-hidden shrink-0">
                       <img
-                        src="/images/hero.jpg"
+                        src="/images/portrait-harshanand.jpg"
                         alt="Shri Harshanand Guttedar"
                         className="w-full h-full rounded-[14px] object-cover object-top"
                       />
@@ -2006,11 +2006,11 @@ export default function UserPortalPage() {
                   {/* Photo Layer */}
                   <div className="absolute inset-0 z-0 overflow-hidden">
                     <img
-                      src="/images/hero.jpg"
+                      src="/images/membership-card-bg.jpg"
                       alt="Watermark Photo"
-                      className="w-full h-full object-cover object-top opacity-20 filter contrast-125"
+                      className="w-full h-full object-cover object-center opacity-30 filter contrast-125"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-br from-slate-950/85 via-indigo-950/80 to-slate-950/90" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-slate-950/80 via-indigo-950/75 to-slate-950/85" />
                     {/* Kannada Flag Accent */}
                     <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-amber-300 to-red-500" />
                   </div>
@@ -2412,11 +2412,11 @@ export default function UserPortalPage() {
               >
                 <div className="absolute inset-0 z-0 overflow-hidden">
                   <img
-                    src="/images/hero.jpg"
+                    src="/images/membership-card-bg.jpg"
                     alt="Membership Watermark"
-                    className="w-full h-full object-cover object-top opacity-20 filter contrast-125"
+                    className="w-full h-full object-cover object-center opacity-30 filter contrast-125"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-br from-slate-950/85 via-indigo-950/80 to-slate-950/90" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-slate-950/80 via-indigo-950/75 to-slate-950/85" />
                   <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-400 via-amber-300 to-red-500" />
                 </div>
 
@@ -2536,7 +2536,7 @@ export default function UserPortalPage() {
               <div className="flex items-center gap-3.5 relative z-10">
                 <div className="w-14 h-14 rounded-full border-2 border-white shadow-xl overflow-hidden shrink-0 bg-white ring-2 ring-amber-300">
                   <img
-                    src="/images/hero.jpg"
+                    src="/images/portrait-harshanand.jpg"
                     alt="Leader"
                     className="w-full h-full object-cover object-top"
                   />

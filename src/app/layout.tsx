@@ -5,26 +5,48 @@ import { LanguageProvider } from "@/context/LanguageContext";
 export const metadata: Metadata = {
   metadataBase: new URL("https://harshanand.org"),
   title: {
-    default: "Harshanand Guttedar | ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ - Official Website",
-    template: "%s | Harshanand Guttedar",
+    default: "Harshanand Guttedar | ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ - Official Platform | Aland & Kalaburagi",
+    template: "%s | Harshanand Guttedar | ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ",
   },
   description:
-    "Official website of Harshanand Guttedar (ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ). Dedicated to public service in Kalaburagi, citizen grievance resolution, and empowering local farmers with agricultural export guidance.",
+    "Official platform of Shri Harshanand Guttedar (ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ) - Public Leader, Aland Constituency, Kalaburagi. Dedicated to 24/7 citizen grievance darshan, Aland GI Tur Dal farmer empowerment, youth career opportunities, and rural infrastructure development.",
   keywords: [
     "Harshanand Guttedar",
     "ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ",
+    "Harshanand Guttedar Aland",
+    "Aland",
+    "ಆಳಂದ",
+    "Aland Constituency",
+    "ಆಳಂದ ಮತಕ್ಷೇತ್ರ",
     "Kalaburagi",
+    "ಕಲಬುರಗಿ",
     "Gulbarga",
+    "Aland MLA",
+    "Subhash Guttedar",
+    "Guttedar family Aland",
     "Kalaburagi Red Gram",
     "Tur Dal Export",
-    "Farmer Guidance",
+    "Aland GI Tur Dal",
+    "ಕಲಬುರಗಿ ತೊಗರಿ",
+    "ರೈತ ಮಿತ್ರ ಆಳಂದ",
+    "Farmer Guidance Kalaburagi",
+    "Janaspandana Aland",
+    "ಜನಸ್ಪಂದನ ಆಳಂದ",
     "Karnataka Leadership",
-    "Citizen Grievance Kalaburagi",
+    "Citizen Grievance Aland",
+    "Kalyana Karnataka Development",
     "harshanand.org",
   ],
   authors: [{ name: "Harshanand Guttedar", url: "https://harshanand.org" }],
-  creator: "Harshanand Guttedar Office",
+  creator: "Shri Harshanand Guttedar Public Secretariat",
   publisher: "Harshanand Guttedar",
+  alternates: {
+    canonical: "https://harshanand.org",
+    languages: {
+      "kn-IN": "https://harshanand.org",
+      "en-IN": "https://harshanand.org",
+    },
+  },
   robots: {
     index: true,
     follow: true,
@@ -42,15 +64,15 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     url: "https://harshanand.org",
     siteName: "Harshanand Guttedar | ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ",
-    title: "Harshanand Guttedar | ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ - Leadership that Delivers Results",
+    title: "Harshanand Guttedar | ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ - Leadership That Delivers Results",
     description:
-      "Official bilingual platform for Harshanand Guttedar. Addressing citizen concerns and empowering Kalaburagi farmers with international export market access.",
+      "Official citizen and constituency platform for Shri Harshanand Guttedar. 24/7 grievance redressal, farmer export linkages for Kalaburagi GI Tur Dal, and sustainable rural progress.",
     images: [
       {
-        url: "/images/hero.jpg",
+        url: "/images/og-preview.jpg",
         width: 1200,
         height: 630,
-        alt: "Harshanand Guttedar addressing the public in Kalaburagi",
+        alt: "Shri Harshanand Guttedar - Official Platform | Aland & Kalaburagi",
       },
     ],
   },
@@ -58,8 +80,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Harshanand Guttedar | ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ",
     description:
-      "Leadership that delivers results. Dedicated to citizens of Kalaburagi and agricultural export growth for farmers.",
-    images: ["/images/hero.jpg"],
+      "Leadership that delivers results. Dedicated to citizens of Aland & Kalaburagi, and agricultural export growth for farmers.",
+    images: ["/images/og-preview.jpg"],
   },
 };
 
@@ -70,25 +92,50 @@ export default function RootLayout({
 }) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Harshanand Guttedar",
-    alternateName: "ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ",
-    url: "https://harshanand.org",
-    jobTitle: "Public Leader & Agricultural Reformer",
-    worksFor: {
-      "@type": "Organization",
-      name: "Kalaburagi Public Service & Farmer Empowerment",
-    },
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Kalaburagi",
-      addressRegion: "Karnataka",
-      addressCountry: "IN",
-    },
-    sameAs: [
-      "https://facebook.com/HarshanandGuttedar",
-      "https://twitter.com/HarshanandG",
-      "https://instagram.com/HarshanandGuttedar",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://harshanand.org/#person",
+        name: "Harshanand Guttedar",
+        alternateName: [
+          "ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ",
+          "Harshanand Subhash Guttedar",
+          "Shri Harshanand Guttedar"
+        ],
+        url: "https://harshanand.org",
+        image: "https://harshanand.org/images/portrait-harshanand.jpg",
+        jobTitle: "Public Leader & Agricultural Reformer",
+        description: "Public Leader serving Aland Constituency and Kalaburagi district with focus on agricultural reform, youth career coaching, and citizen grievance resolution.",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Aland",
+          addressRegion: "Kalaburagi, Karnataka",
+          postalCode: "585302",
+          addressCountry: "IN",
+        },
+        sameAs: [
+          "https://facebook.com/HarshanandGuttedar",
+          "https://twitter.com/HarshanandG",
+          "https://instagram.com/HarshanandGuttedar",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://harshanand.org/#website",
+        url: "https://harshanand.org",
+        name: "Harshanand Guttedar Official Platform",
+        alternateName: "ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅಧಿಕೃತ ಪೋರ್ಟಲ್",
+        description: "Official public leadership platform for Shri Harshanand Guttedar, Aland & Kalaburagi.",
+        publisher: {
+          "@id": "https://harshanand.org/#person",
+        },
+        inLanguage: ["kn", "en"],
+        potentialAction: {
+          "@type": "SearchAction",
+          target: "https://harshanand.org/articles?search={search_term_string}",
+          "query-input": "required name=search_term_string",
+        },
+      },
     ],
   };
 

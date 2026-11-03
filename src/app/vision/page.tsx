@@ -5,7 +5,6 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeroBanner from "@/components/common/PageHeroBanner";
-import ImagePlaceholder from "@/components/common/ImagePlaceholder";
 import { useLanguage } from "@/context/LanguageContext";
 import { 
   Sparkles, 

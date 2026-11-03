@@ -4,16 +4,16 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
-import { 
-  ArrowLeft, 
-  CheckCircle2, 
-  User, 
-  Phone, 
-  Mail, 
-  MapPin, 
-  Send, 
-  Sparkles, 
-  ShieldCheck, 
+import {
+  ArrowLeft,
+  CheckCircle2,
+  User,
+  Phone,
+  Mail,
+  MapPin,
+  Send,
+  Sparkles,
+  ShieldCheck,
   Calendar,
   Building,
   HeartHandshake,
@@ -145,13 +145,13 @@ export default function MembershipPage() {
   };
 
   return (
-    <div 
+    <div
       style={{
         fontFamily: language === "kn" ? "'Anek Kannada', sans-serif" : "'Inter', system-ui, sans-serif"
       }}
       className="min-h-screen w-full bg-[#f8fafc] text-slate-800 flex flex-col justify-between"
     >
-      
+
       {/* Top Header Navigation */}
       <header className="bg-white border-b border-slate-200 px-4 sm:px-8 py-3.5 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
         <div className="flex items-center gap-3">
@@ -179,18 +179,16 @@ export default function MembershipPage() {
             <button
               type="button"
               onClick={() => setLanguage("kn")}
-              className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                language === "kn" ? "bg-amber-400 text-slate-900 shadow-2xs" : "text-slate-500 hover:text-slate-900"
-              }`}
+              className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${language === "kn" ? "bg-amber-400 text-slate-900 shadow-2xs" : "text-slate-500 hover:text-slate-900"
+                }`}
             >
               ಕನ್ನಡ
             </button>
             <button
               type="button"
               onClick={() => setLanguage("en")}
-              className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                language === "en" ? "bg-amber-400 text-slate-900 shadow-2xs" : "text-slate-500 hover:text-slate-900"
-              }`}
+              className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${language === "en" ? "bg-amber-400 text-slate-900 shadow-2xs" : "text-slate-500 hover:text-slate-900"
+                }`}
             >
               English
             </button>
@@ -208,7 +206,7 @@ export default function MembershipPage() {
 
       {/* Main Content Area */}
       <main className="flex-1 py-8 sm:py-12 px-4 sm:px-6 max-w-4xl mx-auto w-full">
-        
+
         {/* SUCCESS VIEW */}
         {successData ? (
           <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-10 text-center space-y-6 animate-in fade-in zoom-in-95 duration-300">
@@ -225,7 +223,7 @@ export default function MembershipPage() {
                 <span className="text-blue-600">{successData.name}</span>!
               </h2>
               <p className="text-sm text-slate-500 max-w-lg mx-auto">
-                {language === "kn" 
+                {language === "kn"
                   ? "ನಿಮ್ಮ ಸದಸ್ಯತ್ವದ ಅರ್ಜಿಯನ್ನು ಯಶಸ್ವಿಯಾಗಿ ದಾಖಲಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಅಧಿಕೃತ ಡಿಜಿಟಲ್ ಸದಸ್ಯತ್ವ ಸಂಖ್ಯೆ ಕೆಳಗಿದೆ:"
                   : "Your official citizen membership has been successfully registered in our central database. Here is your Membership ID:"}
               </p>
@@ -236,11 +234,11 @@ export default function MembershipPage() {
               {/* Background Photo Layer */}
               <div className="absolute inset-0 z-0">
                 <img
-                  src="/images/hero.jpg"
+                  src="/images/membership-card-bg.jpg"
                   alt="Membership Card Background"
-                  className="w-full h-full object-cover object-center opacity-20 filter contrast-125"
+                  className="w-full h-full object-cover object-center opacity-30 filter contrast-125"
                 />
-                <div className="absolute inset-0 bg-gradient-to-br from-slate-950/90 via-indigo-950/85 to-slate-950/95" />
+                <div className="absolute inset-0 bg-gradient-to-br from-slate-950/80 via-indigo-950/75 to-slate-950/85" />
               </div>
 
               {/* Watermark Logo */}
@@ -295,9 +293,9 @@ export default function MembershipPage() {
         ) : (
           /* REGISTRATION FORM VIEW */
           <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
-            
+
             {/* Top Form Banner: Kannada Flag Colors Background (Yellow & Red) + Circular Person Photo */}
-            <div 
+            <div
               style={{
                 background: "linear-gradient(135deg, #f59e0b 0%, #fbbf24 35%, #e11d48 70%, #b91c1c 100%)",
               }}
@@ -305,12 +303,12 @@ export default function MembershipPage() {
             >
               {/* Subtle top flag accent line */}
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-200 via-amber-300 to-red-400" />
-              
+
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6 relative z-10">
                 {/* Person Photo in Circular */}
                 <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full border-3 border-white shadow-2xl overflow-hidden shrink-0 bg-white ring-4 ring-amber-300/70">
                   <img
-                    src="/images/hero.jpg"
+                    src="/images/portrait-harshanand.jpg"
                     alt="ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ"
                     className="w-full h-full object-cover object-top"
                   />
@@ -326,12 +324,14 @@ export default function MembershipPage() {
                     </span>
                   </div>
 
-                  <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white drop-shadow-sm">
-                    {language === "kn" ? "ನಮ್ಮೊಂದಿಗೆ ಕೈಜೋಡಿಸಿ" : "Join Hands with Us"}
+                  <h1 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white drop-shadow-sm leading-snug">
+                    {language === "kn"
+                      ? "ಆಳಂದದ ನಾಳೆಯನ್ನು ರೂಪಿಸೋಣ — ಇಂದೇ ನಮ್ಮೊಂದಿಗೆ ಸೇರಿ!"
+                      : "Let's shape the tomorrow of Aland — join us today!"}
                   </h1>
 
-                  {/* Slogan requested by user */}
-                  <p className="text-xs sm:text-sm text-amber-50 font-semibold tracking-wide drop-shadow-xs">
+                  {/* Slogan from Harsha S Guttedar.docx */}
+                  <p className="text-xs sm:text-sm text-amber-50 font-bold tracking-wide drop-shadow-xs">
                     {language === "kn"
                       ? "ನಿಮ್ಮ ಪಾಲ್ಗೊಳ್ಳುವಿಕೆ • ನಮ್ಮ ಸಂಕಲ್ಪ • ಆಳಂದದ ಪ್ರಗತಿ"
                       : "Your Participation • Our Resolve • Aland's Progress"}
@@ -350,7 +350,7 @@ export default function MembershipPage() {
 
             {/* Form Fields */}
             <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-6">
-              
+
               {/* SECTION 1: PERSONAL DETAILS */}
               <div className="space-y-4">
                 <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 pb-2 flex items-center gap-2">
@@ -503,8 +503,8 @@ export default function MembershipPage() {
               {/* SECTION 3: HOW WOULD YOU LIKE TO JOIN HANDS? */}
               <div className="space-y-3">
                 <label className="text-xs font-extrabold uppercase tracking-wider text-slate-700 block border-b border-slate-100 pb-2">
-                  {language === "kn" 
-                    ? "ನೀವು ಹೇಗೆ ಕೈಜೋಡಿಸಲು ಬಯಸುತ್ತೀರಿ?" 
+                  {language === "kn"
+                    ? "ನೀವು ಹೇಗೆ ಕೈಜೋಡಿಸಲು ಬಯಸುತ್ತೀರಿ?"
                     : "How would you like to join hands?"} <span className="text-red-500">*</span>
                 </label>
 
@@ -514,11 +514,10 @@ export default function MembershipPage() {
                     return (
                       <label
                         key={opt.id}
-                        className={`flex items-start gap-3 p-3 rounded-2xl border transition-all cursor-pointer ${
-                          isSelected
+                        className={`flex items-start gap-3 p-3 rounded-2xl border transition-all cursor-pointer ${isSelected
                             ? "bg-blue-50/80 border-blue-500 text-blue-900 shadow-xs"
                             : "bg-white border-slate-200/90 text-slate-700 hover:bg-slate-50"
-                        }`}
+                          }`}
                       >
                         <input
                           type="radio"
@@ -575,9 +574,9 @@ export default function MembershipPage() {
                     className="mt-0.5 w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500"
                   />
                   <span>
-                    1. {language === "kn" 
-                        ? "ನಾನು ನೀಡಿರುವ ಮಾಹಿತಿಯು ಸರಿಯಾಗಿದೆ." 
-                        : "The information provided by me is correct."}
+                    1. {language === "kn"
+                      ? "ನಾನು ನೀಡಿರುವ ಮಾಹಿತಿಯು ಸರಿಯಾಗಿದೆ."
+                      : "The information provided by me is correct."}
                   </span>
                 </label>
 
@@ -590,9 +589,9 @@ export default function MembershipPage() {
                     className="mt-0.5 w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500"
                   />
                   <span>
-                    2. {language === "kn" 
-                        ? "ನನ್ನ ನೋಂದಣಿಗೆ ಸಂಬಂಧಿಸಿದಂತೆ ನನ್ನನ್ನು ಸಂಪರ್ಕಿಸಲು ನಾನು ಒಪ್ಪಿಗೆ ನೀಡುತ್ತೇನೆ." 
-                        : "I give my consent to be contacted regarding my registration."}
+                    2. {language === "kn"
+                      ? "ನನ್ನ ನೋಂದಣಿಗೆ ಸಂಬಂಧಿಸಿದಂತೆ ನನ್ನನ್ನು ಸಂಪರ್ಕಿಸಲು ನಾನು ಒಪ್ಪಿಗೆ ನೀಡುತ್ತೇನೆ."
+                      : "I give my consent to be contacted regarding my registration."}
                   </span>
                 </label>
               </div>

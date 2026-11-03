@@ -69,7 +69,7 @@ export default function FarmersEnquiry() {
       {/* Background field texture pattern */}
       <div 
         className="absolute inset-0 opacity-20 pointer-events-none select-none bg-cover bg-center mix-blend-overlay"
-        style={{ backgroundImage: "url('/images/hero.jpg')" }}
+        style={{ backgroundImage: "url('/images/tur-dal-farms.jpg')" }}
       />
       <div 
         className="absolute top-0 right-1/4 w-[500px] h-[500px] pointer-events-none select-none"

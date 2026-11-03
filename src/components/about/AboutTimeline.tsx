@@ -2,7 +2,6 @@
 
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import ImagePlaceholder from "@/components/common/ImagePlaceholder";
 
 interface Milestone {
   year: string;
@@ -12,6 +11,7 @@ interface Milestone {
   descriptionEn: string;
   imageLabelKn: string;
   imageLabelEn: string;
+  imageUrl: string;
   dotColor: string;
 }
 
@@ -20,51 +20,55 @@ export default function AboutTimeline() {
 
   const milestones: Milestone[] = [
     {
-      year: "2012",
-      titleKn: "ಜನಸೇವೆಯ ತಳಹದಿ ಮತ್ತು ಧ್ಯೇಯ",
-      titleEn: "Foundation and vision",
+      year: "ಪರಂಪರೆ",
+      titleKn: "ರಾಜಕೀಯ ಪರಂಪರೆ ಮತ್ತು ಯುವ ನಾಯಕತ್ವ",
+      titleEn: "Political Legacy & Youth Organization",
       descriptionKn:
-        "ಗ್ರಾಮೀಣ ಯುವಕರು ಮತ್ತು ಸಾರ್ವಜನಿಕರ ಸಮಸ್ಯೆಗಳನ್ನು ಆಲಿಸಲು ತಳಮಟ್ಟದ ಜನಸಂಪರ್ಕ ಯಾತ್ರೆ ಆರಂಭ. ಪ್ರಾಮಾಣಿಕತೆ, ನೈತಿಕತೆ ಮತ್ತು ನೇರ ಸಂವಾದವೇ ನಮ್ಮ ಆಂದೋಲನದ ಪ್ರಮುಖ ಅಡಿಪಾಯವಾಯಿತು.",
+        "ಹಿರಿಯ ನಾಯಕ ಹಾಗೂ ಆಳಂದದ ಮಾಜಿ ಶಾಸಕರಾದ ಸುಭಾಷ್ ಆರ್. ಗುತ್ತೇದಾರ್ ಅವರ ರಾಜಕೀಯ ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ ಬೆಳೆದು, ಯುವ ಮೋರ್ಚಾ ಹಾಗೂ ಸಾಮಾಜಿಕ ಸಂಘಟನೆಯಲ್ಲಿ ಮುಂಚೂಣಿಗೆ ಬಂದರು.",
       descriptionEn:
-        "Our movement began with a vision to serve citizens through integrity, active grassroots leadership, and direct community engagement across Kalaburagi villages.",
-      imageLabelKn: "2012: ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರ ಮೊದಲ ಗ್ರಾಮ ಸಭೆ ಭಾಷಣ",
-      imageLabelEn: "2012: Harshanand Guttedar addressing early village assemblies",
+        "Growing under the guidance of former MLA Subhash R. Guttedar, actively organizing youth forces and constituency-wide social outreach.",
+      imageLabelKn: "ಆಳಂದ ಯುವ ಸಂಘಟನೆ ಮತ್ತು ಸಾರ್ವಜನಿಕ ಭೇಟಿ",
+      imageLabelEn: "Youth mobilization and constituency community visits",
+      imageUrl: "/images/townhall-aland.jpg",
       dotColor: "bg-[#b91c1c] ring-red-100",
     },
     {
-      year: "2016",
-      titleKn: "ತೊಗರಿ ಬೆಳೆಗಾರರ ಜಾಗೃತಿ & ಸಂಘಟನೆ",
-      titleEn: "Growing grassroots presence",
+      year: "ಹ್ಯಾಟ್ರಿಕ್ ಜಯ",
+      titleKn: "ಕಲಬುರಗಿ ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಸತತ 3 ಬಾರಿ ಗೆಲುವು",
+      titleEn: "Hat-trick Win in District Panchayat Elections",
       descriptionKn:
-        "ಕಲಬುರಗಿಯ ತೊಗರಿ ಬೆಳೆಗಾರರ ನ್ಯಾಯಯುತ ಬೆಂಬಲ ಬೆಲೆ (MSP) ಮತ್ತು ನೀರಾವರಿ ಹಕ್ಕುಗಳಿಗಾಗಿ ರಾಜ್ಯವ್ಯಾಪಿ ಧ್ವನಿ ಎತ್ತಲಾಯಿತು. ಸಾವಿರಾರು ರೈತರನ್ನು ಒಗ್ಗೂಡಿಸಿ ಬೃಹತ್ ರೈತ ಜಾಗೃತಿ ಅಭಿಯಾನ ಯಶಸ್ವಿಯಾಯಿತು.",
+        "ಕಲಬುರಗಿ ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಚುನಾವಣೆಯಲ್ಲಿ ಜನಸಾಮಾನ್ಯರ ಪ್ರೀತಿ-ವಿಶ್ವಾಸದಿಂದ ಸತತವಾಗಿ 3 ಬಾರಿ ವಿಜಯ ಸಾಧಿಸಿ, ಹ್ಯಾಟ್ರಿಕ್ ಗೆಲುವಿನ ಮೂಲಕ ಅಭಿವೃದ್ಧಿ ಕಾಮಗಾರಿಗಳ ನೇತೃತ್ವ ವಹಿಸಿದರು.",
       descriptionEn:
-        "We expanded our presence across the region, connecting directly with farming communities, advocating for fair red gram MSP, and strengthening grassroots support.",
-      imageLabelKn: "2016: ಕಲಬುರಗಿ ರೈತರ ಹಕ್ಕುಗಳ ಹೋರಾಟ ಮತ್ತು ಸಮಾವೇಶ",
-      imageLabelEn: "2016: Leading the Kalaburagi farmer rights movement",
+        "Achieved a historic hat-trick victory by winning the Kalaburagi District Panchayat elections three consecutive times with sweeping citizen support.",
+      imageLabelKn: "ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಸಾರ್ವಜನಿಕ ಸಭೆ",
+      imageLabelEn: "District Panchayat citizen review and community assemblies",
+      imageUrl: "/images/tur-dal-farms.jpg",
       dotColor: "bg-[#b91c1c] ring-red-100",
     },
     {
-      year: "2020",
-      titleKn: "ಬಿಕ್ಕಟ್ಟಿನ ಸಂದರ್ಭದಲ್ಲಿ ಜನಪರ ಸೇವೆ & ಪರಿಹಾರ",
-      titleEn: "Achieving key milestones & Crisis leadership",
+      year: "ಜನಸೇವೆ",
+      titleKn: "ಎಸ್.ಆರ್.ಜಿ ಫೌಂಡೇಶನ್ & ಭಾರತ್ ವಿಕಾಸ್ ಅಕಾಡೆಮಿ",
+      titleEn: "SRG Foundation & Bharat Vikas Academy",
       descriptionKn:
-        "ಕೋವಿಡ್ ಸಂಕಷ್ಟದ ಸಮಯದಲ್ಲಿ ಮನೆಮನೆಗೆ ಆಹಾರ ಧಾನ್ಯ, ಉಚಿತ ಆಕ್ಸಿಜನ್ ಕಾನ್ಸೆಂಟ್ರೇಟರ್ ಮತ್ತು ತುರ್ತು ಆಸ್ಪತ್ರೆ ನೆರವು ಒದಗಿಸಿದ ಮಾದರಿ ಸೇವೆ. ನೂರಾರು ರೈತರಿಗೆ ಸ್ಥಳದಲ್ಲೇ ಮಾರುಕಟ್ಟೆ ಕಲ್ಪಿಸಲಾಯಿತು.",
+        "ತಾಲ್ಲೂಕಿನ ಬಡ ಹೆಣ್ಣುಮಗಳ ಓಪನ್ ಹಾರ್ಟ್ ಸರ್ಜರಿಗೆ ₹2.5 ಲಕ್ಷ ನೆರವು, ಉಚಿತ ಆರೋಗ್ಯ ಶಿಬಿರಗಳು ಮತ್ತು 'ಸರ್ಕಾರಿ ಸೇವೆ ಮನೆ ಬಾಗಿಲಿಗೆ' ಯೋಜನೆಗಳ ಮೂಲಕ ಜನಸೇವೆ.",
       descriptionEn:
-        "The movement gained widespread trust through swift humanitarian action during critical times, delivering essential rations, healthcare support, and direct market access for farmers.",
-      imageLabelKn: "2020: ಕೋವಿಡ್ ಸಂಕಷ್ಟದಲ್ಲಿ ಸಾರ್ವಜನಿಕ ಪರಿಹಾರ & ಉಚಿತ ವೈದ್ಯಕೀಯ ಶಿಬಿರಗಳು",
-      imageLabelEn: "2020: Humanitarian relief initiatives and public welfare",
+        "Provided ₹2,50,000 full aid for girl child open-heart surgery, regular blood donation drives, and doorstep delivery of public welfare programs.",
+      imageLabelKn: "ಉಚಿತ ಆರೋಗ್ಯ ಮತ್ತು ಶೈಕ್ಷಣಿಕ ಶಿಬಿರಗಳು",
+      imageLabelEn: "Free medical assistance and rural education camps",
+      imageUrl: "/images/health-camp.jpg",
       dotColor: "bg-[#b91c1c] ring-red-100",
     },
     {
-      year: "2024 - ಇಂದಿಗೆ",
-      titleEn: "Agricultural export revolution & Digital governance",
-      titleKn: "ಕಲಬುರಗಿ ತೊಗರಿ ರಫ್ತು ಕ್ರಾಂತಿ & ಡಿಜಿಟಲ್ ಜನಸಂಪರ್ಕ",
+      year: "ಹೋರಾಟ & ಪ್ರಶಸ್ತಿ",
+      titleKn: "ರೈತರ ಪರ ಹೋರಾಟ & ಕರ್ನಾಟಕ ಟಿವಿ ಲೀಡರ್ ಅವಾರ್ಡ್",
+      titleEn: "Farmer Rights & Karnataka TV Leader Award",
       descriptionKn:
-        "ಭೌಗೋಳಿಕ ಮಾನ್ಯತೆ (GI Tag) ಹೊಂದಿರುವ ಕಲಬುರಗಿ ತೊಗರಿ ಬೆಳೆಯನ್ನು ಜಾಗತಿಕ ಮಾರುಕಟ್ಟೆಗೆ ಕೊಂಡೊಯ್ಯುವ ಮಹತ್ವಾಕಾಂಕ್ಷಿ ಯೋಜನೆ. ನಾಗರಿಕರ ಕುಂದುಕೊರತೆಗಳ ಶೀಘ್ರ ಪರಿಹಾರಕ್ಕೆ 24/7 ಡಿಜಿಟಲ್ ಕಚೇರಿ ಸ್ಥಾಪನೆ.",
+        "ಅಮರ್ಜಾ ಅಣೆಕಟ್ಟು ಕಬ್ಬು ಬೆಳೆಗಾರರ ಬಾಕಿ ಹಣ ಪಾವತಿ ಮತ್ತು ಕಳಪೆ ರಸ್ತೆಗಳ ವಿರುದ್ಧ ಹೋರಾಟ. ಇವರ ಯುವ ನಾಯಕತ್ವ ಗುರುತಿಸಿ 'ಕರ್ನಾಟಕ ಟಿವಿ ಲೀಡರ್ ಅವಾರ್ಡ್ (ಜನಮೆಚ್ಚಿದ ಯುವನಾಯಕ)' ಪ್ರಶಸ್ತಿ ಗೌರವ.",
       descriptionEn:
-        "Pioneering export-grade branding for Kalaburagi's GI-tagged red gram and establishing modern, 24/7 digital grievance cells for prompt and accountable citizen service.",
-      imageLabelKn: "2024: ತೊಗರಿ ರಫ್ತು ಕೇಂದ್ರ ಮತ್ತು ಆಧುನಿಕ ಜನಸಂಪರ್ಕ ಕಚೇರಿ ಉದ್ಘಾಟನೆ",
-      imageLabelEn: "2024: Launching agricultural export clusters and digital helpline",
+        "Championed sugarcane farmers in Amarja dam region and opposed poor road construction. Honored with Karnataka TV Leader Award for outstanding leadership.",
+      imageLabelKn: "ಪ್ರಜಾ ಹೋರಾಟ ಮತ್ತು ಜನಮೆಚ್ಚಿದ ಯುವನಾಯಕ ಪ್ರಶಸ್ತಿ",
+      imageLabelEn: "Public movements and State Youth Leader recognition",
+      imageUrl: "/images/public-rally.jpg",
       dotColor: "bg-emerald-600 ring-emerald-100",
     },
   ];
@@ -113,10 +117,10 @@ export default function AboutTimeline() {
                 {/* 1. LEFT: Milestone Image (lg:col-span-5) */}
                 <div className="lg:col-span-5 mb-6 lg:mb-0">
                   <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-slate-200/90 bg-slate-50 group hover:shadow-xl transition-all duration-300">
-                    <ImagePlaceholder
-                      label={language === "kn" ? milestone.imageLabelKn : milestone.imageLabelEn}
-                      height="h-[220px] sm:h-[280px] lg:h-[300px]"
-                      className="rounded-2xl sm:rounded-3xl border-none"
+                    <img
+                      src={milestone.imageUrl}
+                      alt={language === "kn" ? milestone.imageLabelKn : milestone.imageLabelEn}
+                      className="w-full h-[220px] sm:h-[280px] lg:h-[300px] object-cover group-hover:scale-105 transition-transform duration-500 rounded-2xl sm:rounded-3xl"
                     />
                     
                     {/* Corner Tag */}

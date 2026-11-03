@@ -119,6 +119,23 @@ export default function ArticlesPage() {
     return language === "kn" ? found.labelKn : found.labelEn;
   };
 
+  const getArticleCoverImage = (cat: string) => {
+    const c = (cat || "").toLowerCase();
+    if (c.includes("farmer") || c.includes("export") || c.includes("tur") || c.includes("ರೈತ")) {
+      return "/images/gi-dal-export.jpg";
+    }
+    if (c.includes("education") || c.includes("school") || c.includes("library") || c.includes("ಶಿಕ್ಷಣ")) {
+      return "/images/taluk-library.jpg";
+    }
+    if (c.includes("health") || c.includes("clinic") || c.includes("ಆರೋಗ್ಯ")) {
+      return "/images/health-camp.jpg";
+    }
+    if (c.includes("youth") || c.includes("job") || c.includes("ಯುವ")) {
+      return "/images/youth-skill-drive.jpg";
+    }
+    return "/images/townhall-aland.jpg";
+  };
+
   return (
     <main 
       style={{
@@ -129,28 +146,28 @@ export default function ArticlesPage() {
       <Navbar />
 
       <PageHeroBanner
-        badgeKn="ಬ್ಲಾಗ್ & ಲೇಖನಗಳು"
-        badgeEn="BLOG & INSIGHTS"
+        badgeKn="ಸುದ್ದಿ & ಲೇಖನಗಳು"
+        badgeEn="NEWS & ARTICLES"
         titleKn={
           <>
-            ವಿಚಾರಗಳು, ಲೇಖನಗಳು &{" "}
+            ಬದಲಾವಣೆಯ ಚಿಂತನೆ…{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-red-400">
-              ಧೋರಣಾ ಒಳನೋಟಗಳು
+              ಅಭಿವೃದ್ಧಿಯ ಪಯಣ!
             </span>
           </>
         }
         titleEn={
           <>
-            Fresh Ideas &{" "}
+            Thought of Change…{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-red-400">
-              Policy Insights
+              Journey of Development!
             </span>
           </>
         }
-        subtitleKn="ಕಲಬುರಗಿಯ ಅಭಿವೃದ್ಧಿ, ಕೃಷಿ ರಫ್ತು, ಸಾರ್ವಜನಿಕ ನೀತಿ ಮತ್ತು ಗ್ರಾಮೀಣ ಸಬಲೀಕರಣದ ಕುರಿತಾದ ಸಮಗ್ರ ಬರಹಗಳ ಸಂಗ್ರಹ."
-        subtitleEn="Explore a curated collection of articles, policy insights, and developmental perspectives from Shri Harshanand Guttedar and experts."
-        breadcrumbLabelKn="ಲೇಖನಗಳು"
-        breadcrumbLabelEn="Articles"
+        subtitleKn="ಆಳಂದ ಕ್ಷೇತ್ರದಲ್ಲಿನ ಪ್ರಮುಖ ಸುದ್ದಿಗಳ ಚಾವಡಿ. ಕ್ಷಣ ಕ್ಷಣದ ಮಾಹಿತಿ, ಅಭಿವೃದ್ಧಿ ಕಾಮಗಾರಿಗಳ ವಿವರ ಹಾಗೂ ಜನರ ಧ್ವನಿಗೆ ಸ್ಪಂದನೆ — ಜನರ ಬದುಕಿಗೆ ಆದ್ಯತೆ!"
+        subtitleEn="The hub for major news in the Aland constituency. Minute-by-minute updates, developmental works, and prioritizing citizen welfare!"
+        breadcrumbLabelKn="ಸುದ್ದಿಗಳು"
+        breadcrumbLabelEn="News"
         icon={Newspaper}
       />
 
@@ -293,11 +310,20 @@ export default function ArticlesPage() {
                   <Link
                     key={item.id}
                     href={`/articles/${item.id}`}
-                    className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 hover:border-amber-400/80 hover:shadow-md transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
+                    className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 hover:border-amber-400/80 hover:shadow-md transition-all duration-300 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
                   >
                     <div>
+                      {/* Article Image Banner */}
+                      <div className="relative w-full h-44 sm:h-48 rounded-2xl overflow-hidden mb-3.5 bg-slate-100">
+                        <img
+                          src={getArticleCoverImage(item.category)}
+                          alt={title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+
                       {/* Top Badges */}
-                      <div className="flex items-center justify-between gap-2 mb-3.5">
+                      <div className="flex items-center justify-between gap-2 mb-3">
                         <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80">
                           <Tag className="w-2.5 h-2.5 text-amber-600" />
                           <span>{getCategoryLabel(item.category)}</span>

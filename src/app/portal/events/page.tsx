@@ -246,7 +246,7 @@ export default function PortalEventsPage() {
 
             <div className="w-8 h-8 rounded-full border-2 border-amber-400 p-0.5 overflow-hidden">
               <img
-                src="/images/hero.jpg"
+                src="/images/portrait-harshanand.jpg"
                 alt="Profile"
                 className="w-full h-full rounded-full object-cover object-top"
               />

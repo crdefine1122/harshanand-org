@@ -5,7 +5,6 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeroBanner from "@/components/common/PageHeroBanner";
-import ImagePlaceholder from "@/components/common/ImagePlaceholder";
 import { useLanguage } from "@/context/LanguageContext";
 import { Heart, Home, Users, Sparkles, Quote, ArrowRight, ShieldCheck } from "lucide-react";
 
@@ -77,14 +76,14 @@ export default function FamilyPage() {
             
             <div className="lg:col-span-6">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-slate-100">
-                <ImagePlaceholder
-                  label={
+                <img
+                  src="/images/portrait-harshanand.jpg"
+                  alt={
                     language === "kn"
                       ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಮತ್ತು ಕುಟುಂಬದ ಹಿರಿಯರೊಂದಿಗೆ ಭಾವಚಿತ್ರ"
                       : "Shri Harshanand Guttedar with family elders and community leaders"
                   }
-                  height="h-[360px] sm:h-[460px]"
-                  className="rounded-none border-none"
+                  className="w-full h-[360px] sm:h-[460px] object-cover"
                 />
                 <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-black/80 backdrop-blur-md text-white border border-white/20">
                   <div className="text-xs font-semibold text-amber-300">
@@ -119,8 +118,8 @@ export default function FamilyPage() {
 
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                 {language === "kn"
-                  ? "ಗುತ್ತೇದಾರ ಕುಟುಂಬವು ಆಳಂದ ಮತ್ತು ಕಲಬುರಗಿಯ ಜನಸಾಮಾನ್ಯರ ಜೊತೆ ಅವಿನಾಭಾವ ಸಂಬಂಧ ಹೊಂದಿದೆ. ಹಳ್ಳಿಗಳಲ್ಲಿ ಜಾತಿ-ಮತ ಭೇದವಿಲ್ಲದೆ ಎಲ್ಲರ ಸಂಕಷ್ಟಗಳಿಗೆ ಧಾವಿಸುವುದು, ಕೃಷಿಕರ ಏಳಿಗೆಗೆ ಶ್ರಮಿಸುವುದು ನಮ್ಮ ತಾತ-ಮುತ್ತಾತಂದಿರಿಂದ ಬಂದ ಜೀವನ ಪದ್ಧತಿ. ಈ ಮೌಲ್ಯಗಳೇ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರ ಪ್ರತಿ ಹೆಜ್ಜೆಯಲ್ಲೂ ಪ್ರತಿಫಲಿಸುತ್ತವೆ."
-                  : "The Guttedar household has shared an inseparable bond with the families of Aland and Kalaburagi for decades. Standing with marginalized households and defending farmer dignity are not political choices—they are family traditions inherited across generations."}
+                  ? "ಹರ್ಷಾ ಎಸ್. ಗುತ್ತೇದಾರ್ ಅವರು ಆಳಂದ ಕ್ಷೇತ್ರದ ಹಿರಿಯ ನಾಯಕ ಹಾಗೂ ಮಾಜಿ ಶಾಸಕರಾದ ಸುಭಾಷ್ ಆರ್. ಗುತ್ತೇದಾರ್ ಅವರ ಪುತ್ರರಾಗಿದ್ದು, ತಂದೆಯ ರಾಜಕೀಯ ನೆರಳು ಹಾಗೂ ಜನಸೇವೆಯ ಸಂಸ್ಕಾರದಲ್ಲಿ ಬೆಳೆದು ಚಿಕ್ಕ ವಯಸ್ಸಿನಿಂದಲೇ ಸಾರ್ವಜನಿಕ ರಂಗದಲ್ಲಿ ಗುರುತಿಸಿಕೊಂಡಿದ್ದಾರೆ. ಜಾತಿ-ಮತ ಭೇದವಿಲ್ಲದೆ ಜನರ ಕಷ್ಟಗಳಿಗೆ ಸ್ಪಂದಿಸುವುದು ಮತ್ತು ಅನ್ನದಾತರ ಏಳಿಗೆಗೆ ಶ್ರಮಿಸುವುದು ನಮ್ಮ ತಾತ-ತಂದೆಯವರಿಂದ ಬಂದ ಜೀವನ ಧರ್ಮವಾಗಿದೆ."
+                  : "Harsha S. Guttedar is the son of senior leader and former MLA of Aland constituency, Subhash R. Guttedar. Raised under his father's political guidance and family traditions of public service, he has been deeply active in public life from an early age, upholding the sacred duty to champion farmer welfare and community harmony."}
               </p>
 
               <div className="p-5 rounded-2xl bg-amber-50 border border-amber-200 text-slate-800 text-xs sm:text-sm font-medium italic">

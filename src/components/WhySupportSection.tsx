@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-import ImagePlaceholder from "@/components/common/ImagePlaceholder";
 import { 
   ArrowRight, 
   Phone, 
@@ -142,11 +141,11 @@ export default function WhySupportSection() {
 
             {/* Right Photo Column: Leader community interaction */}
             <div className="mt-6 md:mt-0 md:w-[42%] lg:w-[40%] flex items-end justify-center z-10 shrink-0">
-              <div className="w-full h-56 md:h-full rounded-2xl overflow-hidden bg-white/5 border border-white/10">
-                <ImagePlaceholder
-                  label={language === "kn" ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರ ಜನಸಂಪರ್ಕ" : "Community Leader Address"}
-                  height="h-full"
-                  className="rounded-2xl border-none bg-white/5 text-white/70"
+              <div className="w-full h-56 md:h-full rounded-2xl overflow-hidden bg-white/5 border border-white/10 relative group">
+                <img
+                  src="/images/portrait-harshanand.jpg"
+                  alt={language === "kn" ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರ ಜನಸಂಪರ್ಕ" : "Shri Harshanand Guttedar"}
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 rounded-2xl"
                 />
               </div>
             </div>
@@ -257,18 +256,18 @@ export default function WhySupportSection() {
           {/* =========================================================
               BOX 6 (Wide Banner - Meeting Photo): Focused on real results
               ========================================================= */}
-          <div className="md:col-span-2 lg:col-span-12 rounded-3xl overflow-hidden relative shadow-md min-h-[320px] sm:min-h-[360px] flex items-end border border-slate-200/80 bg-slate-900">
-            {/* Background Meeting Photo Placeholder */}
+          <div className="md:col-span-2 lg:col-span-12 rounded-3xl overflow-hidden relative shadow-md min-h-[320px] sm:min-h-[360px] flex items-end border border-slate-200/80 bg-slate-900 group">
+            {/* Background Meeting Photo */}
             <div className="absolute inset-0 w-full h-full">
-              <ImagePlaceholder
-                label={language === "kn" ? "ಉನ್ನತ ಮಟ್ಟದ ಸಮಾಲೋಚನೆ & ಯೋಜನೆ ಸಭೆ" : "Strategic Planning & Consultation Meeting"}
-                height="h-full"
-                className="rounded-none border-none bg-slate-800 text-white/60"
+              <img
+                src="/images/townhall-aland.jpg"
+                alt={language === "kn" ? "ಉನ್ನತ ಮಟ್ಟದ ಸಮಾಲೋಚನೆ & ಯೋಜನೆ ಸಭೆ" : "Strategic Planning & Consultation Meeting"}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
             </div>
 
             {/* Dark gradient overlay for text readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/30 pointer-events-none" />
 
             {/* Bottom Text Content */}
             <div className="relative z-10 p-7 sm:p-9 text-white max-w-3xl">

@@ -83,13 +83,13 @@ export default function Footer() {
             <div className="space-y-1.5 max-w-2xl">
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
                 {language === "kn"
-                  ? "ಬನ್ನಿ, ಕಲಬುರಗಿಯ ಭವಿಷ್ಯವನ್ನು ಜೊತೆಯಾಗಿ ಕಟ್ಟೋಣ!"
-                  : "Let's build Karnataka's future together!"}
+                  ? "ಆಳಂದದ ಅಭಿವೃದ್ಧಿಗಾಗಿ, ಬನ್ನಿ ಒಂದಾಗಿ ಸಾಗೋಣ!"
+                  : "For the development of Aland, let us walk together as one!"}
               </h3>
-              <p className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#b91c1c] font-serif sm:font-sans">
+              <p className="text-lg sm:text-xl lg:text-2xl font-bold text-[#b91c1c]">
                 {language === "kn"
-                  ? "ಪ್ರಗತಿಯ ಹಾದಿಯಲ್ಲಿ ಜೊತೆಯಾಗಿ."
-                  : "ಪ್ರಗತಿಯ ಹಾದಿಯಲ್ಲಿ ಜೊತೆಯಾಗಿ."}
+                  ? "ನಮ್ಮ ಆಳಂದ, ನಮ್ಮ ಜವಾಬ್ದಾರಿ, ನಮ್ಮ ಭವಿಷ್ಯ!"
+                  : "Our Aland, Our Responsibility, Our Future!"}
               </p>
             </div>
 
@@ -144,8 +144,8 @@ export default function Footer() {
               {/* Description */}
               <p className="text-white/85 text-xs sm:text-sm leading-relaxed max-w-sm">
                 {language === "kn"
-                  ? "ಕಲಬುರಗಿಯ ಸಮಗ್ರ ಅಭಿವೃದ್ಧಿ, ನಮ್ಮ ಶ್ರೀಮಂತ ಪರಂಪರೆಯ ಸಂರಕ್ಷಣೆ, ರೈತರ ರಫ್ತು ಸಬಲೀಕರಣ ಹಾಗೂ ಪ್ರತಿಯೊಬ್ಬ ನಾಗರಿಕನ ಸಮೃದ್ಧಿಗೆ ನಿರಂತರ ಸಮರ್ಪಣೆ."
-                  : "Dedicated to the holistic development of Kalaburagi, preserving our rich heritage, empowering farmers, and ensuring prosperity for all."}
+                  ? "ಆಳಂದ ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರದ ಜನರ ಆಶಯಗಳು, ಸ್ಥಳೀಯ ಸಮಸ್ಯೆಗಳು ಮತ್ತು ಸಮಗ್ರ ಅಭಿವೃದ್ಧಿಯ ಕನಸುಗಳಿಗೆ ಆದ್ಯತೆ ನೀಡುವ ಜನಪರ ಸಂಕಲ್ಪ."
+                  : "Dedicated to prioritizing the aspirations of Aland's people, resolving local issues, and realizing dreams of sustainable progress."}
               </p>
             </div>
 

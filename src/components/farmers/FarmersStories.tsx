@@ -2,7 +2,6 @@
 
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import ImagePlaceholder from "@/components/common/ImagePlaceholder";
 import { Leaf } from "lucide-react";
 
 export default function FarmersStories() {
@@ -20,6 +19,7 @@ export default function FarmersStories() {
         "The new irrigation plan helped me save water and keep my crops healthy throughout the dry season. My yield improved significantly.",
       imageLabelKn: "ಶ್ರೀ ಮಲ್ಲಿಕಾರ್ಜುನ ಪಾಟೀಲ್, ಆಳಂದ ರೈತರು",
       imageLabelEn: "Mallikarjun Patil, Farmer from Aland",
+      imageUrl: "/images/tur-dal-farms.jpg",
     },
     {
       nameKn: "ಬಸವರಾಜ್ ಗುತ್ತೇದಾರ",
@@ -32,6 +32,7 @@ export default function FarmersStories() {
         "Better soil management and APEDA certification made a real difference in my harvest. My produce fetched premium export prices.",
       imageLabelKn: "ಶ್ರೀ ಬಸವರಾಜ್ ಗುತ್ತೇದಾರ, ಕಲಬುರಗಿ",
       imageLabelEn: "Basavaraj Guttedar, Pulse Producer",
+      imageUrl: "/images/processing-hub.jpg",
     },
     {
       nameKn: "ಶರಣಪ್ಪ ಬಿರಾದಾರ್",
@@ -44,6 +45,7 @@ export default function FarmersStories() {
         "With expert crop guidance and disease monitoring, I spotted wilt disease early and saved over 80% of my harvest.",
       imageLabelKn: "ಶ್ರೀ ಶರಣಪ್ಪ ಬಿರಾದಾರ್, ಅಫ್ಜಲ್‌ಪುರ",
       imageLabelEn: "Sharanappa Biradar, Field Specialist",
+      imageUrl: "/images/farmer-advisory.jpg",
     },
     {
       nameKn: "ಆನಂದ್ ಕುಮಾರ್",
@@ -56,6 +58,7 @@ export default function FarmersStories() {
         "Direct mandi linkage eliminated middleman commissions. For the first time, our community's hard work translated into real profits.",
       imageLabelKn: "ಶ್ರೀ ಆನಂದ್ ಕುಮಾರ್, ಎಫ್‌ಪಿಒ ಮುಖ್ಯಸ್ಥ, ಸೇಡಂ",
       imageLabelEn: "Anand Kumar, FPO Cluster President",
+      imageUrl: "/images/gi-dal-export.jpg",
     },
   ];
 
@@ -98,10 +101,10 @@ export default function FarmersStories() {
               <div>
                 {/* Farmer Image Card */}
                 <div className="relative w-full rounded-2xl overflow-hidden mb-5 bg-emerald-950/40">
-                  <ImagePlaceholder
-                    label={language === "kn" ? item.imageLabelKn : item.imageLabelEn}
-                    height="h-48 sm:h-52"
-                    className="rounded-2xl border-none bg-emerald-900/30"
+                  <img
+                    src={item.imageUrl}
+                    alt={language === "kn" ? item.imageLabelKn : item.imageLabelEn}
+                    className="w-full h-48 sm:h-52 object-cover rounded-2xl group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
 

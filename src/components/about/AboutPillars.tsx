@@ -20,57 +20,57 @@ export default function AboutPillars() {
   const pillars = [
     {
       icon: Sprout,
-      badgeKn: "ರೈತರ ಆರ್ಥಿಕ ಭದ್ರತೆ",
-      badgeEn: "Farmer Security",
+      badgeKn: "ರೈತರ ಹಿತರಕ್ಷಣೆ",
+      badgeEn: "Farmer Welfare",
       badgeBg: "bg-amber-100 text-amber-800 border-amber-200",
-      titleKn: "ರೈತರ ಏಳಿಗೆ & ತೊಗರಿ ರಫ್ತು ಕ್ರಾಂತಿ",
-      titleEn: "Farmer Prosperity & GI Tur Dal Global Hub",
+      titleKn: "ರೈತರ ಪರ ಧ್ವನಿ & ಅಮರಜಾ ನೀರಾವರಿ",
+      titleEn: "Voice for Farmers & Amarja Irrigation",
       descKn:
-        "ಕಲಬುರಗಿಯ ಜಿಐ ಮಾನ್ಯತೆಯುಳ್ಳ ತೊಗರಿ ಬೆಳೆಗೆ ಜಾಗತಿಕ ಮಾರುಕಟ್ಟೆ ಸಂಪರ್ಕ, ದಲ್ಲಾಳಿಗಳ ಹಾವಳಿ ಮುಕ್ತ ನೇರ ಮಾರಾಟ, ಮತ್ತು ಪ್ರತಿ ತಾಲೂಕಿನಲ್ಲಿ ಆಧುನಿಕ ಸೋಲಾರ್ ಶೀತಲ ಗೋದಾಮುಗಳ ಸ್ಥಾಪನೆ.",
+        "ಅಮರ್ಜಾ ಅಣೆಕಟ್ಟು ವ್ಯಾಪ್ತಿಯ ರೈತರ ನೀರಿನ ಕೊರತೆ ನೀಗಿಸುವುದು, ಕಬ್ಬು ಬೆಳೆಗಾರರ ಬಾಕಿ ಹಣ ಶೀಘ್ರ ಪಾವತಿ ಹಾಗೂ ಬೆಳೆ ಹಾನಿ ಪರಿಹಾರವನ್ನು ನೇರವಾಗಿ ರೈತರ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಜಮೆ ಮಾಡಿಸುವುದು.",
       descEn:
-        "Securing global export channels for Kalaburagi's GI-tagged red gram, eliminating middlemen exploitation, guaranteeing fair MSP, and installing solar cold storage hubs across the region.",
+        "Resolving water scarcity under Amarja dam, ensuring prompt sugarcane dues settlement, and delivering direct crop insurance compensation to farmers' bank accounts.",
       accentBorder: "hover:border-amber-400/80",
       glowColor: "from-amber-500/10 to-transparent",
     },
     {
-      icon: ShieldCheck,
-      badgeKn: "ಪಾರದರ್ಶಕತೆ",
-      badgeEn: "Accountability",
-      badgeBg: "bg-red-100 text-red-800 border-red-200",
-      titleKn: "ಪಾರದರ್ಶಕ ಜನಸಂಪರ್ಕ & ಸಾರ್ವಜನಿಕ ಸೇವೆ",
-      titleEn: "Accountable Governance & 24/7 Redressal",
+      icon: HeartHandshake,
+      badgeKn: "ಸಾಮಾಜಿಕ ಸೇವೆ",
+      badgeEn: "Social Welfare",
+      badgeBg: "bg-rose-100 text-rose-800 border-rose-200",
+      titleKn: "ಎಸ್.ಆರ್.ಜಿ ಫೌಂಡೇಶನ್ ಸಮಾಜಮುಖಿ ಸೇವೆ",
+      titleEn: "SRG Foundation & Medical Assistance",
       descKn:
-        "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರ ಕಚೇರಿಗೆ ನೇರ ಪ್ರವೇಶ, ನಾಗರಿಕರ ಕುಂದುಕೊರತೆಗಳ ಡಿಜಿಟಲ್ ಟ್ರ್ಯಾಕಿಂಗ್, ನಿರಂತರ ಗ್ರಾಮ ಸಭೆಗಳು ಹಾಗೂ ಭ್ರಷ್ಟಾಚಾರ ಮುಕ್ತ ಸಾರ್ವಜನಿಕ ಸೌಲಭ್ಯ ವಿತರಣೆ.",
+        "ತಾಲ್ಲೂಕಿನ ಬಡ ಹೆಣ್ಣುಮಗಳ ಓಪನ್ ಹಾರ್ಟ್ ಸರ್ಜರಿಗೆ ₹2.5 ಲಕ್ಷ ನೆರವು, 'ಸರ್ಕಾರಿ ಸೇವೆ ಮನೆ ಬಾಗಿಲಿಗೆ' ಯೋಜನೆ ಹಾಗೂ ಉಚಿತ ಗ್ರಾಮೀಣ ಆರೋಗ್ಯ-ರಕ್ತದಾನ ಶಿಬಿರಗಳ ಆಯೋಜನೆ.",
       descEn:
-        "Open door access to Harshanand Guttedar's public office, 24/7 digital grievance redressal, regular village Grama Sabhas, and accountable local development fund utilization.",
-      accentBorder: "hover:border-red-400/80",
-      glowColor: "from-red-500/10 to-transparent",
+        "Providing full ₹2,50,000 financial aid for girl child open-heart surgery, doorstep delivery of welfare schemes, and comprehensive free medical camps.",
+      accentBorder: "hover:border-rose-400/80",
+      glowColor: "from-rose-500/10 to-transparent",
     },
     {
       icon: GraduationCap,
       badgeKn: "ಯುವ ಸಬಲೀಕರಣ",
-      badgeEn: "Youth & Jobs",
+      badgeEn: "Youth & Skills",
       badgeBg: "bg-indigo-100 text-indigo-800 border-indigo-200",
-      titleKn: "ಯುವಜನ ಕೌಶಲ್ಯಾಭಿವೃದ್ಧಿ & ಉದ್ಯೋಗಾವಕಾಶ",
-      titleEn: "Youth Skill Centers & Local Employment",
+      titleKn: "ಆಳಂದ ಭಾರತ್ ವಿಕಾಸ್ ಅಕಾಡೆಮಿ",
+      titleEn: "Bharat Vikas Academy & Youth Empowerment",
       descKn:
-        "ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷೆಗಳ ಉಚಿತ ತರಬೇತಿ ಕೇಂದ್ರಗಳು, ಸುಸಜ್ಜಿತ ಡಿಜಿಟಲ್ ಲೈಬ್ರರಿಗಳು, ಮತ್ತು ಕಲಬುರಗಿಯಲ್ಲಿ ಸ್ಥಳೀಯ ಯುವಕರಿಗೆ ಉದ್ಯೋಗ ನೀಡುವ ಕೌಶಲ್ಯ ಪಾರ್ಕ್‌ಗಳ ನಿರ್ಮಾಣ.",
+        "ಗ್ರಾಮೀಣ ಯುವಕ-ಯುವತಿಯರಿಗೆ ಉಚಿತ ಕೌಶಲ್ಯಾಭಿವೃದ್ಧಿ ತರಬೇತಿ, ಉದ್ಯೋಗ ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ಮಹಾನಗರಗಳಿಗೆ ವಲಸೆ ತಪ್ಪಿಸಲು ಸ್ಥಳೀಯ ಕೈಗಾರಿಕೆ-ಸ್ವಯಂ ಉದ್ಯೋಗಕ್ಕೆ ಉತ್ತೇಜನ.",
       descEn:
-        "Free competitive exam coaching libraries, modern technical skill development centers, and partnering with industries to generate quality local employment for youth.",
+        "Equipping youth with vocational skill development, employment coaching, and supporting local enterprise to halt distress migration to Mumbai and Pune.",
       accentBorder: "hover:border-indigo-400/80",
       glowColor: "from-indigo-500/10 to-transparent",
     },
     {
-      icon: HeartHandshake,
-      badgeKn: "ಸಾಮಾಜಿಕ ಏಕತೆ",
-      badgeEn: "Social Harmony",
+      icon: ShieldCheck,
+      badgeKn: "ಪಾರದರ್ಶಕತೆ",
+      badgeEn: "Integrity",
       badgeBg: "bg-emerald-100 text-emerald-800 border-emerald-200",
-      titleKn: "ಸಾಮಾಜಿಕ ಸೌಹಾರ್ದತೆ & ಗ್ರಾಮೀಣ ಆರೋಗ್ಯ",
-      titleEn: "Social Harmony & Rural Healthcare",
+      titleKn: "ಗುಣಮಟ್ಟದ ರಸ್ತೆಗಳು & ಭ್ರಷ್ಟಾಚಾರ ವಿರೋಧಿ ಹೋರಾಟ",
+      titleEn: "Quality Roads & Anti-Corruption Fight",
       descKn:
-        "ಎಲ್ಲ ಸಮುದಾಯಗಳ ಒಗ್ಗಟ್ಟು ಮತ್ತು ಗೌರವ, ಸ್ತ್ರೀಶಕ್ತಿ ಸ್ವಸಹಾಯ ಸಂಘಗಳ ಆರ್ಥಿಕ ಸಬಲೀಕರಣ, ಶುದ್ಧ ಕುಡಿಯುವ ನೀರು ಮತ್ತು ಹಳ್ಳಿಹಳ್ಳಿಗಳಿಗೆ ಮೊಬೈಲ್ ಆರೋಗ್ಯ ಕ್ಲಿನಿಕ್ ಸೇವೆ.",
+        "ಆಳಂದ ಕ್ಷೇತ್ರದಲ್ಲಿ ಕಳಪೆ ರಸ್ತೆ ನಿರ್ಮಾಣ ಕಾಮಗಾರಿಗಳ ವಿರುದ್ಧ ಸಾರ್ವಜನಿಕ ಪ್ರತಿಭಟನೆಗಳ ನೇತೃತ್ವ. ದೀರ್ಘಕಾಲ ಬಾಳಿಕೆ ಬರುವ ಗುಣಮಟ್ಟದ ಡಾಂಬರು ಮತ್ತು ಸಿಸಿ ರಸ್ತೆಗಳ ನಿರ್ಮಾಣಕ್ಕೆ ಬದ್ಧತೆ.",
       descEn:
-        "Uniting all communities in harmony, strengthening women's Self Help Groups, ensuring clean drinking water, and deploying mobile healthcare clinics across rural Kalaburagi.",
+        "Leading public struggles against substandard road infrastructure and corruption, ensuring long-lasting asphalt and CC roadways across Aland taluk.",
       accentBorder: "hover:border-emerald-400/80",
       glowColor: "from-emerald-500/10 to-transparent",
     },
@@ -185,10 +185,12 @@ export default function AboutPillars() {
               </blockquote>
 
               <div className="flex items-center gap-4 pt-2">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-400 via-red-500 to-amber-500 p-[2px] shadow-lg shrink-0">
-                  <div className="w-full h-full rounded-full bg-black flex items-center justify-center">
-                    <span className="font-extrabold text-amber-400 text-xl">ಹ</span>
-                  </div>
+                <div className="w-13 h-13 rounded-full bg-gradient-to-tr from-amber-400 via-red-500 to-amber-500 p-[2px] shadow-lg shrink-0 overflow-hidden">
+                  <img
+                    src="/images/portrait-harshanand.jpg"
+                    alt="Shri Harshanand Guttedar"
+                    className="w-full h-full rounded-full object-cover object-top"
+                  />
                 </div>
 
                 <div>

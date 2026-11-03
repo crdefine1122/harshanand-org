@@ -132,6 +132,23 @@ export default function PortalArticlesPage() {
     setPage(1);
   };
 
+  const getArticleCoverImage = (cat: string) => {
+    const c = (cat || "").toLowerCase();
+    if (c.includes("farmer") || c.includes("export") || c.includes("tur") || c.includes("ರೈತ")) {
+      return "/images/gi-dal-export.jpg";
+    }
+    if (c.includes("education") || c.includes("school") || c.includes("library") || c.includes("ಶಿಕ್ಷಣ")) {
+      return "/images/taluk-library.jpg";
+    }
+    if (c.includes("health") || c.includes("clinic") || c.includes("ಆರೋಗ್ಯ")) {
+      return "/images/health-camp.jpg";
+    }
+    if (c.includes("youth") || c.includes("job") || c.includes("ಯುವ")) {
+      return "/images/youth-skill-drive.jpg";
+    }
+    return "/images/townhall-aland.jpg";
+  };
+
   const categoryTabs = [
     { id: "all", labelKn: "ಎಲ್ಲಾ ಲೇಖನಗಳು", labelEn: "All Articles" },
     { id: "farmers", labelKn: "ರೈತರು & ಕೃಷಿ", labelEn: "Farmers & Agri" },
@@ -222,7 +239,7 @@ export default function PortalArticlesPage() {
 
             <div className="w-8 h-8 rounded-full border-2 border-amber-400 p-0.5 overflow-hidden">
               <img
-                src="/images/hero.jpg"
+                src="/images/portrait-harshanand.jpg"
                 alt="Profile"
                 className="w-full h-full rounded-full object-cover object-top"
               />
@@ -357,11 +374,20 @@ export default function PortalArticlesPage() {
                 <Link
                   key={item.id}
                   href={`/articles/${item.id}?from=portal`}
-                  className="bg-white rounded-3xl p-5 border border-slate-200/80 hover:border-amber-400 hover:shadow-md transition-all duration-200 flex flex-col justify-between group cursor-pointer"
+                  className="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 hover:border-amber-400 hover:shadow-md transition-all duration-200 flex flex-col justify-between group cursor-pointer overflow-hidden"
                 >
                   <div>
+                    {/* Article Image Banner */}
+                    <div className="relative w-full h-40 sm:h-44 rounded-2xl overflow-hidden mb-3 bg-slate-100">
+                      <img
+                        src={getArticleCoverImage(item.category)}
+                        alt={title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+
                     {/* Top Badges */}
-                    <div className="flex items-center justify-between gap-2 mb-3">
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
                       <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70">
                         {getCategoryLabel(item.category)}
                       </span>

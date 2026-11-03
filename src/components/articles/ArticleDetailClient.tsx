@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ImagePlaceholder from "@/components/common/ImagePlaceholder";
 import { useLanguage } from "@/context/LanguageContext";
 import { Article, ARTICLES_DATA } from "@/data/mockData";
 import { 
@@ -148,10 +147,10 @@ export default function ArticleDetailClient({ article }: ArticleDetailClientProp
 
           {/* Featured Image */}
           <div className="rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-slate-100">
-            <ImagePlaceholder
-              label={language === "kn" ? article.imageLabelKn : article.imageLabelEn}
-              height="h-[300px] sm:h-[420px]"
-              className="rounded-none border-none"
+            <img
+              src={article.imageUrl || "/images/gi-dal-export.jpg"}
+              alt={language === "kn" ? article.imageLabelKn : article.imageLabelEn}
+              className="w-full h-[300px] sm:h-[420px] object-cover"
             />
           </div>
 

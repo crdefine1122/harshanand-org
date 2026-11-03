@@ -286,8 +286,8 @@ export default function AdminLoginPage() {
           {/* Leader Photo */}
           <div className="relative w-72 h-72 rounded-full p-2.5 bg-gradient-to-tr from-amber-400 via-red-500 to-amber-400 shadow-2xl overflow-hidden group">
             <img
-              src="/images/hero.jpg"
-              alt="Harshanand Guttedar addressing citizens"
+              src="/images/portrait-harshanand.jpg"
+              alt="Shri Harshanand Guttedar"
               className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-500"
             />
           </div>

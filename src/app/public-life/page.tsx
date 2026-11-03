@@ -5,14 +5,13 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeroBanner from "@/components/common/PageHeroBanner";
-import ImagePlaceholder from "@/components/common/ImagePlaceholder";
 import { useLanguage } from "@/context/LanguageContext";
-import { 
-  Award, 
-  ShieldCheck, 
-  HeartHandshake, 
-  Users, 
-  Scale, 
+import {
+  Award,
+  ShieldCheck,
+  HeartHandshake,
+  Users,
+  Scale,
   ArrowRight,
   Flame,
   CheckCircle2
@@ -24,31 +23,31 @@ export default function PublicLifePage() {
   const achievements = [
     {
       icon: Flame,
-      titleKn: "ಅನ್ನದಾತರ ಹಕ್ಕುಗಳಿಗಾಗಿ ನಿರ್ಭೀತ ಹೋರಾಟ",
-      titleEn: "Fearless Advocacy for Farmer MSP",
-      descKn: "ಕಲಬುರಗಿಯ ತೊಗರಿ ಬೆಳೆಗಾರರಿಗೆ ರಾಜ್ಯ ಸರ್ಕಾರದ ಬೆಂಬಲ ಬೆಲೆ ವಿಳಂಬವಾದಾಗ, ಬೀದಿಗಿಳಿದು ರೈತರೊಂದಿಗೆ ಧರಣಿ ನಡೆಸಿ ತ್ವರಿತ ಪರಿಹಾರ ಕೊಡಿಸಿದ ಬದ್ಧತೆ.",
-      descEn: "Standing shoulder-to-shoulder with pulse farmers in mass sit-ins to enforce immediate state procurement and prevent distress distress sales.",
-    },
-    {
-      icon: HeartHandshake,
-      titleKn: "ಸಂಕಷ್ಟದ ಸಮಯದಲ್ಲಿ ಮನೆ ಮನೆಗೆ ನೆರವು",
-      titleEn: "Crisis Relief & Grassroots Healthcare",
-      descKn: "ಕೋವಿಡ್ ಮತ್ತು ಭೀಕರ ಪ್ರವಾಹದ ಬಿಕ್ಕಟ್ಟಿನಲ್ಲಿ ಸ್ವತಃ ಹಳ್ಳಿಗಳಿಗೆ ತೆರಳಿ ಉಚಿತ ಆಕ್ಸಿಜನ್, ಆಹಾರ ಧಾನ್ಯ ಕಿಟ್‌ಗಳು ಮತ್ತು ವೈದ್ಯಕೀಯ ಶಿಬಿರಗಳ ಆಯೋಜನೆ.",
-      descEn: "Mobilizing comprehensive emergency food kits, oxygen concentrators, and field medical camps to remote villages during natural and public health crises.",
+      titleKn: "ಅಮರ್ಜಾ ನೀರಾವರಿ & ರೈತರ ಪರ ಧ್ವನಿ",
+      titleEn: "Voice for Farmers & Amarja Dam Water",
+      descKn: "ಅಮರ್ಜಾ ಅಣೆಕಟ್ಟು ವ್ಯಾಪ್ತಿಯಲ್ಲಿ ಕಬ್ಬು ಬೆಳೆಗಾರರ ನೀರಿನ ಸಮಸ್ಯೆ ಮತ್ತು ಬಾಕಿ ಹಣ ಶೀಘ್ರ ಪಾವತಿಗೆ ಆಗ್ರಹಿಸಿ ಜಿಲ್ಲಾಡಳಿತಕ್ಕೆ ಎಚ್ಚರಿಕೆ ನೀಡಿ ರೈತರ ಪರವಾಗಿ ನಿಂತ ಹೋರಾಟ.",
+      descEn: "Fought for sugarcane growers in Amarja Dam region regarding water scarcity and demanded prompt clearance of pending dues from administration.",
     },
     {
       icon: Scale,
-      titleKn: "ಭ್ರಷ್ಟಾಚಾರ ರಹಿತ, ಪಾರದರ್ಶಕ ಜನಸೇವೆ",
-      titleEn: "Zero Tolerance to Inefficiency & Corruption",
-      descKn: "ಸಾರ್ವಜನಿಕ ಅನುದಾನವು ಕಡತಗಳಲ್ಲಿ ಉಳಿಯದೆ ನೇರವಾಗಿ ಹಳ್ಳಿಯ ಫಲಾನುಭವಿಗಳಿಗೆ ತಲುಪುವಂತೆ ಕಟ್ಟುನಿಟ್ಟಿನ ನಿಗಾ ಮತ್ತು ತಾಲೂಕು ಅಧಿಕಾರಿಗಳೊಂದಿಗೆ ನೇರ ಸಭೆಗಳು.",
-      descEn: "Ensuring every rupee allocated for rural borewells, roads, and pensions reaches beneficiaries without leakage or bureaucratic delays.",
+      titleKn: "ಕಳಪೆ ರಸ್ತೆಗಳ ವಿರುದ್ಧ ಬೃಹತ್ ಪ್ರತಿಭಟನೆ",
+      titleEn: "Protests Against Substandard Roads",
+      descKn: "ಆಳಂದ ಭಾಗದಲ್ಲಿ KKRDB ಅನುದಾನದಡಿ ನಿರ್ಮಿಸಲಾದ ಕಳಪೆ ರಸ್ತೆ ಕಾಮಗಾರಿಗಳು ಹಾಗೂ ಭ್ರಷ್ಟಾಚಾರದ ವಿರುದ್ಧ ಸಾರ್ವಜನಿಕ ಪ್ರತಿಭಟನೆಗಳ ಮುಂಚೂಣಿ ನೇತೃತ್ವ.",
+      descEn: "Led mass public protests opposing poor quality road construction and percentage politics under KKRDB grants across Aland constituency.",
     },
     {
       icon: Users,
-      titleKn: "ಸರ್ವಧರ್ಮ ಸೌಹಾರ್ದತೆ & ಸಾಮರಸ್ಯ",
-      titleEn: "Promoting Inter-Faith Harmony & Unity",
-      descKn: "ಆಳಂದ ಮತ್ತು ಕಲಬುರಗಿಯ ಎಲ್ಲಾ ಧರ್ಮ, ಜಾತಿ ಮತ್ತು ಸಮುದಾಯಗಳ ಜನರನ್ನು ಒಗ್ಗೂಡಿಸಿ ಶಾಂತಿ ಮತ್ತು ಸಹಬಾಳ್ವೆಗೆ ಸದಾ ಮುಂಚೂಣಿ ನಾಯಕತ್ವ.",
-      descEn: "Uniting all communities, celebrating cultural diversity, and standing firm as a bridge of trust and social harmony across the district.",
+      titleKn: "ಗ್ರಾಮ ವಾಸ್ತವ್ಯ & ಜನಸಂಪರ್ಕ ಸಭೆಗಳು",
+      titleEn: "Village Stays & Tanda Outreach",
+      descKn: "ಮಟಕಿ ತಾಂಡಾ ಸೇರಿದಂತೆ ಹತ್ತಾರು ಹಳ್ಳಿಗಳಿಗೆ ನಿರಂತರ ಭೇಟಿ, ಗ್ರಾಮ ವಾಸ್ತವ್ಯ ನಡೆಸಿ ಬಡವರು, ರೈತರು ಹಾಗೂ ವಿಶೇಷ ಚೇತನರ ಅಹವಾಲು ಸ್ವೀಕಾರ.",
+      descEn: "Regular village stays and public outreach meetings across dozens of hamlets and tandas like Mataki Tanda to resolve local grievances.",
+    },
+    {
+      icon: Award,
+      titleKn: "ಕರ್ನಾಟಕ ಟಿವಿ ಲೀಡರ್ ಅವಾರ್ಡ್",
+      titleEn: "Karnataka TV Leader Award",
+      descKn: "ಕಲ್ಯಾಣ ಕರ್ನಾಟಕ ಭಾಗದಿಂದ ಯುವ ನಾಯಕತ್ವ, ಜನಪರ ಹೋರಾಟ ಹಾಗೂ ಸಮಾಜ ಸೇವೆಯನ್ನು ಗುರುತಿಸಿ 'ಜನಮೆಚ್ಚಿದ ಯುವನಾಯಕ' ಪ್ರಶಸ್ತಿ ಗೌರವ.",
+      descEn: "Honored with the prestigious State-level Karnataka TV Leader Award (Janamechchida Yuvanaayaka) for exemplary grassroots leadership.",
     },
   ];
 
@@ -84,10 +83,10 @@ export default function PublicLifePage() {
 
       <section className="py-12 sm:py-16 lg:py-20 bg-white" aria-label="Public Life Highlights">
         <div className="w-full px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 2xl:px-20 max-w-7xl mx-auto space-y-16">
-          
+
           {/* Main Feature: Leadership in Action */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            
+
             <div className="lg:col-span-6 space-y-5">
               <span className="text-xs font-bold tracking-widest text-slate-800 uppercase flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[#b91c1c]" />
@@ -130,14 +129,14 @@ export default function PublicLifePage() {
 
             <div className="lg:col-span-6">
               <div className="rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-slate-100">
-                <ImagePlaceholder
-                  label={
+                <img
+                  src="/images/public-rally.jpg"
+                  alt={
                     language === "kn"
                       ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರು ಜನರನ್ನು ಉದ್ದೇಶಿಸಿ ಮಾತನಾಡುತ್ತಿರುವ ಕ್ಷಣ"
                       : "Harshanand Guttedar addressing citizens at a district convention"
                   }
-                  height="h-[360px] sm:h-[440px]"
-                  className="rounded-none border-none"
+                  className="w-full h-[360px] sm:h-[440px] object-cover"
                 />
               </div>
             </div>

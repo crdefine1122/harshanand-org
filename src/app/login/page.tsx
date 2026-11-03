@@ -4,11 +4,11 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
-import { 
-  ArrowLeft, 
-  ChevronDown, 
-  RefreshCw, 
-  CheckCircle2, 
+import {
+  ArrowLeft,
+  ChevronDown,
+  RefreshCw,
+  CheckCircle2,
   AlertCircle,
   Lock,
   Volume2,
@@ -232,12 +232,12 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen w-full bg-white text-slate-800 flex flex-col lg:flex-row font-sans">
-      
+
       {/* =========================================================================
           LEFT SECTION: Visual Showcase (Hidden on Small Screens, Visible on Desktop)
           ========================================================================= */}
       <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-amber-50/90 via-red-50/40 to-blue-50/60 p-12 xl:p-16 flex-col justify-between relative overflow-hidden border-r border-slate-100">
-        
+
         {/* Ambient Decorative Blurs */}
         <div className="absolute top-12 right-12 w-80 h-80 bg-amber-300/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-12 left-12 w-80 h-80 bg-red-300/20 rounded-full blur-3xl pointer-events-none" />
@@ -263,7 +263,7 @@ export default function LoginPage() {
 
         {/* Center Artwork & Floating Widgets */}
         <div className="relative z-10 my-auto py-8 flex flex-col items-center">
-          
+
           {/* Floating Widget 1: Direct Helpline */}
           <div className="self-start mb-6 px-4 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-lg flex items-center gap-3">
             <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
@@ -282,8 +282,8 @@ export default function LoginPage() {
           {/* Leader Photo */}
           <div className="relative w-72 h-72 rounded-full p-2.5 bg-gradient-to-tr from-amber-400 via-red-500 to-amber-400 shadow-2xl overflow-hidden group">
             <img
-              src="/images/hero.jpg"
-              alt="Harshanand Guttedar addressing citizens"
+              src="/images/portrait-harshanand.jpg"
+              alt="Shri Harshanand Guttedar"
               className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-500"
             />
           </div>
@@ -328,7 +328,7 @@ export default function LoginPage() {
           RIGHT SECTION: Form Area (Full Width on Small Screens, 50% on Desktop)
           ========================================================================= */}
       <div className="w-full lg:w-1/2 flex flex-col justify-between px-6 sm:px-12 md:px-16 lg:px-16 xl:px-24 py-8 sm:py-12 min-h-screen bg-white">
-        
+
         {/* Top Bar: Back to Home + Segmented Language Switcher */}
         <div className="flex items-center justify-between mb-8 sm:mb-12">
           <Link
@@ -344,22 +344,20 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => setLanguage("kn")}
-              className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                language === "kn"
-                  ? "bg-amber-400 text-slate-950 shadow-sm font-extrabold"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
+              className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${language === "kn"
+                ? "bg-amber-400 text-slate-950 shadow-sm font-extrabold"
+                : "text-slate-600 hover:text-slate-900"
+                }`}
             >
               ಕನ್ನಡ
             </button>
             <button
               type="button"
               onClick={() => setLanguage("en")}
-              className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                language === "en"
-                  ? "bg-amber-400 text-slate-950 shadow-sm font-extrabold"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
+              className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${language === "en"
+                ? "bg-amber-400 text-slate-950 shadow-sm font-extrabold"
+                : "text-slate-600 hover:text-slate-900"
+                }`}
             >
               English
             </button>
@@ -368,7 +366,7 @@ export default function LoginPage() {
 
         {/* Center Main Form */}
         <div className="my-auto max-w-md w-full mx-auto">
-          
+
           {/* Mobile-only brand badge (visible when left showcase is hidden) */}
           <div className="lg:hidden flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 via-red-500 to-amber-500 p-[2px] shadow-md">
@@ -398,11 +396,10 @@ export default function LoginPage() {
           {/* Dynamic Single Status Notification Box (Updates In-Place) */}
           {(error || successMsg) && (
             <div
-              className={`mb-6 p-3.5 rounded-2xl text-xs flex items-center justify-between gap-3 transition-all ${
-                error
-                  ? "bg-red-50 border border-red-200 text-red-700"
-                  : "bg-emerald-50 border border-emerald-200 text-emerald-800"
-              }`}
+              className={`mb-6 p-3.5 rounded-2xl text-xs flex items-center justify-between gap-3 transition-all ${error
+                ? "bg-red-50 border border-red-200 text-red-700"
+                : "bg-emerald-50 border border-emerald-200 text-emerald-800"
+                }`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 {error ? (
@@ -430,7 +427,7 @@ export default function LoginPage() {
 
           {/* Form */}
           <form onSubmit={handleVerifyOtp} className="space-y-5">
-            
+
             {/* Phone Number Input */}
             <div>
               <label className="block text-xs sm:text-sm font-semibold text-slate-700 mb-2">

@@ -4,18 +4,17 @@ import React, { useState, useEffect, useCallback } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeroBanner from "@/components/common/PageHeroBanner";
-import ImagePlaceholder from "@/components/common/ImagePlaceholder";
 import { useLanguage } from "@/context/LanguageContext";
-import { 
-  Calendar, 
-  Clock, 
-  MapPin, 
-  ArrowRight, 
-  CheckCircle2, 
-  Users, 
-  Search, 
-  X, 
-  ChevronLeft, 
+import {
+  Calendar,
+  Clock,
+  MapPin,
+  ArrowRight,
+  CheckCircle2,
+  Users,
+  Search,
+  X,
+  ChevronLeft,
   ChevronRight,
   PhoneCall,
   Phone,
@@ -119,11 +118,11 @@ export default function EventsPage() {
   const formatEventDate = (dateStr: string) => {
     try {
       const d = new Date(dateStr);
-      const options: Intl.DateTimeFormatOptions = { 
-        day: "numeric", 
-        month: "long", 
-        year: "numeric", 
-        weekday: "short" 
+      const options: Intl.DateTimeFormatOptions = {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        weekday: "short"
       };
       if (language === "kn") {
         return d.toLocaleDateString("kn-IN", options);
@@ -132,6 +131,20 @@ export default function EventsPage() {
     } catch {
       return dateStr;
     }
+  };
+
+  const getEventFallbackImage = (category: string) => {
+    const cat = (category || "").toLowerCase();
+    if (cat.includes("farmer") || cat.includes("agri") || cat.includes("ರೈತ")) {
+      return "/images/farmer-advisory.jpg";
+    }
+    if (cat.includes("youth") || cat.includes("job") || cat.includes("career") || cat.includes("ಯುವ")) {
+      return "/images/youth-skill-drive.jpg";
+    }
+    if (cat.includes("grievance") || cat.includes("hearing") || cat.includes("ಜನಸ್ಪಂದನ") || cat.includes("ಕುಂದುಕೊರತೆ")) {
+      return "/images/townhall-aland.jpg";
+    }
+    return "/images/public-rally.jpg";
   };
 
   const categoryTabs = [
@@ -148,26 +161,26 @@ export default function EventsPage() {
       <Navbar />
 
       <PageHeroBanner
-        badgeKn="ಸಾರ್ವಜನಿಕ ಕಾರ್ಯಕ್ರಮಗಳು"
-        badgeEn="PUBLIC EVENTS & RALLIES"
+        badgeKn="ಕಾರ್ಯಕ್ರಮಗಳು"
+        badgeEn="CONSTITUENCY EVENTS"
         titleKn={
           <>
-            ಸಾರ್ವಜನಿಕ ಸಮಾವೇಶಗಳು &{" "}
+            ಅಭಿವೃದ್ಧಿಯ ಚಿಂತನೆ,{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-red-400">
-              ಜನಸಂಪರ್ಕ ಸಭೆಗಳು
+              ಜನಸೇವೆಯ ಬದ್ಧತೆ!
             </span>
           </>
         }
         titleEn={
           <>
-            Public Town Halls &{" "}
+            Vision for Development,{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-red-400">
-              Community Forums
+              Commitment to Public Service!
             </span>
           </>
         }
-        subtitleKn="ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರೊಂದಿಗೆ ನೇರ ಸಂವಾದ, ತಾಲೂಕು ಮಟ್ಟದ ಸಾರ್ವಜನಿಕ ಸಭೆಗಳು ಮತ್ತು ಕೃಷಿ ಸಮಾವೇಶಗಳ ಅಧಿಕೃತ ವಿವರಗಳು."
-        subtitleEn="Join upcoming town halls, farmer assemblies, grievance darshan, and youth leadership forums led by Shri Harshanand Guttedar across Kalaburagi."
+        subtitleKn="ಕ್ಷೇತ್ರದ ಸರ್ವಾಂಗೀಣ ದೃಷ್ಟಿಯಿಂದ ಆಗಬೇಕಾಗಿರುವ ಕಾಮಗಾರಿಗಳು, ಅಭಿವೃದ್ಧಿ ಯೋಜನೆಗಳು ಹಾಗೂ ಜನಸೇವೆಯ ಅಧಿಕೃತ ವೇಳಾಪಟ್ಟಿ — ಜನರ ಜೊತೆ, ಜನರಿಗಾಗಿ, ಆಳಂದದ ಪ್ರಗತಿಗಾಗಿ!"
+        subtitleEn="All works, development projects, and public service schedules required for the comprehensive growth of the constituency — with the people, for the people!"
         breadcrumbLabelKn="ಕಾರ್ಯಕ್ರಮಗಳು"
         breadcrumbLabelEn="Events"
         icon={Calendar}
@@ -176,7 +189,7 @@ export default function EventsPage() {
       {/* Main Events Content Section */}
       <section className="py-10 sm:py-16 lg:py-20 bg-white" aria-label="Events List">
         <div className="w-full px-4 sm:px-8 md:px-10 lg:px-12 xl:px-16 2xl:px-20 max-w-7xl mx-auto space-y-8">
-          
+
           {/* Controls: Search Bar & Filter Tabs */}
           <div className="space-y-4">
             {/* Search Input */}
@@ -227,11 +240,10 @@ export default function EventsPage() {
                 <button
                   key={tab.id}
                   onClick={() => handleFilterChange(tab.id)}
-                  className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all shrink-0 cursor-pointer ${
-                    filter === tab.id
-                      ? "bg-slate-900 text-white shadow-md shadow-slate-900/20"
-                      : "bg-slate-100 hover:bg-slate-200/80 text-slate-700"
-                  }`}
+                  className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all shrink-0 cursor-pointer ${filter === tab.id
+                    ? "bg-slate-900 text-white shadow-md shadow-slate-900/20"
+                    : "bg-slate-100 hover:bg-slate-200/80 text-slate-700"
+                    }`}
                 >
                   {language === "kn" ? tab.labelKn : tab.labelEn}
                 </button>
@@ -269,7 +281,7 @@ export default function EventsPage() {
                 {language === "kn" ? "ಯಾವುದೇ ಕಾರ್ಯಕ್ರಮಗಳು ಕಂಡುಬಂದಿಲ್ಲ" : "No Events Found"}
               </h3>
               <p className="text-xs text-slate-500 max-w-md mx-auto">
-                {language === "kn" 
+                {language === "kn"
                   ? "ಆಯ್ಕೆ ಮಾಡಿದ ವರ್ಗದಲ್ಲಿ ಯಾವುದೇ ಕಾರ್ಯಕ್ರಮಗಳು ಪ್ರಕಟವಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ಬೇರೆ ವರ್ಗವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಅಥವಾ ಶೋಧನೆಯನ್ನು ಮರುಹೊಂದಿಸಿ."
                   : "No events matched your search query or category filter. Check back soon or reset your filters."}
               </p>
@@ -294,30 +306,21 @@ export default function EventsPage() {
                 >
                   {/* Event Image (Left Column: md:col-span-5) */}
                   <div className="md:col-span-5 relative overflow-hidden bg-slate-100 min-h-[220px]">
-                    {evt.banner_url ? (
-                      <img
-                        src={evt.banner_url}
-                        alt={language === "kn" ? evt.title_kn : evt.title_en}
-                        className="w-full h-64 sm:h-72 md:h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      <ImagePlaceholder
-                        label={language === "kn" ? evt.title_kn : evt.title_en}
-                        height="h-64 sm:h-72 md:h-full"
-                        className="w-full h-full rounded-none border-none group-hover:scale-105 transition-transform duration-500"
-                      />
-                    )}
+                    <img
+                      src={evt.banner_url || getEventFallbackImage(evt.category)}
+                      alt={language === "kn" ? evt.title_kn : evt.title_en}
+                      className="w-full h-64 sm:h-72 md:h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
 
                     <div className="absolute top-4 left-4 flex items-center gap-1.5">
-                      <span className={`px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase shadow-sm ${
-                        evt.status === "upcoming" 
-                          ? "bg-emerald-600 text-white" 
-                          : evt.status === "completed"
-                            ? "bg-slate-700 text-white"
-                            : "bg-rose-600 text-white"
-                      }`}>
-                        {evt.status === "upcoming" 
-                          ? (language === "kn" ? "ಮುಂಬರುವ ಸಭೆ" : "Upcoming") 
+                      <span className={`px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase shadow-sm ${evt.status === "upcoming"
+                        ? "bg-emerald-600 text-white"
+                        : evt.status === "completed"
+                          ? "bg-slate-700 text-white"
+                          : "bg-rose-600 text-white"
+                        }`}>
+                        {evt.status === "upcoming"
+                          ? (language === "kn" ? "ಮುಂಬರುವ ಸಭೆ" : "Upcoming")
                           : evt.status === "completed"
                             ? (language === "kn" ? "ಮುಕ್ತಾಯಗೊಂಡಿದೆ" : "Completed")
                             : (language === "kn" ? "ರದ್ದುಗೊಂಡಿದೆ" : "Cancelled")}
@@ -336,7 +339,7 @@ export default function EventsPage() {
                         {language === "kn" ? evt.title_kn : evt.title_en}
                       </h2>
                       <p className="text-slate-600 text-xs sm:text-sm lg:text-base leading-relaxed line-clamp-3">
-                        {language === "kn" 
+                        {language === "kn"
                           ? evt.description_kn || evt.description_en || "ಆಳಂದ ಮತಕ್ಷೇತ್ರದ ಸಾರ್ವಜನಿಕ ಕಾರ್ಯಕ್ರಮ."
                           : evt.description_en || evt.description_kn || "Constituency public event."}
                       </p>
@@ -400,7 +403,7 @@ export default function EventsPage() {
           {pagination.totalPages > 1 && (
             <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
               <span className="text-xs text-slate-500">
-                {language === "kn" 
+                {language === "kn"
                   ? `ಪುಟ ${pagination.page} / ${pagination.totalPages} (ಒಟ್ಟು ${pagination.total} ಕಾರ್ಯಕ್ರಮಗಳು)`
                   : `Page ${pagination.page} of ${pagination.totalPages} (${pagination.total} total events)`}
               </span>
@@ -421,11 +424,10 @@ export default function EventsPage() {
                     key={pNum}
                     type="button"
                     onClick={() => setPage(pNum)}
-                    className={`w-8 h-8 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      pagination.page === pNum
-                        ? "bg-slate-900 text-white shadow-xs"
-                        : "border border-slate-200 hover:bg-slate-50 text-slate-700"
-                    }`}
+                    className={`w-8 h-8 rounded-xl text-xs font-bold transition-all cursor-pointer ${pagination.page === pNum
+                      ? "bg-slate-900 text-white shadow-xs"
+                      : "border border-slate-200 hover:bg-slate-50 text-slate-700"
+                      }`}
                   >
                     {pNum}
                   </button>
@@ -531,8 +533,8 @@ export default function EventsPage() {
                   >
                     <PhoneCall className="w-4 h-4" />
                     <span>
-                      {language === "kn" 
-                        ? `ಸಂಯೋಜಕರನ್ನು ಸಂಪರ್ಕಿಸಿ: ${selectedEventModal.contact_phone}` 
+                      {language === "kn"
+                        ? `ಸಂಯೋಜಕರನ್ನು ಸಂಪರ್ಕಿಸಿ: ${selectedEventModal.contact_phone}`
                         : `Call Coordinator: ${selectedEventModal.contact_phone}`}
                     </span>
                   </a>

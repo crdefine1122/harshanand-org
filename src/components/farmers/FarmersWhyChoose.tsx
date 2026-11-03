@@ -2,19 +2,18 @@
 
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import ImagePlaceholder from "@/components/common/ImagePlaceholder";
 import { Leaf, Droplets, Target } from "lucide-react";
 
 export default function FarmersWhyChoose() {
   const { language } = useLanguage();
 
   return (
-    <section 
+    <section
       className="bg-white text-slate-900 py-8 sm:py-12 lg:py-14 border-b border-slate-100"
       aria-label="Why Choose Our Farming Platform"
     >
       <div className="w-full px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 2xl:px-20 max-w-7xl mx-auto">
-        
+
         {/* =========================================================
             HEADER (Exact Reference Screenshot 3)
             ========================================================= */}
@@ -40,7 +39,7 @@ export default function FarmersWhyChoose() {
             (Exact Reference Screenshot 3)
             ========================================================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-          
+
           {/* 1. LEFT CARD: Soil Health Management */}
           <div className="lg:col-span-4 rounded-3xl p-8 sm:p-10 flex flex-col justify-between bg-[#082816] text-white shadow-xl">
             <div>
@@ -71,14 +70,14 @@ export default function FarmersWhyChoose() {
           {/* 2. CENTER CARD: Farmer in Sunlight Photo */}
           <div className="lg:col-span-4 rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-slate-100 flex items-center">
             <div className="relative w-full h-[320px] sm:h-[400px] lg:h-full">
-              <ImagePlaceholder
-                label={
+              <img
+                src="/images/tur-dal-farms.jpg"
+                alt={
                   language === "kn"
                     ? "ಕಲಬುರಗಿ ಹೊಲದಲ್ಲಿ ಸಮೃದ್ಧ ಬೆಳೆ ಪರಿಶೀಲಿಸುತ್ತಿರುವ ರೈತ"
                     : "Kalaburagi Farmer inspecting healthy pulse crops in sunlit field"
                 }
-                height="h-full"
-                className="w-full h-full rounded-none border-none bg-emerald-950/20"
+                className="w-full h-full object-cover"
               />
             </div>
           </div>

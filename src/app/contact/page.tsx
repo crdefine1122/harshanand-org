@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeroBanner from "@/components/common/PageHeroBanner";
-import ImagePlaceholder from "@/components/common/ImagePlaceholder";
 import { useLanguage } from "@/context/LanguageContext";
 import { 
   Phone, 
@@ -71,27 +70,27 @@ export default function ContactPage() {
       <Navbar />
 
       <PageHeroBanner
-        badgeKn="ನೇರ ಜನಸಂಪರ್ಕ"
-        badgeEn="DIRECT CITIZEN OUTREACH"
+        badgeKn="ಪ್ರಜಾಸಂಪರ್ಕ"
+        badgeEn="PUBLIC CONTACT"
         titleKn={
           <>
-            ನಮ್ಮ ಕಚೇರಿಯನ್ನು{" "}
+            ಸಮಸ್ಯೆಗಳಿಗೆ ಸ್ಪಂದನೆ,{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-red-400">
-              ಸಂಪರ್ಕಿಸಿ
+              ಅಭಿವೃದ್ಧಿಗೆ ಬದ್ಧತೆ!
             </span>
           </>
         }
         titleEn={
           <>
-            Get in Touch with{" "}
+            Response to Problems,{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-red-400">
-              Our Public Office
+              Commitment to Development!
             </span>
           </>
         }
-        subtitleKn="ಸಾರ್ವಜನಿಕ ಕುಂದುಕೊರತೆ, ಕೃಷಿ ರಫ್ತು ಮಾರ್ಗದರ್ಶನ ಅಥವಾ ಕಚೇರಿ ಭೇಟಿಗಾಗಿ ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರ ತಂಡದೊಂದಿಗೆ ನೇರ ಸಂಪರ್ಕದಲ್ಲಿರಿ."
-        subtitleEn="Reach out to Shri Harshanand Guttedar's public secretariat for citizen grievances, farmer export advisory, or official meetings."
-        breadcrumbLabelKn="ಸಂಪರ್ಕ"
+        subtitleKn="ಆಳಂದ ನನ್ನ ಕನಸಿನ ಕ್ಷೇತ್ರ. ಕ್ಷೇತ್ರದ ಸಮಗ್ರ ಅಭಿವೃದ್ಧಿಗಾಗಿ ನಿಮ್ಮೆಲ್ಲರ ಸೇವಕನಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದ್ದೇನೆ. ಬನ್ನಿ, ಜೊತೆಯಾಗಿ ಸಾಗೋಣ!"
+        subtitleEn="Aland is my dream constituency. Working wholeheartedly as your servant for comprehensive progress. Let us walk together as one!"
+        breadcrumbLabelKn="ಪ್ರಜಾಸಂಪರ್ಕ"
         breadcrumbLabelEn="Contact"
         icon={Phone}
       />
@@ -193,14 +192,14 @@ export default function ContactPage() {
             {/* LEFT: Leader Addressing Public Photo (Exact Reference Screenshot 2) */}
             <div className="lg:col-span-5">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-slate-100 group">
-                <ImagePlaceholder
-                  label={
+                <img
+                  src="/images/farmer-advisory.jpg"
+                  alt={
                     language === "kn"
                       ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಸಾರ್ವಜನಿಕರೊಂದಿಗೆ ಸಂವಾದ"
                       : "Shri Harshanand Guttedar addressing citizens at town hall"
                   }
-                  height="h-[380px] sm:h-[460px] lg:h-[520px]"
-                  className="rounded-none border-none bg-slate-50 group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-[380px] sm:h-[460px] lg:h-[520px] object-cover group-hover:scale-105 transition-transform duration-500 rounded-3xl"
                 />
 
                 <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-black/75 backdrop-blur-md text-white border border-white/20">
@@ -218,6 +217,20 @@ export default function ContactPage() {
             <div className="lg:col-span-7">
               <div className="rounded-3xl p-7 sm:p-10 border border-slate-200/90 bg-white shadow-xl">
                 
+                <div className="mb-6 border-b border-slate-100 pb-4">
+                  <span className="text-xs font-bold text-red-600 uppercase tracking-widest block mb-1">
+                    {language === "kn" ? "ಜನಸಂಪರ್ಕ ಪೋರ್ಟಲ್" : "CITIZEN HELPLINE"}
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                    {language === "kn" ? "ನಮ್ಮ ಆಳಂದ, ನಮ್ಮ ಜವಾಬ್ದಾರಿ, ನಮ್ಮ ಭವಿಷ್ಯ!" : "Our Aland, Our Responsibility, Our Future!"}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                    {language === "kn"
+                      ? "ನಿಮ್ಮ ಆಲೋಚನೆಗಳು, ಸ್ಥಳೀಯ ಸಮಸ್ಯೆಗಳು ಮತ್ತು ಸಲಹೆಗಳನ್ನು ನೇರವಾಗಿ ನಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ."
+                      : "Share your thoughts, civic issues, and suggestions directly with our public secretariat."}
+                  </p>
+                </div>
+
                 {submitted ? (
                   <div className="py-14 text-center space-y-4">
                     <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-sm">
@@ -244,7 +257,7 @@ export default function ContactPage() {
                         <input
                           type="text"
                           required
-                          placeholder={language === "kn" ? "ನಿಮ್ಮ ಹೆಸರು" : "Mark Sullivan"}
+                          placeholder={language === "kn" ? "ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರು" : "Your Full Name"}
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-600 transition-all"

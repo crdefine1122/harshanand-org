@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-import ImagePlaceholder from "@/components/common/ImagePlaceholder";
 import { ArrowRight, Leaf } from "lucide-react";
 
 export default function FarmersSolutions() {
@@ -18,6 +17,7 @@ export default function FarmersSolutions() {
       descEn: "Get useful weather insights and seasonal farming guidance to prepare for changing conditions and protect your crops.",
       imageLabelKn: "ಕಲಬುರಗಿ ಕೃಷಿ ಹವಾಮಾನ ಕೇಂದ್ರ & ಉಪಗ್ರಹ ಮುನ್ಸೂಚನೆ",
       imageLabelEn: "Weather & Seasonal Crop Advisory Field",
+      imageUrl: "/images/farmer-advisory.jpg",
     },
     {
       id: "soil-testing",
@@ -27,6 +27,7 @@ export default function FarmersSolutions() {
       descEn: "Understand your soil's health, nutrient levels, and pH balance to make better decisions for stronger crop growth.",
       imageLabelKn: "ಉಚಿತ ಮಣ್ಣು ಪರೀಕ್ಷಾ ಪ್ರಯೋಗಾಲಯ & ವಿಶ್ಲೇಷಣೆ",
       imageLabelEn: "Soil Testing & Nutrient Analysis Lab",
+      imageUrl: "/images/tur-dal-farms.jpg",
     },
     {
       id: "seed-selection",
@@ -36,6 +37,7 @@ export default function FarmersSolutions() {
       descEn: "Find quality seeds suited to your soil, climate, and farming goals for healthy growth and better harvests.",
       imageLabelKn: "ಪ್ರಮಾಣೀಕೃತ ತೊಗರಿ ಬಿತ್ತನೆ ಬೀಜ ಶೇಖರಣೆ",
       imageLabelEn: "Certified High-Yield Pulse Seed Supply",
+      imageUrl: "/images/gi-dal-export.jpg",
     },
     {
       id: "crop-planning",
@@ -45,6 +47,7 @@ export default function FarmersSolutions() {
       descEn: "Plan the right crops for each season with guidance on planting schedules, field conditions, and expected yields.",
       imageLabelKn: "ಕೃಷಿ ತಜ್ಞರ ಕ್ಷೇತ್ರ ಪರಿಶೀಲನೆ & ಬೆಳೆ ಯೋಜನೆ",
       imageLabelEn: "Agronomy Field Inspection & Crop Planning",
+      imageUrl: "/images/processing-hub.jpg",
     },
     {
       id: "irrigation-management",
@@ -54,6 +57,7 @@ export default function FarmersSolutions() {
       descEn: "Use water efficiently with modern irrigation planning for healthier crops and minimal water waste.",
       imageLabelKn: "ಆಧುನಿಕ ಹನಿ ಮತ್ತು ತುಂತುರು ನೀರಾವರಿ ಘಟಕ",
       imageLabelEn: "Modern Drip & Sprinkler Irrigation Unit",
+      imageUrl: "/images/ro-water-plant.jpg",
     },
   ];
 
@@ -96,12 +100,12 @@ export default function FarmersSolutions() {
               className="flex flex-col justify-between rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all duration-300 group"
             >
               <div>
-                {/* Top Service Image Placeholder */}
+                {/* Top Service Image */}
                 <div className="relative w-full overflow-hidden bg-slate-100">
-                  <ImagePlaceholder
-                    label={language === "kn" ? item.imageLabelKn : item.imageLabelEn}
-                    height="h-44 sm:h-48"
-                    className="rounded-none border-none bg-slate-100 group-hover:scale-105 transition-transform duration-500"
+                  <img
+                    src={item.imageUrl}
+                    alt={language === "kn" ? item.imageLabelKn : item.imageLabelEn}
+                    className="w-full h-44 sm:h-48 object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
 

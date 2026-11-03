@@ -120,6 +120,23 @@ function ArticleReadingContent({ params }: { params: Promise<{ id: string }> }) 
     return articleLang === "kn" ? entry.kn : entry.en;
   };
 
+  const getArticleCoverImage = (cat: string) => {
+    const c = (cat || "").toLowerCase();
+    if (c.includes("farmer") || c.includes("export") || c.includes("tur") || c.includes("ರೈತ")) {
+      return "/images/gi-dal-export.jpg";
+    }
+    if (c.includes("education") || c.includes("school") || c.includes("library") || c.includes("ಶಿಕ್ಷಣ")) {
+      return "/images/taluk-library.jpg";
+    }
+    if (c.includes("health") || c.includes("clinic") || c.includes("ಆರೋಗ್ಯ")) {
+      return "/images/health-camp.jpg";
+    }
+    if (c.includes("youth") || c.includes("job") || c.includes("ಯುವ")) {
+      return "/images/youth-skill-drive.jpg";
+    }
+    return "/images/townhall-aland.jpg";
+  };
+
   // Loading State
   if (loading) {
     return (
@@ -448,7 +465,7 @@ function ArticleReadingContent({ params }: { params: Promise<{ id: string }> }) 
 
               <div className="w-8 h-8 rounded-full border-2 border-amber-400 p-0.5 overflow-hidden">
                 <img
-                  src="/images/hero.jpg"
+                  src="/images/portrait-harshanand.jpg"
                   alt="Profile"
                   className="w-full h-full rounded-full object-cover object-top"
                 />
@@ -501,6 +518,15 @@ function ArticleReadingContent({ params }: { params: Promise<{ id: string }> }) 
           ------------------------------------------------------------------ */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1 w-full space-y-8">
         
+        {/* Featured Cover Image */}
+        <div className="relative w-full h-[260px] sm:h-[380px] md:h-[440px] rounded-3xl overflow-hidden shadow-lg border border-slate-200">
+          <img
+            src={getArticleCoverImage(article.category)}
+            alt={title}
+            className="w-full h-full object-cover"
+          />
+        </div>
+
         {/* Summary Excerpt Callout */}
         {summary && (
           <div className="bg-gradient-to-r from-amber-50/70 via-orange-50/40 to-amber-50/70 border-l-4 border-amber-500 rounded-2xl p-4 sm:p-5 shadow-2xs">

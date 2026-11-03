@@ -5,7 +5,6 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHeroBanner from "@/components/common/PageHeroBanner";
-import ImagePlaceholder from "@/components/common/ImagePlaceholder";
 import AnimatedCounter from "@/components/common/AnimatedCounter";
 import { useLanguage } from "@/context/LanguageContext";
 import { PUBLIC_WORKS_DATA, PublicWorkItem } from "@/data/mockData";
@@ -40,33 +39,51 @@ export default function PublicWorkPage() {
     ? PUBLIC_WORKS_DATA
     : PUBLIC_WORKS_DATA.filter((item) => item.categoryEn === filter);
 
+  const getWorkImage = (categoryEn: string) => {
+    switch (categoryEn) {
+      case "Clean Water":
+      case "Water Conservation":
+        return "/images/ro-water-plant.jpg";
+      case "Education":
+        return "/images/taluk-library.jpg";
+      case "Public Health":
+        return "/images/health-camp.jpg";
+      case "Infrastructure":
+        return "/images/rural-roads.jpg";
+      case "Agriculture":
+        return "/images/processing-hub.jpg";
+      default:
+        return "/images/public-rally.jpg";
+    }
+  };
+
   return (
     <main className="min-h-screen bg-white text-slate-900 relative overflow-x-hidden">
       <Navbar />
 
       <PageHeroBanner
-        badgeKn="ಅಭಿವೃದ್ಧಿ ಕಾರ್ಯಗಳು"
-        badgeEn="DEVELOPMENT ACHIEVEMENTS"
+        badgeKn="ಜನಪರ ಕಾಳಜಿ"
+        badgeEn="PUBLIC SERVICE & WORKS"
         titleKn={
           <>
-            ನೈಜ ಅಭಿವೃದ್ಧಿ &{" "}
+            ಪ್ರತಿ ಊರಿನ ಅಭಿವೃದ್ಧಿ,{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-red-400">
-              ಸಾರ್ವಜನಿಕ ಕಾಮಗಾರಿಗಳು
+              ಪ್ರತಿ ಕುಟುಂಬದ ಪ್ರಗತಿ!
             </span>
           </>
         }
         titleEn={
           <>
-            Visible Progress &{" "}
+            Development of Every Village,{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-red-400">
-              Public Infrastructure
+              Progress of Every Family!
             </span>
           </>
         }
-        subtitleKn="ಕಲಬುರಗಿ ಮತ್ತು ಆಳಂದ ತಾಲೂಕಿನಾದ್ಯಂತ ಕೈಗೊಳ್ಳಲಾದ ರಸ್ತೆಗಳು, ಕುಡಿಯುವ ನೀರು, ಕೆರೆ ಪುನಶ್ಚೇತನ, ಶೈಕ್ಷಣಿಕ ಗ್ರಂಥಾಲಯಗಳು ಮತ್ತು ಕೃಷಿ ಗೋದಾಮುಗಳ ಮುಕ್ತ ವರದಿ."
-        subtitleEn="A transparent account of completed and ongoing civic infrastructure, drinking water installations, lake rejuvenation, and farmer storage facilities."
-        breadcrumbLabelKn="ಸಾರ್ವಜನಿಕ ಕಾಮಗಾರಿಗಳು"
-        breadcrumbLabelEn="Public Work"
+        subtitleKn="ಜನರ ಸಮಸ್ಯೆಗಳನ್ನು ಆಲಿಸಿ, ಅವರ ಅಗತ್ಯಗಳಿಗೆ ಸ್ಪಂದಿಸಿ, ಪಾರದರ್ಶಕತೆ ಮತ್ತು ಜವಾಬ್ದಾರಿಯುತ ಸೇವೆಯ ಮೂಲಕ ಆಳಂದವನ್ನು ರೂಪಿಸುವ ಸಂಕಲ್ಪ — ಸಮಸ್ಯೆ ನಿಮ್ಮದು, ಪರಿಹಾರ ನಮ್ಮದು."
+        subtitleEn="Responding to citizens' needs with transparency and dedicated governance. Shaping an Aland of progress — the problem is yours, the solution is ours."
+        breadcrumbLabelKn="ಜನಪರ ಕಾಳಜಿ"
+        breadcrumbLabelEn="Public Service"
         icon={Building2}
       />
 
@@ -135,14 +152,28 @@ export default function PublicWorkPage() {
             {filteredWorks.map((work) => (
               <div
                 key={work.id}
-                className="rounded-3xl border border-slate-200 bg-white p-7 sm:p-8 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group overflow-hidden"
               >
                 <div className="space-y-4">
                   
-                  {/* Top Row: Metric Highlight Badge + Status */}
+                  {/* Visual Project Thumbnail */}
+                  <div className="relative w-full h-44 sm:h-48 rounded-2xl overflow-hidden bg-slate-100">
+                    <img
+                      src={getWorkImage(work.categoryEn)}
+                      alt={language === "kn" ? work.titleKn : work.titleEn}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute top-3 left-3">
+                      <span className="px-3 py-1 rounded-xl bg-black/80 backdrop-blur-md text-amber-300 font-extrabold text-[11px] shadow-sm">
+                        {work.statNumber} • {language === "kn" ? work.statLabelKn : work.statLabelEn}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Status & Category */}
                   <div className="flex items-center justify-between">
-                    <span className="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-extrabold text-xs">
-                      {work.statNumber} • {language === "kn" ? work.statLabelKn : work.statLabelEn}
+                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                      {language === "kn" ? work.categoryKn : work.categoryEn}
                     </span>
 
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">

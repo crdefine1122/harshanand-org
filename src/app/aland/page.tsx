@@ -35,31 +35,59 @@ export default function AlandPage() {
   const roadmap = [
     {
       icon: Sprout,
-      titleKn: "ಆಳಂದ ಜಿಐ ತೊಗರಿ ರಫ್ತು ಟರ್ಮಿನಲ್",
-      titleEn: "Aland GI Tur Dal Export Terminal",
-      descKn: "ಆಳಂದ ಎಪಿಎಂಸಿಯಲ್ಲಿ ಆಧುನಿಕ ಗ್ರೇಡಿಂಗ್, ಪ್ಯಾಕಿಂಗ್ ಮತ್ತು ಸೋಲಾರ್ ಶೀತಲ ಗೋದಾಮುಗಳ ಸ್ಥಾಪನೆ ಮೂಲಕ ನೇರ ಮುಂಬೈ-ಜವಾಹರಲಾಲ್ ನೆಹರು ಪೋರ್ಟ್ ಸಂಪರ್ಕ.",
-      descEn: "Modern grading, moisture-controlled packaging, and direct port connectivity to JNPT Mumbai for Aland's red gram growers.",
-    },
-    {
-      icon: Droplets,
-      titleKn: "ಅಮರ್ಜಾ & ಬೆಣ್ಣೆತೊರಾ ಕಾಲುವೆ ನೀರಾವರಿ",
-      titleEn: "Amarja & Bennethora Canal Water Security",
-      descKn: "ಕಾಲುವೆಗಳ ಹೂಳೆತ್ತುವಿಕೆ, ಬಾಲಕಾಲುವೆಗಳ ಆಧುನೀಕರಣ ಮತ್ತು ಕೊನೆಯ ಭಾಗದ ಜಮೀನುಗಳಿಗೂ ನೀರಾವರಿ ನೀರು ತಲುಪಿಸುವ ಶಾಶ್ವತ ಯೋಜನೆ.",
-      descEn: "Desilting feeder canals, modernizing tail-end distributaries, and ensuring assured canal water to every drought-prone village.",
-    },
-    {
-      icon: Hospital,
-      titleKn: "100 ಹಾಸಿಗೆಗಳ ಸುಸಜ್ಜಿತ ತಾಲೂಕು ಆಸ್ಪತ್ರೆ & ಟ್ರಾಮಾ ಸೆಂಟರ್",
-      titleEn: "100-Bed Modern Taluk Hospital & Trauma Care",
-      descKn: "ತುರ್ತು ಚಿಕಿತ್ಸೆಗಾಗಿ ಕಲಬುರಗಿ ಅಥವಾ ಸೋಲಾಪುರಕ್ಕೆ ಹೋಗುವುದನ್ನು ತಪ್ಪಿಸಲು ಆಳಂದದಲ್ಲೇ ತಜ್ಞ ವೈದ್ಯರು, ಡಯಾಲಿಸಿಸ್ ಮತ್ತು ಐಸಿಯು ಸೌಲಭ್ಯ.",
-      descEn: "Upgrading Aland General Hospital with a 24/7 trauma emergency unit, dialysis wing, and pediatric ICU so patients avoid long travel.",
+      titleKn: "ಕೃಷಿ ಮತ್ತು ನೀರಾವರಿ",
+      titleEn: "Agriculture & Irrigation",
+      descKn: "ಅಮರಜಾ ಯೋಜನೆ ಮತ್ತು ಕೆರೆ ತುಂಬಿಸುವ ಯೋಜನೆಗಳನ್ನು ಸಮರ್ಪಕವಾಗಿ ಜಾರಿಗೊಳಿಸಿ ಕಟ್ಟಕಡೆಯ ಒಣಭೂಮಿಗೂ ನೀರಾವರಿ. ಅರ್ಹ ರೈತರ ಖಾತೆಗೆ ನೇರವಾಗಿ ಬೆಳೆ ಹಾನಿ ಪರಿಹಾರ ಹಾಗೂ ಕೃಷಿ ವಿಮೆ ಜಮೆ.",
+      descEn: "Properly implementing the Amarja and lake-filling projects to irrigate every dry acre. Depositing crop insurance and drought relief directly into farmers' accounts.",
     },
     {
       icon: GraduationCap,
-      titleKn: "ಆಳಂದ ಯುವ ಕೌಶಲ್ಯ ಪಾರ್ಕ್ & ಉಚಿತ ತರಬೇತಿ ಕೇಂದ್ರ",
-      titleEn: "Youth Skill Park & Competitive Exam Library",
-      descKn: "ಗ್ರಾಮೀಣ ಯುವಕ-ಯುವತಿಯರಿಗೆ ಉದ್ಯೋಗಾವಕಾಶ ನೀಡಲು ಹೈಟೆಕ್ ಡಿಜಿಟಲ್ ಲೈಬ್ರರಿ ಮತ್ತು ತಾಂತ್ರಿಕ ಕೌಶಲ್ಯ ತರಬೇತಿ ಅಕಾಡೆಮಿ.",
-      descEn: "State-of-the-art computer labs, KPSC/UPSC study libraries, and vocational training centers to stop distress youth migration.",
+      titleKn: "ಶಿಕ್ಷಣ ಮತ್ತು ವಿದ್ಯಾರ್ಥಿ ಸೌಲಭ್ಯಗಳು",
+      titleEn: "Education & Student Facilities",
+      descKn: "ಆಳಂದದ ಪ್ರತಿಯೊಂದು ಸರ್ಕಾರಿ ಶಾಲೆಯನ್ನು ಹೈಟೆಕ್ ಆಧುನೀಕರಣಗೊಳಿಸುವುದು. ಬಡ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಗುಣಮಟ್ಟದ ಉಚಿತ ವಸತಿ ನಿಲಯ ಹಾಗೂ ಸಾರಿಗೆ ಸೌಲಭ್ಯ ಕಡ್ಡಾಯಗೊಳಿಸುವುದು.",
+      descEn: "Upgrading every government school to high-tech standards, providing free quality residential hostels and reliable transport for rural students.",
+    },
+    {
+      icon: Hospital,
+      titleKn: "ಆರೋಗ್ಯ ಮತ್ತು ಪೌಷ್ಟಿಕತೆ",
+      titleEn: "Healthcare & Nutrition",
+      descKn: "ಆಳಂದ ತಾಲೂಕು ಆಸ್ಪತ್ರೆಯನ್ನು 24 ಗಂಟೆಯೂ ಕಾರ್ಯಾಚರಿಸುವ ತಜ್ಞ ವೈದ್ಯರು ಹಾಗೂ ಉಚಿತ ಔಷಧಿ ಕೇಂದ್ರಗಳೊಂದಿಗೆ ಮೇಲ್ದರ್ಜೆಗೆ ಏರಿಸುವುದು. ಗ್ರಾಮೀಣ ಭಾಗದಲ್ಲಿ ಸುಸಜ್ಜಿತ ಆಂಬುಲೆನ್ಸ್ ಸೇವೆ.",
+      descEn: "Upgrading Aland Taluk Hospital with round-the-clock specialist doctors and free medicine centers. Deploying fully equipped rural ambulances.",
+    },
+    {
+      icon: Droplets,
+      titleKn: "ಕುಡಿಯುವ ನೀರು ಮತ್ತು ನೈರ್ಮಲ್ಯ",
+      titleEn: "Drinking Water & Sanitation",
+      descKn: "ಪ್ರತಿಯೊಂದು ಹಳ್ಳಿಗೂ ಶುದ್ಧೀಕರಿಸಿದ ಫ್ಲೋರೈಡ್ ಮುಕ್ತ ನೀರನ್ನು ನಳದ ಮೂಲಕ ತಲುಪಿಸುವುದು. ಗ್ರಾಮಗಳಲ್ಲಿ ವೈಜ್ಞಾನಿಕ ಒಳಚರಂಡಿ ಮತ್ತು ಸ್ವಚ್ಛತೆಗೆ ಆದ್ಯತೆ ನೀಡುವುದು.",
+      descEn: "Delivering purified fluoride-free piped tap water to every village, prioritizing scientific underground drainage and community cleanliness.",
+    },
+    {
+      icon: Building2,
+      titleKn: "ರಸ್ತೆ ಮತ್ತು ಸಾರಿಗೆ",
+      titleEn: "Roads & Rural Transport",
+      descKn: "ಭ್ರಷ್ಟಾಚಾರ ಮುಕ್ತ ಆಡಳಿತದ ಮೂಲಕ ದೀರ್ಘಕಾಲ ಬಾಳಿಕೆ ಬರುವ ಗುಣಮಟ್ಟದ ಡಾಂಬರು ಮತ್ತು ಸಿಸಿ ರಸ್ತೆಗಳ ನಿರ್ಮಾಣ. ಸಂಪರ್ಕವಿಲ್ಲದ ಗ್ರಾಮೀಣ ಪ್ರದೇಶಗಳಿಗೆ ನಿಯಮಿತ ಸರ್ಕಾರಿ ಬಸ್ ಸೌಲಭ್ಯ.",
+      descEn: "Building long-lasting, high-quality asphalt and CC roads free from corruption. Introducing regular state bus transport to unconnected villages.",
+    },
+    {
+      icon: Users,
+      titleKn: "ಉದ್ಯೋಗ ಮತ್ತು ಕೌಶಲ್ಯಾಭಿವೃದ್ಧಿ",
+      titleEn: "Employment & Skill Development",
+      descKn: "ತಾಲೂಕಿನಲ್ಲಿ ಸಣ್ಣ ಕೈಗಾರಿಕಾ ವಲಯ ಸ್ಥಾಪಿಸಿ ಮುಂಬೈ-ಪುಣೆ ವಲಸೆ ತಡೆಗಟ್ಟುವುದು. ಯುವಕರಿಗೆ ಉಚಿತ ಕೌಶಲ್ಯಾಭಿವೃದ್ಧಿ ತರಬೇತಿ ನೀಡಿ ಸ್ವಯಂ ಉದ್ಯೋಗಕ್ಕೆ ಸಬ್ಸಿಡಿ ಸಾಲ ಒದಗಿಸುವುದು.",
+      descEn: "Establishing small industrial zones to halt youth migration to Mumbai and Pune. Providing free technical skills training and subsidized self-employment loans.",
+    },
+    {
+      icon: ShieldCheck,
+      titleKn: "ಮಹಿಳಾ ಮತ್ತು ಮಕ್ಕಳ ಕಲ್ಯಾಣ",
+      titleEn: "Women & Child Welfare",
+      descKn: "ಸ್ತ್ರೀಶಕ್ತಿ ಸಂಘಗಳಿಗೆ ಶೂನ್ಯ ಬಡ್ಡಿ ದರದಲ್ಲಿ ಸಾಲ ಒದಗಿಸಿ ಆರ್ಥಿಕವಾಗಿ ಸಬಲರನ್ನಾಗಿಸುವುದು. ತಾಲೂಕಿನ ಪ್ರಮುಖ ಕೇಂದ್ರಗಳಲ್ಲಿ ಸಿಸಿಟಿವಿ ಅಳವಡಿಸಿ ಸುರಕ್ಷಿತ ವಾತಾವರಣ ನಿರ್ಮಿಸುವುದು.",
+      descEn: "Empowering Streeshakti self-help groups with zero-interest loans and installing CCTV networks in key public centers for complete women safety.",
+    },
+    {
+      icon: Landmark,
+      titleKn: "ಗ್ರಾಮೀಣ ಅಭಿವೃದ್ಧಿ & ವಸತಿ",
+      titleEn: "Rural Housing & Development",
+      descKn: "ಯಾವುದೇ ರಾಜಕೀಯ ಹಸ್ತಕ್ಷೇಪವಿಲ್ಲದೆ, ಅರ್ಹ ಫಲಾನುಭವಿಗಳಿಗೆ ಪಾರದರ್ಶಕವಾಗಿ ಆಶ್ರಯ ಮನೆಗಳನ್ನು ಹಂಚಿಕೆ ಮಾಡುವುದು. ಗ್ರಾಮ ಪಂಚಾಯತಿಗಳನ್ನು ಸಂಪೂರ್ಣ ಡಿಜಿಟಲೀಕರಣಗೊಳಿಸುವುದು.",
+      descEn: "Transparent allocation of Ashraya housing to genuine poor without political bias. Fully digitalizing Gram Panchayats to ensure clean governance.",
     },
   ];
 
@@ -68,28 +96,28 @@ export default function AlandPage() {
       <Navbar />
 
       <PageHeroBanner
-        badgeKn="ನಮ್ಮ ಹೆಮ್ಮೆಯ ಆಳಂದ"
-        badgeEn="ALAND CONSTITUENCY & TALUK"
+        badgeKn="ಕನಸಿನ ಆಳಂದ"
+        badgeEn="DREAM ALAND"
         titleKn={
           <>
-            ಆಳಂದ ತಾಲೂಕಿನ ಸಮಗ್ರ ಪ್ರಗತಿ &{" "}
+            ಜನರ ಆಶಯವೇ ಆದ್ಯತೆ,{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-red-400">
-              ಜನರ ಸಬಲೀಕರಣ
+              ಆಳಂದದ ಅಭಿವೃದ್ಧಿಯೇ ಗುರಿ!
             </span>
           </>
         }
         titleEn={
           <>
-            Aland Constituency: Holistic Growth &{" "}
+            People&apos;s Aspirations Priority,{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-red-400">
-              Grassroots Prosperity
+              Aland&apos;s Development the Goal!
             </span>
           </>
         }
-        subtitleKn="ಐತಿಹಾಸಿಕ ಪರಂಪರೆ, ಕಾಯಕನಿಷ್ಠ ಅನ್ನದಾತರು ಮತ್ತು ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರ ನೇತೃತ್ವದಲ್ಲಿ ಸಾಕಾರಗೊಳ್ಳುತ್ತಿರುವ ಆಳಂದ ಅಭಿವೃದ್ಧಿ ದಿಕ್ಸೂಚಿ."
-        subtitleEn="A deep dive into Aland's cultural legacy, agrarian strength, and the 5-point developmental roadmap led by Shri Harshanand Guttedar."
-        breadcrumbLabelKn="ಆಳಂದ"
-        breadcrumbLabelEn="Aland"
+        subtitleKn="ಆಳಂದ ಇಂದು ಬದಲಾವಣೆಯ ನಿರೀಕ್ಷೆಯಲ್ಲಿದೆ. ರೈತರ ಸಮಸ್ಯೆಗಳಿಗೆ ಸ್ಪಂದಿಸುವ ಆಡಳಿತ, ಯುವಜನರಿಗೆ ಉದ್ಯೋಗಾವಕಾಶಗಳು ಹಾಗೂ ಪ್ರತಿಯೊಂದು ಗ್ರಾಮಕ್ಕೂ ಸಮಾನ ಅಭಿವೃದ್ಧಿ – ನಮ್ಮ ಕನಸು, ನಮ್ಮ ಆಳಂದ."
+        subtitleEn="Building an Aland that provides security to every farmer, capable opportunities to youth, and infrastructure to every village – our dream, our Aland."
+        breadcrumbLabelKn="ಕನಸಿನ ಆಳಂದ"
+        breadcrumbLabelEn="Dream Aland"
         icon={Landmark}
       />
 
@@ -102,14 +130,14 @@ export default function AlandPage() {
             
             <div className="lg:col-span-6">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-slate-100">
-                <ImagePlaceholder
-                  label={
+                <img
+                  src="/images/townhall-aland.jpg"
+                  alt={
                     language === "kn"
                       ? "ಆಳಂದ ಪಟ್ಟಣ ಮತ್ತು ಗ್ರಾಮೀಣ ಪ್ರದೇಶದಲ್ಲಿ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರ ಜನಸಂಪರ್ಕ"
                       : "Harshanand Guttedar with citizens and farmers across Aland"
                   }
-                  height="h-[360px] sm:h-[440px]"
-                  className="rounded-none border-none"
+                  className="w-full h-[360px] sm:h-[440px] object-cover"
                 />
                 <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-black/80 backdrop-blur-md text-white border border-white/20">
                   <div className="text-xs font-semibold uppercase tracking-wider text-amber-300">

@@ -34,8 +34,8 @@ export default function FarmersHero() {
       
       {/* Background subtle field texture */}
       <div 
-        className="absolute inset-0 opacity-15 pointer-events-none select-none bg-cover bg-center mix-blend-overlay"
-        style={{ backgroundImage: "url('/images/hero.jpg')" }}
+        className="absolute inset-0 opacity-25 pointer-events-none select-none bg-cover bg-center mix-blend-overlay"
+        style={{ backgroundImage: "url('/images/tur-dal-farms.jpg')" }}
       />
 
       <div className="w-full px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 2xl:px-20 max-w-7xl mx-auto relative z-10">
@@ -95,9 +95,9 @@ export default function FarmersHero() {
           {/* Key Feature Chips */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
             {[
-              { kn: "ಜಿಐ ಟ್ಯಾಗ್ ಮಾನ್ಯತೆ", en: "GI Tag Certified" },
-              { kn: "ಉಚಿತ ಮಣ್ಣು ಪರೀಕ್ಷೆ", en: "Free Soil Testing" },
-              { kn: "ನೇರ ಮಾರುಕಟ್ಟೆ ರಫ್ತು", en: "Direct APEDA Export" },
+              { kn: "ಅಮರಜಾ ನೀರಾವರಿ ಭದ್ರತೆ", en: "Amarja Canal Water" },
+              { kn: "ಬೆಳೆ ವಿಮೆ & ಬೆಂಬಲ ಬೆಲೆ", en: "Crop Insurance & MSP" },
+              { kn: "ಜಿಐ ತೊಗರಿ ನೇರ ರಫ್ತು", en: "GI Tur Dal Export" },
               { kn: "ದಲ್ಲಾಳಿ ಮುಕ್ತ ಬೆಲೆ", en: "Zero Middleman Cut" }
             ].map((chip, idx) => (
               <div 

@@ -3,6 +3,7 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import QuickServicesSection from "@/components/QuickServicesSection";
 import AboutSection from "@/components/AboutSection";
 import AgendaSection from "@/components/AgendaSection";
 import WhySupportSection from "@/components/WhySupportSection";
@@ -15,22 +16,25 @@ export default function Home() {
       {/* 1. Header Navigation Bar */}
       <Navbar />
 
-      {/* 2. Hero Section with bottom blur transition */}
+      {/* 2. Hero Section */}
       <Hero />
 
-      {/* 3. Section 2: About Us (Pure white background) */}
+      {/* 3. Quick Services, Online Forms, Articles & Events Grid */}
+      <QuickServicesSection />
+
+      {/* 4. Section 2: About Us (Pure white background) */}
       <AboutSection />
 
-      {/* 4. Section 3: Political Agenda & Priorities (Expandable hover cards) */}
+      {/* 5. Section 3: Political Agenda & Priorities (Expandable hover cards) */}
       <AgendaSection />
 
-      {/* 5. Section 4: Why Support Us (Bg #f4f2ee, 6 Bento boxes of varied sizes) */}
+      {/* 6. Section 4: Why Support Us (Bg #f4f2ee, 6 Bento boxes of varied sizes) */}
       <WhySupportSection />
 
-      {/* 6. Section 5: Common Questions / FAQ Accordion */}
+      {/* 7. Section 5: Common Questions / FAQ Accordion */}
       <FAQSection />
 
-      {/* 7. Footer: Floating CTA Banner + 4-Column Footer + Newsletter */}
+      {/* 8. Footer: Floating CTA Banner + 4-Column Footer + Newsletter */}
       <Footer />
     </main>
   );

@@ -15,6 +15,7 @@ export interface Article {
   featured?: boolean;
   imageLabelKn: string;
   imageLabelEn: string;
+  imageUrl?: string;
 }
 
 export interface EventItem {
@@ -33,6 +34,7 @@ export interface EventItem {
   category: "townhall" | "farmer" | "youth" | "rally";
   imageLabelKn: string;
   imageLabelEn: string;
+  imageUrl?: string;
 }
 
 export interface PublicWorkItem {
@@ -80,6 +82,7 @@ export const ARTICLES_DATA: Article[] = [
     featured: true,
     imageLabelKn: "ಕಲಬುರಗಿ ತೊಗರಿ ರಫ್ತು ಕೇಂದ್ರ ಮತ್ತು ಸಂಸ್ಕರಣಾ ಘಟಕ",
     imageLabelEn: "Kalaburagi GI Tur Dal Processing & Export Hub",
+    imageUrl: "/images/gi-dal-export.jpg",
   },
   {
     slug: "building-stronger-communities-local-engagement",
@@ -104,6 +107,7 @@ export const ARTICLES_DATA: Article[] = [
     featured: false,
     imageLabelKn: "ಆಳಂದ ಗ್ರಾಮೀಣ ಜನಸಂಪರ್ಕ ಸಭೆ",
     imageLabelEn: "Aland Community Town Hall & Citizen Assembly",
+    imageUrl: "/images/townhall-aland.jpg",
   },
   {
     slug: "investing-in-education-smart-classrooms",
@@ -128,6 +132,7 @@ export const ARTICLES_DATA: Article[] = [
     featured: false,
     imageLabelKn: "ಗ್ರಾಮೀಣ ಡಿಜಿಟಲ್ ಗ್ರಂಥಾಲಯ ಮತ್ತು ತರಬೇತಿ ಕೇಂದ್ರ",
     imageLabelEn: "Rural Smart Classroom & Digital Study Hub",
+    imageUrl: "/images/taluk-library.jpg",
   },
   {
     slug: "advancing-healthcare-access-mobile-clinics",
@@ -152,6 +157,7 @@ export const ARTICLES_DATA: Article[] = [
     featured: false,
     imageLabelKn: "ಸಂಚಾರಿ ಆರೋಗ್ಯ ವಾಹನ ಮತ್ತು ಉಚಿತ ವೈದ್ಯಕೀಯ ಶಿಬಿರ",
     imageLabelEn: "Mobile Healthcare Van & Free Diagnostic Camp",
+    imageUrl: "/images/health-camp.jpg",
   },
   {
     slug: "sustainable-water-management-lake-rejuvenation",
@@ -176,6 +182,7 @@ export const ARTICLES_DATA: Article[] = [
     featured: false,
     imageLabelKn: "ಕೆರೆ ಹೂಳೆತ್ತುವ ಕಾಮಗಾರಿ ಮತ್ತು ಜಲ ಸಂರಕ್ಷಣೆ",
     imageLabelEn: "Historical Lake Desilting & Watershed Project",
+    imageUrl: "/images/ro-water-plant.jpg",
   },
   {
     slug: "youth-entrepreneurship-rural-skill-centers",
@@ -200,6 +207,7 @@ export const ARTICLES_DATA: Article[] = [
     featured: false,
     imageLabelKn: "ಯುವ ಕೌಶಲ್ಯ ತರಬೇತಿ ಕೇಂದ್ರ",
     imageLabelEn: "Youth Vocational Training & Skill Hub",
+    imageUrl: "/images/youth-skill-drive.jpg",
   }
 ];
 
@@ -220,6 +228,7 @@ export const EVENTS_DATA: EventItem[] = [
     category: "townhall",
     imageLabelKn: "ಆಳಂದ ಸಾರ್ವಜನಿಕ ಸಭೆ ಮತ್ತು ಜನ ಸಂವಾದ",
     imageLabelEn: "Public Listening Forum & Citizen Discussion",
+    imageUrl: "/images/townhall-aland.jpg",
   },
   {
     id: "farmer-export-conference-2026",
@@ -237,6 +246,7 @@ export const EVENTS_DATA: EventItem[] = [
     category: "farmer",
     imageLabelKn: "ತೊಗರಿ ಬೆಳೆಗಾರರ ಮಹಾಸಮಾವೇಶ",
     imageLabelEn: "Farmer Assembly & Export Guidance Workshop",
+    imageUrl: "/images/farmer-advisory.jpg",
   },
   {
     id: "youth-leadership-conclave-2026",
@@ -254,6 +264,7 @@ export const EVENTS_DATA: EventItem[] = [
     category: "youth",
     imageLabelKn: "ಯುವ ನಾಯಕತ್ವ ಸಮಾವೇಶ",
     imageLabelEn: "Youth Leadership & Career Conclave",
+    imageUrl: "/images/youth-skill-drive.jpg",
   },
   {
     id: "kalyana-karnataka-rally-completed",
@@ -271,6 +282,7 @@ export const EVENTS_DATA: EventItem[] = [
     category: "rally",
     imageLabelKn: "ಪ್ರಜಾ ಸಂಕಲ್ಪ ಸಮಾವೇಶದಲ್ಲಿ ಸಾರ್ವಜನಿಕ ಭಾಷಣ",
     imageLabelEn: "Public Address at Citizen Rally",
+    imageUrl: "/images/public-rally.jpg",
   }
 ];
 
