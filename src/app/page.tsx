@@ -12,7 +12,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-slate-900 relative overflow-x-hidden">
+    <main className="min-h-screen bg-white text-slate-900 relative overflow-x-hidden pt-20 sm:pt-24">
       {/* 1. Header Navigation Bar */}
       <Navbar />
 

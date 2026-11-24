@@ -3,139 +3,204 @@
 import React from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-import { HeartHandshake, ArrowRight, ArrowDown } from "lucide-react";
+import {
+  HeartHandshake,
+  ArrowRight,
+  ThumbsUp,
+  Landmark,
+  Pen,
+  Heart,
+  UserCheck,
+} from "lucide-react";
 
 export default function Hero() {
   const { language } = useLanguage();
 
   return (
+    /* Hero is a normal-flow section — Navbar is fixed above it via page pt-20 sm:pt-24 */
     <section
       id="home"
-      className="relative w-full h-[calc(92vh+25px)] min-h-[525px] max-h-[885px] flex overflow-hidden"
       aria-label="Hero Section"
+      className="relative w-full bg-gradient-to-b from-[#fff8f5] via-[#faf2ee] to-[#fff8f5] overflow-hidden py-10 lg:py-16"
     >
-      {/* Background Image — fixed aspect, not over-zoomed */}
-      <img
-        src="/images/hero.jpg"
-        alt="Harshanand Guttedar addressing the public"
-        className="absolute inset-0 w-full h-full object-cover
-          object-[72%_20%]
-          sm:object-[70%_25%]
-          md:object-[60%_center]
-          lg:object-[center_center]"
-        style={{ zIndex: 0 }}
-      />
+      {/* Soft decorative aura blobs (from code.html) */}
+      <div className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-amber-200/20 blur-3xl pointer-events-none" />
+      <div className="absolute -left-20 top-1/2 w-80 h-80 rounded-full bg-red-100/15 blur-3xl pointer-events-none" />
 
-      {/* Mobile overlay: bottom-heavy gradient */}
-      <div
-        className="absolute inset-0 lg:hidden pointer-events-none"
-        style={{
-          zIndex: 1,
-          background: `
-            linear-gradient(to bottom,
-              rgba(0,0,0,0.3) 0%,
-              rgba(0,0,0,0.05) 30%,
-              rgba(0,0,0,0.15) 55%,
-              rgba(0,0,0,0.75) 80%,
-              rgba(0,0,0,0.92) 100%
-            )
-          `,
-        }}
-      />
+      <div className="w-[95%] mx-auto relative z-10">
 
-      {/* Desktop: warm amber gradient from left */}
-      <div
-        className="absolute inset-0 hidden lg:block pointer-events-none"
-        style={{
-          zIndex: 1,
-          background: `
-            linear-gradient(to right,
-              rgba(120,40,0,0.92) 0%,
-              rgba(140,50,5,0.85) 18%,
-              rgba(100,30,5,0.65) 35%,
-              rgba(0,0,0,0.2) 55%,
-              rgba(0,0,0,0.02) 100%
-            )
-          `,
-        }}
-      />
+        {/* ── Main 12-col grid ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 2xl:gap-16 items-center">
 
-      {/* Golden light flare top-left (desktop) */}
-      <div
-        className="absolute top-0 left-0 w-[55%] h-[45%] hidden lg:block pointer-events-none"
-        style={{
-          zIndex: 2,
-          background: "radial-gradient(ellipse at 10% 10%, rgba(255,180,30,0.4) 0%, transparent 65%)",
-        }}
-      />
+          {/* ───── LEFT COLUMN — cols 1-7 ───── */}
+          <div className="lg:col-span-7 flex flex-col space-y-6">
 
-      {/* Content — text positioned cleanly starting from the bottom of hero */}
-      <div
-        className="
-          relative w-full
-          px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 2xl:px-20
-          flex flex-col justify-end
-          min-h-full
-          pb-7 sm:pb-9 lg:pb-11
-          pt-28
-          mt-auto
-        "
-        style={{ zIndex: 3 }}
-      >
-        <div className="max-w-2xl flex flex-col items-start">
-          {/* Main Headline (Bilingual: Responsive to Language Toggle — From Harsha S Guttedar.docx) */}
-          <h1 className="text-[2.1rem] leading-[1.1] sm:text-5xl md:text-[3.4rem] lg:text-6xl xl:text-[64px] 2xl:text-7xl font-extrabold text-white tracking-tight drop-shadow-lg">
-            {language === "kn" ? (
-              <>
-                ಆಳಂದದ ಕನಸುಗಳಿಗೆ
-                <br />
-                ಹೊಸ ಭರವಸೆ…
-              </>
-            ) : (
-              <>
-                New hope for
-                <br />
-                Aland&apos;s dreams…
-              </>
-            )}
-          </h1>
-
-          {/* Tagline (Bilingual — From Harsha S Guttedar.docx) */}
-          <p className="text-lg sm:text-2xl md:text-[1.65rem] lg:text-3xl xl:text-[38px] font-bold text-amber-200/95 leading-snug mt-2 sm:mt-3 drop-shadow-md">
-            {language === "kn"
-              ? "ಜನರ ಆಶಯ • ಜನಸೇವೆ • ಆಳಂದದ ಪ್ರಗತಿ"
-              : "People's Aspiration • Public Service • Progress of Aland"}
-          </p>
-
-          {/* Subtitle (Bilingual — Concise from Harsha S Guttedar.docx) */}
-          <p className="text-white/85 text-xs sm:text-sm md:text-base lg:text-[17px] leading-relaxed max-w-md lg:max-w-xl mt-3.5 sm:mt-4 drop-shadow">
-            {language === "kn"
-              ? "ಆಳಂದ ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರದ ಜನರ ಆಶಯಗಳು, ಸ್ಥಳೀಯ ಸಮಸ್ಯೆಗಳು ಮತ್ತು ಅಭಿವೃದ್ಧಿಯ ಕನಸುಗಳಿಗೆ ಆದ್ಯತೆ ನೀಡುವ ಜನಪರ ಸಂಕಲ್ಪ."
-              : "Dedicated to prioritizing the aspirations of Aland's citizens, resolving local issues, and realizing our dreams of holistic progress."}
-          </p>
-
-          {/* Hero Actions: Membership Registration Button (Kept in Hero as requested) + Quick Services Jump */}
-          <div className="flex flex-wrap items-center gap-3.5 mt-6 sm:mt-8 z-10">
-            <Link
-              href="/membership"
-              className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-xs sm:text-sm text-slate-950 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 shadow-xl shadow-amber-500/25 transition-all duration-200 group cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
-            >
-              <HeartHandshake className="w-4 h-4 text-slate-950" />
-              <span>
-                {language === "kn" ? "ಅಧಿಕೃತ ಸದಸ್ಯತ್ವ ನೋಂದಣಿ" : "Register for Membership"}
+            <div className="space-y-3">
+              {/* Kicker line */}
+              <span className="flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-[#853108]">
+                <span className="w-8 h-0.5 bg-[#853108] shrink-0" />
+                {language === "kn"
+                  ? "ಕೃತಜ್ಞತೆಯ ಸಂಕಲ್ಪ — ಜನಾದೇಶದ ಗೌರವ"
+                  : "Gratitude's Resolve — Honouring the People's Mandate"}
               </span>
-              <span className="w-5 h-5 rounded-full bg-slate-950/15 flex items-center justify-center transition-transform group-hover:translate-x-1">
-                <ArrowRight className="w-3 h-3 text-slate-950" />
-              </span>
-            </Link>
 
-            <Link
-              href="#quick-services"
-              className="inline-flex items-center gap-2 px-5 sm:px-6 py-3.5 sm:py-4 rounded-full font-semibold text-xs sm:text-sm text-white/90 hover:text-white border border-white/25 hover:border-white/50 bg-black/40 hover:bg-black/60 backdrop-blur-md transition-all duration-200 cursor-pointer shadow-lg"
-            >
-              <span>{language === "kn" ? "ತ್ವರಿತ ಸೇವೆಗಳು" : "Quick Services"}</span>
-              <ArrowDown className="w-3.5 h-3.5 text-amber-300" />
-            </Link>
+              {/* Main headline */}
+              <h1 className="text-[2.1rem] leading-[1.1] sm:text-[2.6rem] sm:leading-[1.08] md:text-[3rem] md:leading-[1.06] lg:text-[3.5rem] lg:leading-[1.04] xl:text-[54px] xl:leading-[66px] 2xl:text-[62px] 2xl:leading-[74px] font-extrabold text-[#1e1b19] tracking-tight">
+                {language === "kn" ? (
+                  <>
+                    ನಿಮ್ಮ ವಿಶ್ವಾಸ, ನನ್ನ ಪ್ರಾಣ;
+                    <br />
+                    <span className="text-[#9c0019] underline decoration-[#ffc329] decoration-[3px] underline-offset-[6px]">
+                      ಆಳಂದದ ಪ್ರಗತಿಯೇ
+                    </span>{" "}
+                    ನನ್ನ ಧ್ಯೇಯ.
+                  </>
+                ) : (
+                  <>
+                    Your trust, my life;
+                    <br />
+                    <span className="text-[#9c0019] underline decoration-[#ffc329] decoration-[3px] underline-offset-[6px]">
+                      Aland&apos;s Progress
+                    </span>{" "}
+                    is my purpose.
+                  </>
+                )}
+              </h1>
+
+              {/* Sub-paragraph */}
+              <p className="text-[#5c403e] text-base sm:text-lg lg:text-xl leading-relaxed font-medium pt-1 max-w-2xl xl:max-w-3xl 2xl:max-w-4xl">
+                {language === "kn"
+                  ? "ಜನರ ಪ್ರೀತಿ, ಹಿರಿಯರ ಹಾರೈಕೆ ಹಾಗೂ ತಾಯಂದಿರ ಮಮತೆಯೇ ನನ್ನ ಸಾರ್ವಜನಿಕ ಬದುಕಿನ ಅಡಿಪಾಯ. ಕಲಬುರಗಿಯ ಹೆಮ್ಮೆಯ ಆಳಂದವನ್ನು ಸರ್ವಾಂಗೀಣ ಮಾದರಿ ಕ್ಷೇತ್ರವನ್ನಾಗಿಸುವ ಪವಿತ್ರ ಪಯಣ ನಿರಂತರ."
+                  : "The love of people, blessings of elders and warmth of mothers are the foundation of my public life. The sacred journey of making Kalaburagi's pride — Aland — a model constituency continues."}
+              </p>
+            </div>
+
+            {/* Quote card — matches code.html: white card, left border in saffron, quote icon */}
+            <div className="relative bg-white rounded-xl p-5 sm:p-6 shadow-md border-l-4 border-l-[#ffc329]">
+              <div className="flex items-start gap-4">
+                <Landmark className="text-[#9c0019] w-8 h-8 shrink-0 mt-0.5" />
+                <div className="space-y-3">
+                  <p className="text-[#1e1b19] text-sm sm:text-base leading-relaxed italic">
+                    {language === "kn"
+                      ? '"ನನ್ನ ಪ್ರತಿ ಉಸಿರು, ಪ್ರತಿ ಹೆಜ್ಜೆ ಆಳಂದದ ರೈತರು, ತಾಯಂದಿರು ಮತ್ತು ಯುವಕರ ಗೌರವಯುತ ಭವಿಷ್ಯಕ್ಕಾಗಿ ಮುಡಿಪು. ಸತತ 3 ಬಾರಿ ನೀವು ನೀಡಿದ ಜನಾದೇಶ ಕೇವಲ ಅಧಿಕಾರವಲ್ಲ — ಅದು ನನ್ನ ಮೇಲಿಟ್ಟ ಪವಿತ್ರ ಜವಾಬ್ದಾರಿ."'
+                      : '"Every breath, every step of mine is dedicated to the dignified future of Aland\'s farmers, mothers and youth. The mandate you have given 3 times is not mere power — it is a sacred responsibility placed on me."'}
+                  </p>
+                  <div className="flex items-center justify-between pt-2 border-t border-stone-100">
+                    <div>
+                      <span className="block font-bold text-sm text-[#9c0019]">
+                        {language === "kn" ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ" : "Shri Harshanand Guttedar"}
+                      </span>
+                      <span className="block text-[11px] text-[#5c403e]">
+                        {language === "kn"
+                          ? "ಜನನಾಯಕ • ಆಳಂದ ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರ"
+                          : "Public Leader • Aland Constituency"}
+                      </span>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 text-[#1e1b19] text-[11px] font-semibold border border-stone-200">
+                      <Pen className="w-3 h-3 text-[#9c0019]" />
+                      {language === "kn" ? "ಸ್ವಂತ ಸಹಿ & ವಾಗ್ದಾನ" : "Personal Pledge"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* CTA buttons */}
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <Link
+                href="/membership"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#ffc329] text-[#1e1b19] text-sm font-bold shadow-md hover:bg-[#f9bd22] transition-all hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <HeartHandshake className="w-4 h-4 shrink-0" />
+                <span>
+                  {language === "kn" ? "ಆಳಂದ ಅಭಿವೃದ್ಧಿ ಸಂಕಲ್ಪಕ್ಕೆ ಜೊತೆಯಾಗಿ" : "Join Aland's Progress Mission"}
+                </span>
+              </Link>
+              <Link
+                href="#quick-services"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-stone-100 text-[#1e1b19] text-sm font-semibold hover:bg-stone-200 transition-colors shadow-sm border border-stone-200"
+              >
+                <span>
+                  {language === "kn" ? "ತ್ವರಿತ ಸೇವೆಗಳು" : "QUICK SERVICES"}
+                </span>
+                <ArrowRight className="w-4 h-4 text-[#9c0019]" />
+              </Link>
+            </div>
+          </div>
+
+          {/* ───── RIGHT COLUMN — cols 8-12 ───── */}
+          <div className="lg:col-span-5 relative mt-6 lg:mt-0 flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-md sm:max-w-lg lg:max-w-[480px] xl:max-w-[540px] 2xl:max-w-[600px] pb-10 sm:pb-12">
+
+              {/* Portrait card — white padding wrap like code.html */}
+              <div className="relative w-full rounded-2xl overflow-hidden shadow-xl bg-white p-2">
+                <div className="relative rounded-xl overflow-hidden aspect-[4/5] bg-stone-100">
+                  <img
+                    src="/images/portrait-harshanand.jpg"
+                    alt="Portrait of Shri Harshanand Guttedar"
+                    className="w-full h-full object-cover object-top"
+                  />
+
+                  {/* Leadership sash badge — top left */}
+                  <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#9c0019] text-white text-[11px] font-bold shadow-lg">
+                    <UserCheck className="w-3.5 h-3.5" />
+                    <span>{language === "kn" ? "ಜನಸೇವಕ • ಆಳಂದ" : "Public Servant • Aland"}</span>
+                  </div>
+
+                  {/* Bottom scrim + name */}
+                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4">
+                    <span className="block font-bold text-sm text-white">
+                      {language === "kn" ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ" : "Shri Harshanand Guttedar"}
+                    </span>
+                    <span className="block text-[11px] text-[#f9bd22]">
+                      {language === "kn" ? "ಆಳಂದ ಕ್ಷೇತ್ರದ ಪ್ರಗತಿಯ ರೂವಾರಿ" : "Architect of Aland's Progress"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Overlapping townhall card — absolute -bottom, -left like code.html */}
+              <div className="absolute -bottom-4 -left-3 sm:-left-6 lg:-left-10 w-[92%] sm:w-auto sm:max-w-sm md:max-w-md rounded-xl overflow-hidden shadow-2xl bg-white p-2.5 z-20">
+                <div className="flex items-center gap-3">
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg overflow-hidden shrink-0 bg-stone-100">
+                    <img
+                      src="/images/townhall-aland.jpg"
+                      alt="Jan Samvad townhall"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="flex flex-col min-w-0 pr-2">
+                    <div className="flex items-center gap-1 text-[#795900] text-[10px] font-bold mb-0.5">
+                      <Heart className="w-3 h-3 fill-current" />
+                      <span>{language === "kn" ? "ಹಿರಿಯರ ಆಶೀರ್ವಾದ" : "Elders' Blessings"}</span>
+                    </div>
+                    <h4 className="font-bold text-sm text-[#1e1b19] leading-tight truncate">
+                      {language === "kn" ? "ಜನರ ಮುಕ್ತ ಸಂವಾದ" : "People's Open Dialogue"}
+                    </h4>
+                    <p className="text-[11px] text-[#5c403e] line-clamp-2 mt-0.5">
+                      {language === "kn"
+                        ? "ಗ್ರಾಮ ಪಂಚಾಯತಿ ಮಟ್ಟದಲ್ಲಿ ಜನರ ನೋವು-ನಲಿವಿಗೆ ನೇರ ಪರಿಹಾರ."
+                        : "Direct solutions for citizens' concerns at Gram Panchayat level."}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating satisfaction pill — top right of image card */}
+              <div className="absolute -top-3 -right-2 sm:-right-4 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-full shadow-lg flex items-center gap-2 z-20 border border-stone-100">
+                <div className="w-6 h-6 rounded-full bg-[#795900] text-white flex items-center justify-center shrink-0">
+                  <ThumbsUp className="w-3.5 h-3.5" />
+                </div>
+                <div className="text-left leading-tight">
+                  <span className="block text-xs font-bold text-[#1e1b19]">
+                    {language === "kn" ? "98% ತೃಪ್ತಿಕರ ಸ್ಪಂದನೆ" : "98% Citizen Satisfaction"}
+                  </span>
+                  <span className="block text-[10px] text-[#5c403e]">
+                    {language === "kn" ? "24/7 ಸದಾ ನಿಮ್ಮ ಸೇವೆಯಲ್ಲಿ" : "24/7 Always at your service"}
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
