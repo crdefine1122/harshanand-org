@@ -146,3 +146,32 @@ export async function logUserActivity(params: {
     // Don't crash request if logging fails
   }
 }
+
+/**
+ * Determine whether the incoming request arrived over HTTPS (directly or via reverse proxy).
+ * Prevents marking cookies Secure on plain-HTTP deployments where browsers refuse to store them.
+ */
+export function isHttpsRequest(headers: Headers, nextUrlProtocol?: string): boolean {
+  const forwardedProto = headers.get('x-forwarded-proto');
+  if (forwardedProto) {
+    return forwardedProto.split(',')[0].trim().toLowerCase() === 'https';
+  }
+  return nextUrlProtocol === 'https:';
+}
+
+/**
+ * Build consistent cookie options for the auth_token cookie based on request transport protocol.
+ */
+export function getAuthCookieOptions(
+  headers: Headers,
+  nextUrlProtocol: string | undefined,
+  maxAge: number
+) {
+  return {
+    httpOnly: true,
+    secure: isHttpsRequest(headers, nextUrlProtocol),
+    sameSite: 'lax' as const,
+    path: '/',
+    maxAge,
+  };
+}

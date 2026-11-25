@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import pool from '@/lib/db';
-import { verifyAuthToken, logUserActivity } from '@/lib/auth';
+import { verifyAuthToken, logUserActivity, getAuthCookieOptions } from '@/lib/auth';
 
 export async function POST(req: NextRequest) {
   try {
@@ -34,14 +34,12 @@ export async function POST(req: NextRequest) {
       messageKn: 'ಯಶಸ್ವಿಯಾಗಿ ನಿರ್ಗಮಿಸಲಾಗಿದೆ',
     });
 
-    // Clear auth cookie
-    response.cookies.set('auth_token', '', {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      path: '/',
-      maxAge: 0,
-    });
+    // Clear auth cookie using matching attributes
+    response.cookies.set(
+      'auth_token',
+      '',
+      getAuthCookieOptions(req.headers, req.nextUrl.protocol, 0)
+    );
 
     return response;
   } catch (error: any) {

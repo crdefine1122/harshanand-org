@@ -5,7 +5,8 @@ import {
   generateFingerprint, 
   signAuthToken, 
   logUserActivity, 
-  getClientIp 
+  getClientIp,
+  getAuthCookieOptions
 } from '@/lib/auth';
 
 export async function POST(req: NextRequest) {
@@ -270,15 +271,12 @@ export async function POST(req: NextRequest) {
       redirectUrl: isAdminUser ? '/admin/dashboard' : '/portal',
     });
 
-    // Set secure HTTP-Only cookie
-    const isProd = process.env.NODE_ENV === 'production';
-    response.cookies.set('auth_token', token, {
-      httpOnly: true,
-      secure: isProd,
-      sameSite: 'lax',
-      path: '/',
-      maxAge: 7 * 24 * 60 * 60, // 7 days in seconds
-    });
+    // Set HTTP-Only cookie (Secure flag enabled automatically when served over HTTPS)
+    response.cookies.set(
+      'auth_token',
+      token,
+      getAuthCookieOptions(req.headers, req.nextUrl.protocol, 7 * 24 * 60 * 60)
+    );
 
     return response;
   } catch (error: any) {

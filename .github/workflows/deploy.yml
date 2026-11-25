@@ -1,0 +1,104 @@
+name: CI/CD Deploy Harshanand
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  ci:
+    name: Typecheck and Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --no-audit
+
+      - name: Run TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: Build Next.js application
+        run: npm run build
+
+  deploy:
+    name: Deploy to VPS
+    needs: ci
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: deploy-harshanand-production
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout repository with history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Package git bundle
+        run: |
+          BRANCH="${GITHUB_REF_NAME}"
+          git branch -f "${BRANCH}" HEAD
+          git bundle create /tmp/harshanand-deploy.bundle "refs/heads/${BRANCH}"
+
+      - name: Upload bundle and deploy over SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          trap 'rm -f ~/.ssh/deploy_key /tmp/harshanand-deploy.bundle' EXIT
+
+          for var in DEPLOY_HOST DEPLOY_USER DEPLOY_KEY; do
+            if [ -z "${!var:-}" ]; then
+              echo "ERROR: Required GitHub Actions secret ${var} is not set." >&2
+              exit 1
+            fi
+          done
+
+          PORT="${DEPLOY_PORT:-22}"
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${DEPLOY_KEY}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          SSH_OPTS=(-i ~/.ssh/deploy_key -p "${PORT}" -o StrictHostKeyChecking=accept-new)
+          SCP_OPTS=(-i ~/.ssh/deploy_key -P "${PORT}" -o StrictHostKeyChecking=accept-new)
+
+          scp "${SCP_OPTS[@]}" /tmp/harshanand-deploy.bundle "${DEPLOY_USER}@${DEPLOY_HOST}:/tmp/harshanand-deploy.bundle"
+
+          ssh "${SSH_OPTS[@]}" "${DEPLOY_USER}@${DEPLOY_HOST}" bash -s -- "${BRANCH}" << 'EOF'
+          set -euo pipefail
+          BRANCH="${1:-main}"
+          APP_DIR="/opt/harshanand"
+          BUNDLE="/tmp/harshanand-deploy.bundle"
+          trap 'rm -f "${BUNDLE}"' EXIT
+
+          cd "${APP_DIR}"
+          git fetch "${BUNDLE}" "refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}"
+          git checkout -B "${BRANCH}" "origin/${BRANCH}"
+          git reset --hard "origin/${BRANCH}"
+
+          chmod +x "${APP_DIR}/scripts/deploy.sh"
+          "${APP_DIR}/scripts/deploy.sh" "${BRANCH}" --skip-git
+          EOF
