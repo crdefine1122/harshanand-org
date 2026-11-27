@@ -55,50 +55,37 @@ jobs:
       - name: Package git bundle
         run: |
           BRANCH="${GITHUB_REF_NAME}"
-          git branch -f "${BRANCH}" HEAD
-          git bundle create /tmp/harshanand-deploy.bundle "refs/heads/${BRANCH}"
+          git update-ref "refs/heads/${BRANCH}" HEAD
+          git bundle create harshanand-deploy.bundle "refs/heads/${BRANCH}"
 
-      - name: Upload bundle and deploy over SSH
-        env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
-          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
-          BRANCH: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          trap 'rm -f ~/.ssh/deploy_key /tmp/harshanand-deploy.bundle' EXIT
+      - name: Upload bundle via SCP
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_KEY }}
+          port: ${{ secrets.DEPLOY_PORT }}
+          source: "harshanand-deploy.bundle"
+          target: "/tmp"
 
-          for var in DEPLOY_HOST DEPLOY_USER DEPLOY_KEY; do
-            if [ -z "${!var:-}" ]; then
-              echo "ERROR: Required GitHub Actions secret ${var} is not set." >&2
-              exit 1
-            fi
-          done
+      - name: Execute deployment on server
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_KEY }}
+          port: ${{ secrets.DEPLOY_PORT }}
+          script_stop: true
+          script: |
+            BRANCH="${{ github.ref_name }}"
+            BUNDLE="/tmp/harshanand-deploy.bundle"
+            APP_DIR="/opt/harshanand"
+            trap 'rm -f "${BUNDLE}"' EXIT
 
-          PORT="${DEPLOY_PORT:-22}"
-          mkdir -p ~/.ssh
-          chmod 700 ~/.ssh
-          printf '%s\n' "${DEPLOY_KEY}" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
+            cd "${APP_DIR}"
+            git fetch "${BUNDLE}" "refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}"
+            git checkout -B "${BRANCH}" "origin/${BRANCH}"
+            git reset --hard "origin/${BRANCH}"
 
-          SSH_OPTS=(-i ~/.ssh/deploy_key -p "${PORT}" -o StrictHostKeyChecking=accept-new)
-          SCP_OPTS=(-i ~/.ssh/deploy_key -P "${PORT}" -o StrictHostKeyChecking=accept-new)
-
-          scp "${SCP_OPTS[@]}" /tmp/harshanand-deploy.bundle "${DEPLOY_USER}@${DEPLOY_HOST}:/tmp/harshanand-deploy.bundle"
-
-          ssh "${SSH_OPTS[@]}" "${DEPLOY_USER}@${DEPLOY_HOST}" bash -s -- "${BRANCH}" << 'EOF'
-          set -euo pipefail
-          BRANCH="${1:-main}"
-          APP_DIR="/opt/harshanand"
-          BUNDLE="/tmp/harshanand-deploy.bundle"
-          trap 'rm -f "${BUNDLE}"' EXIT
-
-          cd "${APP_DIR}"
-          git fetch "${BUNDLE}" "refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}"
-          git checkout -B "${BRANCH}" "origin/${BRANCH}"
-          git reset --hard "origin/${BRANCH}"
-
-          chmod +x "${APP_DIR}/scripts/deploy.sh"
-          "${APP_DIR}/scripts/deploy.sh" "${BRANCH}" --skip-git
-          EOF
+            chmod +x "${APP_DIR}/scripts/deploy.sh"
+            "${APP_DIR}/scripts/deploy.sh" "${BRANCH}" --skip-git
