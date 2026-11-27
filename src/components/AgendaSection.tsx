@@ -82,7 +82,7 @@ export default function AgendaSection() {
       className="relative z-10 bg-white text-slate-900 pt-6 sm:pt-10 lg:pt-12 pb-14 sm:pb-20 lg:pb-24"
       aria-label="Political Agenda Section"
     >
-      <div className="w-full px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 2xl:px-20 max-w-7xl mx-auto">
+      <div className="w-[95%] max-w-[1600px] mx-auto">
         
         {/* Top Header Row (Matching Reference Screenshot) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12">

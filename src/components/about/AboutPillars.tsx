@@ -172,7 +172,7 @@ export default function AboutPillars() {
                 <Quote className="w-6 h-6" />
               </div>
 
-              <blockquote className="text-xl sm:text-2xl lg:text-3xl font-bold leading-relaxed text-slate-100 font-serif sm:font-sans">
+              <blockquote className="text-xl sm:text-2xl lg:text-3xl font-bold leading-relaxed text-slate-100 font-sans">
                 {language === "kn" ? (
                   <>
                     &ldquo;ಜನಸೇವೆ ಎಂದರೆ ಕೇವಲ ಅಧಿಕಾರವಲ್ಲ; ಅದು ಜನರ ಕಣ್ಣೀರನ್ನು ಒರೆಸಿ, ಪ್ರತಿಯೊಬ್ಬ ರೈತ ಮತ್ತು ಯುವಕನ ಮುಖದಲ್ಲಿ ನಗು ತರುವ ಪವಿತ್ರ ಜವಾಬ್ದಾರಿ.&rdquo;

@@ -22,7 +22,7 @@ export default function WhySupportSection() {
       style={{ backgroundColor: "#f4f2ee" }}
       aria-label="Why Support Us Section"
     >
-      <div className="w-full px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 2xl:px-20">
+      <div className="w-[95%] max-w-[1600px] mx-auto">
         
         {/* Top Header Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
@@ -141,7 +141,7 @@ export default function WhySupportSection() {
 
             {/* Right Photo Column: Leader community interaction */}
             <div className="mt-6 md:mt-0 md:w-[42%] lg:w-[40%] flex items-end justify-center z-10 shrink-0">
-              <div className="w-full h-56 md:h-full rounded-2xl overflow-hidden bg-white/5 border border-white/10 relative group">
+              <div className="w-full h-60 md:h-[290px] lg:h-[310px] rounded-2xl overflow-hidden bg-white/5 border border-white/10 relative group">
                 <img
                   src="/images/portrait-harshanand.jpg"
                   alt={language === "kn" ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರ ಜನಸಂಪರ್ಕ" : "Shri Harshanand Guttedar"}

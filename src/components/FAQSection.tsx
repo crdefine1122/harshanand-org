@@ -81,7 +81,7 @@ export default function FAQSection() {
       className="relative z-10 bg-white text-slate-900 py-16 sm:py-24 lg:py-28"
       aria-label="Frequently Asked Questions Section"
     >
-      <div className="w-full px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 2xl:px-20">
+      <div className="w-[95%] max-w-[1600px] mx-auto">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           

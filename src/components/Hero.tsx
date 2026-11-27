@@ -27,7 +27,7 @@ export default function Hero() {
       <div className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-amber-200/20 blur-3xl pointer-events-none" />
       <div className="absolute -left-20 top-1/2 w-80 h-80 rounded-full bg-red-100/15 blur-3xl pointer-events-none" />
 
-      <div className="w-[95%] mx-auto relative z-10">
+      <div className="w-[95%] max-w-[1600px] mx-auto relative z-10">
 
         {/* ── Main 12-col grid ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 2xl:gap-16 items-center">

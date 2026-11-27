@@ -215,7 +215,7 @@ export default function Navbar() {
     <>
       {/* Main Header Bar */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#fff8f5]/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(28,25,23,0.07)]">
-        <div className="w-full px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 2xl:px-20">
+        <div className="w-[95%] max-w-[1600px] mx-auto">
           <div className="flex items-center justify-between h-20 sm:h-24">
 
             {/* LEFT: Logo + Name */}

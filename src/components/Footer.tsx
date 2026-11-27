@@ -51,7 +51,7 @@ export default function Footer() {
       <div className="absolute -left-20 top-0 w-96 h-96 rounded-full bg-amber-200/25 blur-3xl pointer-events-none" />
       <div className="absolute -right-20 bottom-10 w-80 h-80 rounded-full bg-red-100/20 blur-3xl pointer-events-none" />
 
-      <div className="w-[95%] mx-auto relative z-10">
+      <div className="w-[95%] max-w-[1600px] mx-auto relative z-10">
         
         {/* =========================================================
             TOP FLOATING CTA BANNER - CLEAN SURFACE
@@ -355,7 +355,7 @@ export default function Footer() {
             ========================================================= */}
         <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#5c403e]">
           <div>
-            © 2026 Harshanand Guttedar. All Rights Reserved. | <span className="font-serif sm:font-sans">ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.</span>
+            © 2026 Harshanand Guttedar. All Rights Reserved. | <span className="font-sans">ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.</span>
           </div>
 
           <div className="flex items-center gap-4 text-[11px] sm:text-xs text-[#5c403e]">
