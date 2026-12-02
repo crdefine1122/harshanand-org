@@ -8,6 +8,7 @@ import AboutSection from "@/components/AboutSection";
 import AgendaSection from "@/components/AgendaSection";
 import WhySupportSection from "@/components/WhySupportSection";
 import FAQSection from "@/components/FAQSection";
+import SocialMediaSection from "@/components/SocialMediaSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -34,7 +35,10 @@ export default function Home() {
       {/* 7. Section 5: Common Questions / FAQ Accordion */}
       <FAQSection />
 
-      {/* 8. Footer: Floating CTA Banner + 4-Column Footer + Newsletter */}
+      {/* 8. Follow Us On Social Media */}
+      <SocialMediaSection />
+
+      {/* 9. Footer: Floating CTA Banner + 4-Column Footer + Newsletter */}
       <Footer />
     </main>
   );

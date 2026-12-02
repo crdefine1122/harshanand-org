@@ -134,7 +134,7 @@ export default function Footer() {
             <div className="flex items-center gap-3 pt-2">
               {/* Facebook */}
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/profile.php?id=100063403647001"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -145,7 +145,7 @@ export default function Footer() {
 
               {/* Instagram */}
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/harshaguttedar.bjp?fqnt=MTd0aXYxdWU0YmR4YQ=="
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -158,7 +158,7 @@ export default function Footer() {
 
               {/* X / Twitter */}
               <a
-                href="https://twitter.com"
+                href="https://x.com/harshaguttedar7?s=11"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X (Twitter)"

@@ -13,6 +13,40 @@ import {
   UserCheck,
 } from "lucide-react";
 
+/** Non-interactive Karnataka monuments, heritage archways, and warm saffron glow backdrop for Hero. */
+function HeroBackgroundDecor() {
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
+      {/* Karnataka Monuments & Heritage Arches Background Artwork */}
+      <img
+        src="/images/hero-monuments-bg.jpg"
+        alt=""
+        className="w-full h-full object-cover object-right lg:object-center opacity-60 sm:opacity-75 lg:opacity-90"
+      />
+
+      {/* Soft left-side & mobile cream scrim to guarantee sharp headline & quote readability while keeping monuments visible behind portrait */}
+      <div
+        className="absolute inset-0 lg:hidden"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(255,248,245,0.75) 0%, rgba(255,248,245,0.45) 48%, rgba(255,248,245,0.18) 100%)",
+        }}
+      />
+      <div
+        className="hidden lg:block absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(255,248,245,0.55) 0%, rgba(255,248,245,0.18) 45%, transparent 72%)",
+        }}
+      />
+
+      {/* Subtle top & bottom seam blends */}
+      <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-[#fff8f5]/70 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#fff8f5]/80 to-transparent" />
+    </div>
+  );
+}
+
 export default function Hero() {
   const { language } = useLanguage();
 
@@ -21,11 +55,9 @@ export default function Hero() {
     <section
       id="home"
       aria-label="Hero Section"
-      className="relative w-full bg-gradient-to-b from-[#fff8f5] via-[#faf2ee] to-[#fff8f5] overflow-hidden py-10 lg:py-16"
+      className="relative w-full bg-gradient-to-br from-[#fff8f5] via-[#fdf3e7] to-[#ffefc9]/55 overflow-hidden py-10 lg:py-16"
     >
-      {/* Soft decorative aura blobs (from code.html) */}
-      <div className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-amber-200/20 blur-3xl pointer-events-none" />
-      <div className="absolute -left-20 top-1/2 w-80 h-80 rounded-full bg-red-100/15 blur-3xl pointer-events-none" />
+      <HeroBackgroundDecor />
 
       <div className="w-[95%] max-w-[1600px] mx-auto relative z-10">
 
@@ -132,23 +164,23 @@ export default function Hero() {
           <div className="lg:col-span-5 relative mt-6 lg:mt-0 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-md sm:max-w-lg lg:max-w-[480px] xl:max-w-[540px] 2xl:max-w-[600px] pb-10 sm:pb-12">
 
-              {/* Portrait card — white padding wrap like code.html */}
-              <div className="relative w-full rounded-2xl overflow-hidden shadow-xl bg-white p-2">
-                <div className="relative rounded-xl overflow-hidden aspect-[4/5] bg-stone-100">
+              {/* Framed transparent portrait card — Hero monuments flow naturally behind Shri Harshanand */}
+              <div className="relative w-full rounded-md overflow-hidden shadow-xl bg-white/55 backdrop-blur-[1px] border-2 border-[#d4af7a]/55 p-2">
+                <div className="relative rounded-sm overflow-hidden aspect-[4/5] bg-gradient-to-b from-amber-50/15 via-transparent to-amber-100/20 border border-[#d4af7a]/35">
                   <img
-                    src="/images/portrait-harshanand.jpg"
+                    src="/images/portrait-harshanand-nobg.png"
                     alt="Portrait of Shri Harshanand Guttedar"
-                    className="w-full h-full object-cover object-top"
+                    className="relative z-10 w-full h-full object-cover object-top"
                   />
 
                   {/* Leadership sash badge — top left */}
-                  <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#9c0019] text-white text-[11px] font-bold shadow-lg">
+                  <div className="absolute top-4 left-4 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#9c0019] text-white text-[11px] font-bold shadow-lg">
                     <UserCheck className="w-3.5 h-3.5" />
                     <span>{language === "kn" ? "ಜನಸೇವಕ • ಆಳಂದ" : "Public Servant • Aland"}</span>
                   </div>
 
                   {/* Bottom scrim + name */}
-                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4">
+                  <div className="absolute bottom-0 inset-x-0 z-20 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4">
                     <span className="block font-bold text-sm text-white">
                       {language === "kn" ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ" : "Shri Harshanand Guttedar"}
                     </span>
