@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
+import { copyToClipboard } from "@/lib/clipboard";
 import {
   Search,
   Download,
@@ -805,10 +806,13 @@ export default function AdminDashboardPage() {
     }
   };
 
-  const handleCopy = (text: string, id: number | string) => {
-    navigator.clipboard.writeText(text);
+  const handleCopy = async (text: string, id: number | string) => {
+    const ok = await copyToClipboard(text);
+    if (!ok) return;
     setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 1000);
+    setTimeout(() => {
+      setCopiedId((prev) => (prev === id ? null : prev));
+    }, 1500);
   };
 
   // Export CSV of currently loaded data

@@ -3,13 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-import { 
-  ArrowRight, 
-  Phone, 
-  Sprout, 
-  ShieldCheck, 
-  CheckCircle2, 
-  Award 
+import {
+  ArrowRight,
+  Phone,
+  Sprout,
+  ShieldCheck,
+  CheckCircle2,
+  Award
 } from "lucide-react";
 
 export default function WhySupportSection() {
@@ -23,7 +23,7 @@ export default function WhySupportSection() {
       aria-label="Why Support Us Section"
     >
       <div className="w-[95%] max-w-[1600px] mx-auto">
-        
+
         {/* Top Header Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div className="max-w-2xl">
@@ -51,7 +51,7 @@ export default function WhySupportSection() {
 
           {/* Top-Right "Get In Touch ->" Pill Button */}
           <Link
-            href="#contact"
+            href="contact"
             className="inline-flex items-center gap-3 px-6 py-2.5 rounded-full border border-slate-300 hover:border-slate-900 bg-white hover:bg-slate-900 text-slate-900 hover:text-white font-semibold text-xs sm:text-sm transition-all duration-200 self-start md:self-auto group shrink-0 shadow-sm"
           >
             <span>{t("ಸಂಪರ್ಕಿಸಿ", "Get In Touch")}</span>
@@ -63,7 +63,7 @@ export default function WhySupportSection() {
 
         {/* 6 Bento Boxes in Differently Sized Asymmetrical Layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch">
-          
+
           {/* =========================================================
               BOX 1 (Medium - Red): People-first leadership
               ========================================================= */}
@@ -202,7 +202,7 @@ export default function WhySupportSection() {
                 <circle cx="100" cy="40" r="1.5" />
                 <circle cx="140" cy="35" r="1.5" />
                 <circle cx="170" cy="65" r="1.5" />
-                <path d="M20 70 Q 60 50, 100 70 T 180 60" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 3"/>
+                <path d="M20 70 Q 60 50, 100 70 T 180 60" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 3" />
               </svg>
             </div>
 
@@ -211,7 +211,7 @@ export default function WhySupportSection() {
               <div className="flex items-center gap-1.5 p-2 rounded-xl bg-white/5 border border-white/10 w-fit">
                 <svg className="w-4 h-7 text-amber-400" viewBox="0 0 24 36" fill="currentColor">
                   <path d="M12 2C8 6 6 12 7 18C7.5 21 9 24 11 26C10 23 9.5 20 10 17C10.5 13 12 9 14 6L12 2Z" />
-                  <path d="M7 8C4 11 3 15 4 19C4.5 21 6 23 8 24C6.5 22 5.5 19 6 16C6.5 13 8 10 9 8L7 8Z" opacity="0.8"/>
+                  <path d="M7 8C4 11 3 15 4 19C4.5 21 6 23 8 24C6.5 22 5.5 19 6 16C6.5 13 8 10 9 8L7 8Z" opacity="0.8" />
                 </svg>
                 <div className="flex flex-col text-[8px] font-black uppercase tracking-wider text-white">
                   <span className="text-[8.5px] text-amber-300">ULTIMATE</span>
@@ -220,7 +220,7 @@ export default function WhySupportSection() {
                 </div>
                 <svg className="w-4 h-7 text-amber-400 -scale-x-100" viewBox="0 0 24 36" fill="currentColor">
                   <path d="M12 2C8 6 6 12 7 18C7.5 21 9 24 11 26C10 23 9.5 20 10 17C10.5 13 12 9 14 6L12 2Z" />
-                  <path d="M7 8C4 11 3 15 4 19C4.5 21 6 23 8 24C6.5 22 5.5 19 6 16C6.5 13 8 10 9 8L7 8Z" opacity="0.8"/>
+                  <path d="M7 8C4 11 3 15 4 19C4.5 21 6 23 8 24C6.5 22 5.5 19 6 16C6.5 13 8 10 9 8L7 8Z" opacity="0.8" />
                 </svg>
               </div>
             </div>

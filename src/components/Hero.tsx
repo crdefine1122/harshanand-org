@@ -162,39 +162,48 @@ export default function Hero() {
 
           {/* ───── RIGHT COLUMN — cols 8-12 ───── */}
           <div className="lg:col-span-5 relative mt-6 lg:mt-0 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-md sm:max-w-lg lg:max-w-[480px] xl:max-w-[540px] 2xl:max-w-[600px] pb-10 sm:pb-12">
+            <div className="relative w-full max-w-md sm:max-w-lg lg:max-w-[480px] xl:max-w-[540px] 2xl:max-w-[600px] space-y-4">
 
-              {/* Framed transparent portrait card — Hero monuments flow naturally behind Shri Harshanand */}
-              <div className="relative w-full rounded-md overflow-hidden shadow-xl bg-white/55 backdrop-blur-[1px] border-2 border-[#d4af7a]/55 p-2">
+              {/* Framed transparent campaign visual — merges cleanly with Karnataka monuments background */}
+              <div className="relative w-full rounded-md shadow-xl bg-white/45 backdrop-blur-[1px] border-2 border-[#d4af7a]/55 p-2">
                 <div className="relative rounded-sm overflow-hidden aspect-[4/5] bg-gradient-to-b from-amber-50/15 via-transparent to-amber-100/20 border border-[#d4af7a]/35">
                   <img
-                    src="/images/portrait-harshanand-nobg.png"
-                    alt="Portrait of Shri Harshanand Guttedar"
-                    className="relative z-10 w-full h-full object-cover object-top"
+                    src="/images/harshanand-hero-campaign.png"
+                    alt={
+                      language === "kn"
+                        ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ — ಆಳಂದ ತಾಲೂಕು & ವಿಧಾನಸೌಧ"
+                        : "Shri Harshanand Guttedar — Aland Taluka & Vidhana Soudha"
+                    }
+                    className="relative z-10 w-full h-full object-contain object-center p-1"
                   />
 
                   {/* Leadership sash badge — top left */}
-                  <div className="absolute top-4 left-4 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#9c0019] text-white text-[11px] font-bold shadow-lg">
+                  <div className="absolute top-3 left-3 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#9c0019] text-white text-[11px] font-bold shadow-lg">
                     <UserCheck className="w-3.5 h-3.5" />
                     <span>{language === "kn" ? "ಜನಸೇವಕ • ಆಳಂದ" : "Public Servant • Aland"}</span>
                   </div>
+                </div>
 
-                  {/* Bottom scrim + name */}
-                  <div className="absolute bottom-0 inset-x-0 z-20 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4">
-                    <span className="block font-bold text-sm text-white">
-                      {language === "kn" ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ" : "Shri Harshanand Guttedar"}
+                {/* Floating satisfaction pill — top right of frame */}
+                <div className="absolute -top-3 -right-2 sm:-right-4 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-full shadow-lg flex items-center gap-2 z-20 border border-stone-100">
+                  <div className="w-6 h-6 rounded-full bg-[#795900] text-white flex items-center justify-center shrink-0">
+                    <ThumbsUp className="w-3.5 h-3.5" />
+                  </div>
+                  <div className="text-left leading-tight">
+                    <span className="block text-xs font-bold text-[#1e1b19]">
+                      {language === "kn" ? "98% ತೃಪ್ತಿಕರ ಸ್ಪಂದನೆ" : "98% Citizen Satisfaction"}
                     </span>
-                    <span className="block text-[11px] text-[#f9bd22]">
-                      {language === "kn" ? "ಆಳಂದ ಕ್ಷೇತ್ರದ ಪ್ರಗತಿಯ ರೂವಾರಿ" : "Architect of Aland's Progress"}
+                    <span className="block text-[10px] text-[#5c403e]">
+                      {language === "kn" ? "24/7 ಸದಾ ನಿಮ್ಮ ಸೇವೆಯಲ್ಲಿ" : "24/7 Always at your service"}
                     </span>
                   </div>
                 </div>
               </div>
 
-              {/* Overlapping townhall card — absolute -bottom, -left like code.html */}
-              <div className="absolute -bottom-4 -left-3 sm:-left-6 lg:-left-10 w-[92%] sm:w-auto sm:max-w-sm md:max-w-md rounded-xl overflow-hidden shadow-2xl bg-white p-2.5 z-20">
+              {/* People's Open Dialogue card cleanly below without obstructing the campaign banner */}
+              <div className="w-full rounded-xl overflow-hidden shadow-lg bg-white/95 backdrop-blur-sm border border-[#e9e1dd] p-2.5">
                 <div className="flex items-center gap-3">
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg overflow-hidden shrink-0 bg-stone-100">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden shrink-0 bg-stone-100">
                     <img
                       src="/images/townhall-aland.jpg"
                       alt="Jan Samvad townhall"
@@ -215,21 +224,6 @@ export default function Hero() {
                         : "Direct solutions for citizens' concerns at Gram Panchayat level."}
                     </p>
                   </div>
-                </div>
-              </div>
-
-              {/* Floating satisfaction pill — top right of image card */}
-              <div className="absolute -top-3 -right-2 sm:-right-4 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-full shadow-lg flex items-center gap-2 z-20 border border-stone-100">
-                <div className="w-6 h-6 rounded-full bg-[#795900] text-white flex items-center justify-center shrink-0">
-                  <ThumbsUp className="w-3.5 h-3.5" />
-                </div>
-                <div className="text-left leading-tight">
-                  <span className="block text-xs font-bold text-[#1e1b19]">
-                    {language === "kn" ? "98% ತೃಪ್ತಿಕರ ಸ್ಪಂದನೆ" : "98% Citizen Satisfaction"}
-                  </span>
-                  <span className="block text-[10px] text-[#5c403e]">
-                    {language === "kn" ? "24/7 ಸದಾ ನಿಮ್ಮ ಸೇವೆಯಲ್ಲಿ" : "24/7 Always at your service"}
-                  </span>
                 </div>
               </div>
             </div>

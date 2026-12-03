@@ -4,6 +4,8 @@ import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
+import DigitalMembershipCard from "@/components/common/DigitalMembershipCard";
+import { copyToClipboard } from "@/lib/clipboard";
 import { 
   Menu,
   Bell,
@@ -654,11 +656,12 @@ export default function UserPortalPage() {
     }
   };
 
-  const handleCopyId = () => {
+  const handleCopyId = async () => {
     if (membership?.membership_id) {
-      navigator.clipboard.writeText(membership.membership_id);
+      const ok = await copyToClipboard(membership.membership_id);
+      if (!ok) return;
       setCopiedId(true);
-      setTimeout(() => setCopiedId(false), 1000);
+      setTimeout(() => setCopiedId(false), 1500);
     }
   };
 
@@ -1105,8 +1108,9 @@ export default function UserPortalPage() {
       style={{
         fontFamily: language === "kn" ? "'Anek Kannada', sans-serif" : "'Inter', system-ui, sans-serif"
       }}
-      className="min-h-screen bg-[#f8fafc] text-slate-800 flex flex-col justify-between antialiased selection:bg-amber-100 selection:text-amber-900 pb-20 lg:pb-12"
+      className="min-h-screen bg-[#f8fafc] print:bg-white text-slate-800 flex flex-col justify-between antialiased selection:bg-amber-100 selection:text-amber-900 pb-20 lg:pb-12 print:pb-0"
     >
+      <div className={hasMembership && membership ? "print:hidden" : ""}>
       
       {/* =========================================================================
           TOP CURVED HEADER BANNER WITH ILLUSTRATIVE VECTOR LINES & AMBIENT MESH
@@ -1995,96 +1999,17 @@ export default function UserPortalPage() {
               </div>
 
               {hasMembership && membership ? (
-                /* LIVE DIGITAL CARD (Watermark Background Photo + Kannada Flag Accent) */
-                <div 
+                <DigitalMembershipCard
                   id="membership-card-side"
-                  className="rounded-2xl border-2 border-amber-400/60 p-4 sm:p-5 text-white shadow-xl relative overflow-hidden space-y-4"
-                  style={{
-                    background: "linear-gradient(135deg, #0b1120 0%, #1e1b4b 60%, #0b1120 100%)",
-                  }}
-                >
-                  {/* Photo Layer */}
-                  <div className="absolute inset-0 z-0 overflow-hidden">
-                    <img
-                      src="/images/membership-card-bg.jpg"
-                      alt="Watermark Photo"
-                      className="w-full h-full object-cover object-center opacity-30 filter contrast-125"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-br from-slate-950/80 via-indigo-950/75 to-slate-950/85" />
-                    {/* Kannada Flag Accent */}
-                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-amber-300 to-red-500" />
-                  </div>
-
-                  {/* Watermark Character */}
-                  <div className="absolute bottom-1 right-2 text-6xl font-black text-white/5 pointer-events-none select-none z-0">
-                    ಹ
-                  </div>
-
-                  {/* Card Content */}
-                  <div className="relative z-10 space-y-3">
-                    <div className="flex items-center justify-between border-b border-white/15 pb-2">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-red-500 p-[1.5px] shadow-xs">
-                          <div className="w-full h-full rounded-[6.5px] bg-slate-950 flex items-center justify-center">
-                            <span className="font-black text-amber-400 text-xs">ಹ</span>
-                          </div>
-                        </div>
-                        <div>
-                          <span className="font-extrabold text-white text-[11px] block leading-tight">
-                            {language === "kn" ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ವೇದಿಕೆ" : "Shri Harshanand Guttedar"}
-                          </span>
-                          <span className="text-[8px] text-amber-300 font-bold uppercase tracking-wider">
-                            Aland & Kalaburagi
-                          </span>
-                        </div>
-                      </div>
-
-                      <span className="inline-flex items-center gap-0.5 px-2 py-0.2 rounded-full text-[8px] font-black bg-amber-400 text-slate-950 uppercase">
-                        <Award className="w-2.5 h-2.5 text-slate-950" />
-                        <span>Verified</span>
-                      </span>
-                    </div>
-
-                    <div>
-                      <span className="text-[8px] text-slate-400 uppercase tracking-wider block">Member Name</span>
-                      <p className="text-sm font-black text-white truncate">{membership.full_name}</p>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2 text-xs">
-                      <div>
-                        <span className="text-[8px] text-slate-400 uppercase tracking-wider block">Mobile</span>
-                        <p className="font-mono text-[11px] font-bold text-slate-200">+91 {membership.mobile}</p>
-                      </div>
-
-                      <div>
-                        <span className="text-[8px] text-slate-400 uppercase tracking-wider block">Member ID</span>
-                        <div className="flex items-center gap-1">
-                          <span className="font-mono font-black text-amber-400 text-[11px]">
-                            {membership.membership_id}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={handleCopyId}
-                            className="p-0.5 rounded text-slate-400 hover:text-white bg-white/10 cursor-pointer"
-                            title="Copy ID"
-                          >
-                            {copiedId ? <Check className="w-2.5 h-2.5 text-emerald-400" /> : <Copy className="w-2.5 h-2.5" />}
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="text-[10px] text-slate-300 flex items-center gap-1 font-medium truncate">
-                      <MapPin className="w-2.5 h-2.5 text-amber-400 shrink-0" />
-                      <span className="truncate">{membership.village}, {membership.taluk}</span>
-                    </div>
-
-                    <div className="border-t border-white/15 pt-2 flex items-center justify-between text-[8px] text-slate-400 font-mono">
-                      <span>Official Citizen Record</span>
-                      <span>2026</span>
-                    </div>
-                  </div>
-                </div>
+                  fullName={membership.full_name}
+                  mobile={membership.mobile}
+                  membershipId={membership.membership_id}
+                  location={`${membership.village}, ${membership.taluk}`}
+                  language={language}
+                  variant="compact"
+                  onCopyId={handleCopyId}
+                  copiedId={copiedId}
+                />
               ) : (
                 /* Unregistered Prompt in Right Column */
                 <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-center space-y-2.5">
@@ -2386,130 +2311,50 @@ export default function UserPortalPage() {
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
           <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
             
-            <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+            <div className="px-5 py-3.5 bg-[#faf2ee] border-b border-[#e9e1dd] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse" />
-                <span className="text-xs font-black text-slate-800 uppercase tracking-wider">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#ffc329] animate-pulse" />
+                <span className="text-xs font-black text-[#1e1b19] uppercase tracking-wider">
                   {language === "kn" ? "ಅಧಿಕೃತ ಡಿಜಿಟಲ್ ಸದಸ್ಯತ್ವ ಕಾರ್ಡ್" : "Official Digital Membership Card"}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setShowCardModal(false)}
-                className="p-1 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
+                className="p-1 rounded-full text-[#5c403e] hover:text-[#1e1b19] hover:bg-[#e9e1dd] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-5">
-              <div 
+            <div className="p-5 bg-[#fff8f5]">
+              <DigitalMembershipCard
                 id="membership-card-print"
-                className="rounded-3xl border-2 border-amber-400/60 p-6 text-white shadow-2xl relative overflow-hidden space-y-5"
-                style={{
-                  background: "linear-gradient(135deg, #0b1120 0%, #1e1b4b 60%, #0b1120 100%)",
-                }}
-              >
-                <div className="absolute inset-0 z-0 overflow-hidden">
-                  <img
-                    src="/images/membership-card-bg.jpg"
-                    alt="Membership Watermark"
-                    className="w-full h-full object-cover object-center opacity-30 filter contrast-125"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-br from-slate-950/80 via-indigo-950/75 to-slate-950/85" />
-                  <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-400 via-amber-300 to-red-500" />
-                </div>
-
-                <div className="absolute bottom-2 right-4 text-7xl font-black text-white/5 pointer-events-none select-none z-0">
-                  ಹ
-                </div>
-
-                <div className="relative z-10 space-y-4">
-                  <div className="flex items-start justify-between border-b border-white/15 pb-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-red-500 p-[2px] shadow-sm">
-                        <div className="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center">
-                          <span className="font-black text-amber-400 text-base">ಹ</span>
-                        </div>
-                      </div>
-                      <div>
-                        <span className="font-extrabold text-white text-xs sm:text-sm tracking-tight block">
-                          {language === "kn" ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಜನಸಂಪರ್ಕ ವೇದಿಕೆ" : "Shri Harshanand Guttedar Platform"}
-                        </span>
-                        <span className="text-[9px] text-amber-300 font-bold uppercase tracking-wider">
-                          Aland & Kalaburagi • Karnataka
-                        </span>
-                      </div>
-                    </div>
-
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black bg-amber-400 text-slate-950 shadow-xs uppercase">
-                      <Award className="w-3 h-3 text-slate-950" />
-                      <span>{language === "kn" ? "ಸಕ್ರಿಯ ಸದಸ್ಯ" : "Verified"}</span>
-                    </span>
-                  </div>
-
-                  <div className="space-y-3">
-                    <div>
-                      <span className="text-[9px] text-slate-400 uppercase tracking-wider block">Member Name</span>
-                      <p className="text-base font-black text-white">{membership.full_name}</p>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3 text-xs">
-                      <div>
-                        <span className="text-[9px] text-slate-400 uppercase tracking-wider block">Registered Mobile</span>
-                        <p className="font-mono font-bold text-slate-200">+91 {membership.mobile}</p>
-                      </div>
-
-                      <div>
-                        <span className="text-[9px] text-slate-400 uppercase tracking-wider block">Membership ID</span>
-                        <div className="flex items-center gap-1 mt-0.5">
-                          <span className="font-mono font-black text-amber-400 text-xs sm:text-sm">
-                            {membership.membership_id}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={handleCopyId}
-                            className="p-1 rounded text-slate-400 hover:text-white bg-white/10 cursor-pointer"
-                            title="Copy ID"
-                          >
-                            {copiedId ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="text-[11px] text-slate-300 flex items-center gap-1 font-medium">
-                      <MapPin className="w-3 h-3 text-amber-400 shrink-0" />
-                      <span>{membership.village}, {membership.taluk}, {membership.district} - {membership.pincode}</span>
-                    </div>
-                  </div>
-
-                  <div className="border-t border-white/15 pt-2 flex items-center justify-between text-[9px] text-slate-400 font-mono">
-                    <span className="flex items-center gap-1">
-                      <ShieldCheck className="w-3 h-3 text-emerald-400" />
-                      <span>Official Citizen Record</span>
-                    </span>
-                    <span>Year: 2026</span>
-                  </div>
-
-                </div>
-              </div>
+                fullName={membership.full_name}
+                mobile={membership.mobile}
+                membershipId={membership.membership_id}
+                location={`${membership.village}, ${membership.taluk}, ${membership.district} - ${membership.pincode}`}
+                language={language}
+                variant="full"
+                onCopyId={handleCopyId}
+                copiedId={copiedId}
+              />
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2.5">
+            <div className="p-4 bg-[#faf2ee] border-t border-[#e9e1dd] flex items-center justify-end gap-2.5">
               <button
                 type="button"
                 onClick={handlePrintCard}
-                className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
+                className="px-4 py-2 rounded-full border border-[#e5bdba] bg-white hover:bg-[#fff8f5] text-[#1e1b19] text-xs font-bold transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
               >
-                <Printer className="w-3.5 h-3.5 text-slate-600" />
+                <Printer className="w-3.5 h-3.5 text-[#9c0019]" />
                 <span>{language === "kn" ? "ಪ್ರಿಂಟ್ / ಸೇವ್" : "Print / Save"}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setShowCardModal(false)}
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+                className="px-5 py-2 rounded-full bg-[#9c0019] hover:bg-[#c51628] text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
               >
                 {language === "kn" ? "ಮುಚ್ಚಿ" : "Done"}
               </button>
@@ -2527,29 +2372,41 @@ export default function UserPortalPage() {
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
           <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 my-8">
             
-            <div 
-              style={{
-                background: "linear-gradient(135deg, #f59e0b 0%, #fbbf24 35%, #e11d48 70%, #b91c1c 100%)",
-              }}
-              className="p-5 text-white relative overflow-hidden"
-            >
+            {/* Top Banner with Karnataka Monuments & Heritage Artwork */}
+            <div className="p-5 bg-[#fff8f5] text-[#1e1b19] relative overflow-hidden border-b border-[#e5bdba]/70">
+              <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
+                <img
+                  src="/images/hero-monuments-bg.jpg"
+                  alt=""
+                  className="w-full h-full object-cover object-right opacity-90"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, rgba(255,248,245,0.65) 0%, rgba(255,248,245,0.22) 55%, transparent 100%)",
+                  }}
+                />
+              </div>
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#ffc329] via-[#f9bd22] to-[#9c0019]" />
+
               <div className="flex items-center gap-3.5 relative z-10">
-                <div className="w-14 h-14 rounded-full border-2 border-white shadow-xl overflow-hidden shrink-0 bg-white ring-2 ring-amber-300">
+                <div className="w-14 h-14 rounded-full border-2 border-[#d4af7a] shadow-md overflow-hidden shrink-0 bg-[#fff8f5]/40 ring-2 ring-[#ffc329]/50">
                   <img
-                    src="/images/portrait-harshanand.jpg"
+                    src="/images/portrait-harshanand-nobg.png"
                     alt="Leader"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
 
                 <div className="space-y-0.5 flex-1 min-w-0">
-                  <span className="text-[10px] font-black uppercase px-2 py-0.2 rounded-full bg-black/25 text-amber-100 border border-white/20">
+                  <span className="inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#9c0019]/10 text-[#9c0019] border border-[#9c0019]/20">
                     {language === "kn" ? "ಸದಸ್ಯತ್ವ ನೋಂದಣಿ" : "Citizen Registration"}
                   </span>
-                  <h3 className="text-base font-black text-white leading-tight">
+                  <h3 className="text-base font-black text-[#1e1b19] leading-tight">
                     {language === "kn" ? "ನಮ್ಮೊಂದಿಗೆ ಕೈಜೋಡಿಸಿ" : "Join Hands with Us"}
                   </h3>
-                  <p className="text-[10px] text-amber-50 font-semibold truncate">
+                  <p className="text-[10px] text-[#853108] font-bold truncate">
                     {language === "kn" 
                       ? "ನಿಮ್ಮ ಪಾಲ್ಗೊಳ್ಳುವಿಕೆ • ನಮ್ಮ ಸಂಕಲ್ಪ • ಆಳಂದದ ಪ್ರಗತಿ"
                       : "Your Participation • Our Resolve • Aland's Progress"}
@@ -2559,7 +2416,7 @@ export default function UserPortalPage() {
                 <button
                   type="button"
                   onClick={() => setShowRegModal(false)}
-                  className="p-1 rounded-full text-white/80 hover:text-white bg-black/20 hover:bg-black/30 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-full text-[#5c403e] hover:text-[#1e1b19] bg-white/80 hover:bg-white border border-[#e5bdba] transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -3415,6 +3272,36 @@ export default function UserPortalPage() {
       )}
 
       {/* End Portal Modals */}
+      </div>
+
+      {/* Dedicated Single-Page Print Target (identical UI to screen modal, zero extra portal pages) */}
+      {hasMembership && membership && (
+        <div
+          id="membership-card-print-area"
+          className="hidden print:flex min-h-[90vh] w-full items-center justify-center bg-white p-6"
+        >
+          <div className="w-full max-w-[520px] space-y-4">
+            <div className="flex items-center justify-between border-b border-[#e5bdba] pb-2">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#ffc329]" />
+                <span className="text-xs font-black text-[#1e1b19] uppercase tracking-wider">
+                  {language === "kn" ? "ಅಧಿಕೃತ ಡಿಜಿಟಲ್ ಸದಸ್ಯತ್ವ ಕಾರ್ಡ್" : "Official Digital Membership Card"}
+                </span>
+              </div>
+              <span className="text-[10px] font-bold text-[#853108]">Aland • Kalaburagi</span>
+            </div>
+
+            <DigitalMembershipCard
+              fullName={membership.full_name}
+              mobile={membership.mobile}
+              membershipId={membership.membership_id}
+              location={`${membership.village}, ${membership.taluk}, ${membership.district} - ${membership.pincode}`}
+              language={language}
+              variant="full"
+            />
+          </div>
+        </div>
+      )}
 
     </div>
   );

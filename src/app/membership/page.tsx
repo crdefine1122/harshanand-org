@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
+import DigitalMembershipCard from "@/components/common/DigitalMembershipCard";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -149,25 +150,25 @@ export default function MembershipPage() {
       style={{
         fontFamily: language === "kn" ? "'Anek Kannada', sans-serif" : "'Inter', system-ui, sans-serif"
       }}
-      className="min-h-screen w-full bg-[#f8fafc] text-slate-800 flex flex-col justify-between"
+      className="min-h-screen w-full bg-[#fff8f5] text-[#1e1b19] flex flex-col justify-between"
     >
 
       {/* Top Header Navigation */}
-      <header className="bg-white border-b border-slate-200 px-4 sm:px-8 py-3.5 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
+      <header className="bg-[#fff8f5]/95 backdrop-blur-md border-b border-[#e9e1dd] px-4 sm:px-8 py-3.5 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
         <div className="flex items-center gap-3">
           <Link
             href="/"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-all cursor-pointer shadow-2xs"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#e9e1dd] bg-white hover:bg-[#faf2ee] text-xs font-semibold text-[#1e1b19] transition-all cursor-pointer shadow-2xs"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-3.5 h-3.5 text-[#9c0019]" />
             <span>{language === "kn" ? "ಮುಖಪುಟ" : "Home"}</span>
           </Link>
 
-          <div className="hidden sm:flex items-center gap-2 border-l border-slate-200 pl-3">
-            <span className="font-extrabold text-slate-900 text-sm tracking-tight">
+          <div className="hidden sm:flex items-center gap-2 border-l border-[#e9e1dd] pl-3">
+            <span className="font-extrabold text-[#9c0019] text-sm tracking-tight">
               {language === "kn" ? "ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ" : "Harshanand Guttedar"}
             </span>
-            <span className="text-[11px] text-slate-400 font-medium uppercase">
+            <span className="text-[11px] text-[#5c403e] font-medium uppercase">
               • {language === "kn" ? "ಅಧಿಕೃತ ಸದಸ್ಯತ್ವ" : "Citizen Membership"}
             </span>
           </div>
@@ -175,11 +176,11 @@ export default function MembershipPage() {
 
         {/* Right Actions: Kannada/English Switcher + Portal Login link */}
         <div className="flex items-center gap-3">
-          <div className="flex items-center p-0.5 rounded-full border border-slate-200 bg-slate-50">
+          <div className="flex items-center p-0.5 rounded-full border border-[#e5bdba] bg-[#f4ece8]">
             <button
               type="button"
               onClick={() => setLanguage("kn")}
-              className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${language === "kn" ? "bg-amber-400 text-slate-900 shadow-2xs" : "text-slate-500 hover:text-slate-900"
+              className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${language === "kn" ? "bg-[#ffc329] text-[#6f5100] shadow-2xs" : "text-[#5c403e] hover:text-[#1e1b19]"
                 }`}
             >
               ಕನ್ನಡ
@@ -187,7 +188,7 @@ export default function MembershipPage() {
             <button
               type="button"
               onClick={() => setLanguage("en")}
-              className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${language === "en" ? "bg-amber-400 text-slate-900 shadow-2xs" : "text-slate-500 hover:text-slate-900"
+              className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${language === "en" ? "bg-[#ffc329] text-[#6f5100] shadow-2xs" : "text-[#5c403e] hover:text-[#1e1b19]"
                 }`}
             >
               English
@@ -196,7 +197,7 @@ export default function MembershipPage() {
 
           <Link
             href="/login"
-            className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all shadow-2xs"
+            className="px-3.5 py-1.5 rounded-full bg-[#9c0019] hover:bg-[#c51628] text-white text-xs font-bold transition-all shadow-2xs"
           >
             {language === "kn" ? "ಪೋರ್ಟಲ್ ಲಾಗಿನ್" : "Portal Login"}
           </Link>
@@ -229,50 +230,16 @@ export default function MembershipPage() {
               </p>
             </div>
 
-            {/* Official Membership Badge Card with Background Photo */}
-            <div className="max-w-md mx-auto p-6 rounded-2xl text-white shadow-2xl border border-amber-400/40 text-left space-y-4 relative overflow-hidden">
-              {/* Background Photo Layer */}
-              <div className="absolute inset-0 z-0">
-                <img
-                  src="/images/membership-card-bg.jpg"
-                  alt="Membership Card Background"
-                  className="w-full h-full object-cover object-center opacity-30 filter contrast-125"
-                />
-                <div className="absolute inset-0 bg-gradient-to-br from-slate-950/80 via-indigo-950/75 to-slate-950/85" />
-              </div>
-
-              {/* Watermark Logo */}
-              <div className="absolute bottom-2 right-4 text-7xl font-black text-white/5 pointer-events-none select-none z-0">
-                ಹ
-              </div>
-
-              <div className="relative z-10 space-y-4">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <div>
-                    <span className="text-[10px] text-amber-300 font-bold uppercase tracking-wider block">
-                      {language === "kn" ? "ಅಧಿಕೃತ ಸದಸ್ಯತ್ವ ಗುರುತಿನ ಚೀಟಿ" : "Official Digital Membership"}
-                    </span>
-                    <span className="text-xs text-white/80">
-                      Harshanand Guttedar Citizen Platform
-                    </span>
-                  </div>
-                  <Award className="w-6 h-6 text-amber-400 shrink-0" />
-                </div>
-
-                <div className="space-y-1">
-                  <span className="text-[11px] text-slate-300">
-                    {language === "kn" ? "ಸದಸ್ಯತ್ವ ಸಂಖ್ಯೆ (Membership ID)" : "Membership ID"}
-                  </span>
-                  <p className="text-xl font-black font-mono tracking-wider text-amber-400">
-                    {successData.membershipId}
-                  </p>
-                </div>
-
-                <div className="pt-2 flex items-center justify-between text-[11px] text-slate-300 border-t border-white/10">
-                  <span>Status: <strong className="text-emerald-400">Active Member</strong></span>
-                  <span>Year: 2026</span>
-                </div>
-              </div>
+            {/* Official Digital Membership Card matching Hero Heritage UI */}
+            <div className="max-w-md mx-auto text-left">
+              <DigitalMembershipCard
+                fullName={formData.full_name}
+                mobile={formData.mobile}
+                membershipId={successData.membershipId}
+                location={`${formData.village}, ${formData.taluk}, ${formData.district}${formData.pincode ? ` - ${formData.pincode}` : ""}`}
+                language={language}
+                variant="full"
+              />
             </div>
 
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -292,46 +259,56 @@ export default function MembershipPage() {
           </div>
         ) : (
           /* REGISTRATION FORM VIEW */
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+          <div className="bg-white rounded-3xl border border-[#e9e1dd] shadow-xl overflow-hidden">
 
-            {/* Top Form Banner: Kannada Flag Colors Background (Yellow & Red) + Circular Person Photo */}
-            <div
-              style={{
-                background: "linear-gradient(135deg, #f59e0b 0%, #fbbf24 35%, #e11d48 70%, #b91c1c 100%)",
-              }}
-              className="p-6 sm:p-8 text-white relative overflow-hidden shadow-md"
-            >
-              {/* Subtle top flag accent line */}
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-200 via-amber-300 to-red-400" />
+            {/* Top Form Banner using Karnataka Heritage Monuments Background */}
+            <div className="p-6 sm:p-8 bg-[#fff8f5] text-[#1e1b19] relative overflow-hidden border-b border-[#e5bdba]/70">
+              {/* Karnataka Monuments Background Artwork */}
+              <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
+                <img
+                  src="/images/hero-monuments-bg.jpg"
+                  alt=""
+                  className="w-full h-full object-cover object-right opacity-90"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, rgba(255,248,245,0.68) 0%, rgba(255,248,245,0.22) 55%, transparent 100%)",
+                  }}
+                />
+              </div>
+
+              {/* Subtle top Karnataka saffron-crimson accent line */}
+              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#ffc329] via-[#f9bd22] to-[#9c0019]" />
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6 relative z-10">
-                {/* Person Photo in Circular */}
-                <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full border-3 border-white shadow-2xl overflow-hidden shrink-0 bg-white ring-4 ring-amber-300/70">
+                {/* Transparent Person Photo in Framed Border */}
+                <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-[#d4af7a] shadow-lg overflow-hidden shrink-0 bg-gradient-to-b from-[#fff8f5]/40 to-[#ffefc9]/60 ring-4 ring-[#ffc329]/40">
                   <img
-                    src="/images/portrait-harshanand.jpg"
+                    src="/images/portrait-harshanand-nobg.png"
                     alt="ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ"
                     className="w-full h-full object-cover object-top"
                   />
-                  <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-black/10" />
                 </div>
 
                 {/* Banner Text Content */}
                 <div className="space-y-2 text-center sm:text-left flex-1 min-w-0">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/25 backdrop-blur-md border border-white/30 text-amber-100 text-xs font-bold shadow-xs">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#9c0019]/10 border border-[#9c0019]/20 text-[#9c0019] text-xs font-bold shadow-2xs">
+                    <Sparkles className="w-3.5 h-3.5 text-[#c51628]" />
                     <span>
                       {language === "kn" ? "ಸದಸ್ಯತ್ವ ನೋಂದಣಿ ಫಾರ್ಮ್" : "Membership Registration Form"}
                     </span>
                   </div>
 
-                  <h1 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white drop-shadow-sm leading-snug">
+                  <h1 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-[#1e1b19] leading-snug">
                     {language === "kn"
                       ? "ಆಳಂದದ ನಾಳೆಯನ್ನು ರೂಪಿಸೋಣ — ಇಂದೇ ನಮ್ಮೊಂದಿಗೆ ಸೇರಿ!"
                       : "Let's shape the tomorrow of Aland — join us today!"}
                   </h1>
 
                   {/* Slogan from Harsha S Guttedar.docx */}
-                  <p className="text-xs sm:text-sm text-amber-50 font-bold tracking-wide drop-shadow-xs">
+                  <p className="text-xs sm:text-sm text-[#853108] font-bold tracking-wide">
                     {language === "kn"
                       ? "ನಿಮ್ಮ ಪಾಲ್ಗೊಳ್ಳುವಿಕೆ • ನಮ್ಮ ಸಂಕಲ್ಪ • ಆಳಂದದ ಪ್ರಗತಿ"
                       : "Your Participation • Our Resolve • Aland's Progress"}

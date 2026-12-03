@@ -82,9 +82,9 @@ export default function FAQSection() {
       aria-label="Frequently Asked Questions Section"
     >
       <div className="w-[95%] max-w-[1600px] mx-auto">
-        
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          
+
           {/* =========================================================
               LEFT COLUMN: Title + Info Card (Matching Screenshot)
               ========================================================= */}
@@ -112,7 +112,7 @@ export default function FAQSection() {
             </div>
 
             {/* Bottom Card: Still have any question? */}
-            <div 
+            <div
               className="rounded-3xl p-7 sm:p-9 mt-6 lg:mt-12 shadow-sm border border-slate-200/60"
               style={{ backgroundColor: "#f4f2ee" }}
             >
@@ -126,7 +126,7 @@ export default function FAQSection() {
               </p>
 
               <Link
-                href="#contact"
+                href="contact"
                 className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#18181b] hover:bg-[#27272a] text-white font-semibold text-xs sm:text-sm transition-all duration-200 shadow-md group shrink-0"
               >
                 <span>{t("ಸಂಪರ್ಕಿಸಿ", "Get In Touch")}</span>
