@@ -219,7 +219,7 @@ export default function UserPortalPage() {
   const [farmerFormData, setFarmerFormData] = useState({
     name: "",
     phone: "",
-    location: "Aland, Kalaburagi",
+    location: "Aland",
     message: "",
   });
   const [submittingFarmer, setSubmittingFarmer] = useState(false);
@@ -238,7 +238,7 @@ export default function UserPortalPage() {
     age: "",
     village: "",
     taluk: "Aland",
-    district: "Kalaburagi",
+    district: "Aland",
     pincode: "585302",
     interest: "Public Service Activities",
     suggestion: "",
@@ -293,7 +293,7 @@ export default function UserPortalPage() {
       color: "bg-amber-100 text-amber-600",
       badge: "ACTIVE",
       badgeColor: "bg-amber-100 text-amber-800",
-      descKn: "ಕಲಬುರಗಿಯ ಜಿಐ-ಟ್ಯಾಗ್ ತೊಗರಿ ನೇರ ರಫ್ತು, ಮಧ್ಯವರ್ತಿ ಮುಕ್ತ ಬೆಲೆ ಮತ್ತು ಸೌರ ಶೀತಲೀಕರಣ ಘಟಕಗಳ ಮಾಹಿತಿ.",
+      descKn: "ಆಳಂದದ ಜಿಐ-ಟ್ಯಾಗ್ ತೊಗರಿ ನೇರ ರಫ್ತು, ಮಧ್ಯವರ್ತಿ ಮುಕ್ತ ಬೆಲೆ ಮತ್ತು ಸೌರ ಶೀತಲೀಕರಣ ಘಟಕಗಳ ಮಾಹಿತಿ.",
       descEn: "Assistance on GI-tagged red gram export, direct fair pricing, mobile soil testing, and solar cold storage.",
       contact: "+91 8472 250149",
     },
@@ -305,7 +305,7 @@ export default function UserPortalPage() {
       subEn: "Schedules & rallies",
       icon: Calendar,
       color: "bg-orange-100 text-orange-600",
-      descKn: "ಆಳಂದ ಮತ್ತು ಕಲಬುರಗಿಯಲ್ಲಿ ನಡೆಯುವ ಸಾರ್ವಜನಿಕ ಕಾರ್ಯಕ್ರಮಗಳು, ಉದ್ಘಾಟನೆಗಳು ಮತ್ತು ಕೃಷಿ ಮೇಳಗಳು.",
+      descKn: "ಆಳಂದಯಲ್ಲಿ ನಡೆಯುವ ಸಾರ್ವಜನಿಕ ಕಾರ್ಯಕ್ರಮಗಳು, ಉದ್ಘಾಟನೆಗಳು ಮತ್ತು ಕೃಷಿ ಮೇಳಗಳು.",
       descEn: "Public rallies, community inaugurations, health camps, and cultural events in Aland constituency.",
       contact: "+91 8472 250154",
     },
@@ -508,7 +508,7 @@ export default function UserPortalPage() {
     setFarmerFormData({
       name: membership?.full_name || "",
       phone: user?.mobile || "",
-      location: membership ? `${membership.village}, ${membership.taluk}` : "Aland, Kalaburagi",
+      location: membership ? `${membership.village}, ${membership.taluk}` : "Aland",
       message: "",
     });
     setFarmerError("");
@@ -541,7 +541,7 @@ export default function UserPortalPage() {
         body: JSON.stringify({
           name: farmerFormData.name.trim(),
           phone: farmerFormData.phone.trim() || user?.mobile || "",
-          location: farmerFormData.location.trim() || "Aland, Kalaburagi",
+          location: farmerFormData.location.trim() || "Aland",
           message: farmerFormData.message.trim(),
           source: "farmers_page",
         }),
@@ -1027,7 +1027,7 @@ export default function UserPortalPage() {
           </p>
           <div className="flex items-center gap-1.5 text-[11px] text-slate-400 pt-1">
             <MapPin className="w-3 h-3 text-slate-400" />
-            <span>{request.location || "Aland, Kalaburagi"}</span>
+            <span>{request.location || "Aland"}</span>
           </div>
         </div>
 
@@ -1283,7 +1283,7 @@ export default function UserPortalPage() {
                     </span>
                   </div>
                   <span className="text-[9px] sm:text-[11px] text-amber-200/90 font-medium hidden sm:block truncate">
-                    {language === "kn" ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಜನಸಂಪರ್ಕ ವೇದಿಕೆ" : "Shri Harshanand Guttedar Platform • Aland & Kalaburagi"}
+                    {language === "kn" ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಜನಸಂಪರ್ಕ ವೇದಿಕೆ" : "Shri Harshanand Guttedar Platform • Aland"}
                   </span>
                 </div>
               </div>
@@ -1393,7 +1393,7 @@ export default function UserPortalPage() {
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-slate-200 font-medium">
                     <MapPin className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Aland & Kalaburagi</span>
+                    <span>Aland</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-emerald-300 font-medium">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -1914,7 +1914,7 @@ export default function UserPortalPage() {
                       <p className="text-[11px] text-slate-500 max-w-md mx-auto">
                         {language === "kn"
                           ? "ಜಿಐ-ಟ್ಯಾಗ್ ತೊಗರಿ ನೇರ ರಫ್ತು, ಮಣ್ಣು ಪರೀಕ್ಷೆ, ಸೌರ ಶೀತಲೀಕರಣ ಘಟಕ ಅಥವಾ ಕೃಷಿ ಸಹಾಯಧನದ ಕುರಿತು ನಮ್ಮ ಕೃಷಿ ಕೋಶದಿಂದ ಸಲಹೆ ಪಡೆಯಿರಿ."
-                          : "Request expert consultation on Kalaburagi GI red gram export, solar cold storage, soil testing, or agricultural subsidies."}
+                          : "Request expert consultation on Aland GI red gram export, solar cold storage, soil testing, or agricultural subsidies."}
                       </p>
                       <button
                         type="button"
@@ -1948,7 +1948,7 @@ export default function UserPortalPage() {
                     {language === "kn" ? "ವಿಶೇಷ ಉಪಕ್ರಮ" : "Flagship Initiative"}
                   </span>
                   <h3 className="text-base sm:text-lg font-black text-white">
-                    {language === "kn" ? "ಕಲಬುರಗಿ ತೊಗರಿ ಜಿಐ-ಟ್ಯಾಗ್ ನೇರ ರಫ್ತು ಅಭಿಯಾನ" : "GI-Tagged Kalaburagi Red Gram Direct Export Drive"}
+                    {language === "kn" ? "ಆಳಂದ ತೊಗರಿ ಜಿಐ-ಟ್ಯಾಗ್ ನೇರ ರಫ್ತು ಅಭಿಯಾನ" : "GI-Tagged Aland Red Gram Direct Export Drive"}
                   </h3>
                   <p className="text-xs text-amber-100/80 max-w-xl">
                     {language === "kn" 
@@ -2691,7 +2691,7 @@ export default function UserPortalPage() {
                 </h4>
                 <p className="text-[11px] text-slate-500">
                   {language === "kn" 
-                    ? "ಕಲಬುರಗಿ ಮತ್ತು ಆಳಂದ ಎಪಿಎಂಸಿಯಲ್ಲಿ ಜಿಐ-ಟ್ಯಾಗ್ ತೊಗರಿ ನೋಂದಣಿ ಆರಂಭವಾಗಿದೆ." 
+                    ? "ಆಳಂದ ಎಪಿಎಂಸಿಯಲ್ಲಿ ಜಿಐ-ಟ್ಯಾಗ್ ತೊಗರಿ ನೋಂದಣಿ ಆರಂಭವಾಗಿದೆ." 
                     : "Direct procurement registrations open at Aland APMC yard with fair price assurance."}
                 </p>
               </div>
@@ -2754,7 +2754,7 @@ export default function UserPortalPage() {
                   Shri Harshanand Guttedar Public Secretariat
                 </p>
                 <p className="text-[11px] text-slate-600">
-                  Main Road, Near Court Complex, Aland, Kalaburagi - 585302
+                  Main Road, Near Court Complex, Aland - 585302
                 </p>
                 <p className="text-[11px] font-mono text-emerald-700 pt-1 font-bold">
                   Working Hours: 09:30 AM – 06:00 PM (Mon – Sat)
@@ -3288,7 +3288,7 @@ export default function UserPortalPage() {
                   {language === "kn" ? "ಅಧಿಕೃತ ಡಿಜಿಟಲ್ ಸದಸ್ಯತ್ವ ಕಾರ್ಡ್" : "Official Digital Membership Card"}
                 </span>
               </div>
-              <span className="text-[10px] font-bold text-[#853108]">Aland • Kalaburagi</span>
+              <span className="text-[10px] font-bold text-[#853108]">Aland</span>
             </div>
 
             <DigitalMembershipCard

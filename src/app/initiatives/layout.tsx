@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     "Explore strategic developmental programs by Shri Harshanand Guttedar across agro-economy, health, education, solar energy, and civic governance.",
   openGraph: {
     title: "Development Initiatives & Vision | Harshanand Guttedar",
-    description: "Holistic development initiatives for the youth, farmers, and families of Aland & Kalaburagi.",
+    description: "Holistic development initiatives for the youth, farmers, and families of Aland.",
     images: [{ url: "/images/youth-skill-drive.jpg", width: 1200, height: 675, alt: "Youth Skill Drive Aland" }],
   },
 };

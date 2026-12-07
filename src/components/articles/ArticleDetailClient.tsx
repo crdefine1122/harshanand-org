@@ -182,8 +182,8 @@ export default function ArticleDetailClient({ article }: ArticleDetailClientProp
                 </div>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   {language === "kn"
-                    ? "ಕಲಬುರಗಿ ಮತ್ತು ಕಲ್ಯಾಣ ಕರ್ನಾಟಕದ ಸಮಗ್ರ ಅಭಿವೃದ್ಧಿ, ತೊಗರಿ ಬೆಳೆಗಾರರ ರಫ್ತು ಸಬಲೀಕರಣ ಹಾಗೂ ಸಾರ್ವಜನಿಕ ನೀತಿ ಕುರಿತ ಅಧಿಕೃತ ಪ್ರಕಟಣೆಗಳು."
-                    : "Official communications, public policy analyses, and developmental perspectives dedicated to the welfare of Kalaburagi."}
+                    ? "ಆಳಂದ ಮತ್ತು ಕಲ್ಯಾಣ ಕರ್ನಾಟಕದ ಸಮಗ್ರ ಅಭಿವೃದ್ಧಿ, ತೊಗರಿ ಬೆಳೆಗಾರರ ರಫ್ತು ಸಬಲೀಕರಣ ಹಾಗೂ ಸಾರ್ವಜನಿಕ ನೀತಿ ಕುರಿತ ಅಧಿಕೃತ ಪ್ರಕಟಣೆಗಳು."
+                    : "Official communications, public policy analyses, and developmental perspectives dedicated to the welfare of Aland."}
                 </p>
               </div>
             </div>

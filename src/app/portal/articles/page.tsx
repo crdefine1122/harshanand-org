@@ -208,7 +208,7 @@ export default function PortalArticlesPage() {
                   {language === "kn" ? "ಲೇಖನಗಳು & ಸಮಾಚಾರ" : "Articles & Insights"}
                 </h1>
                 <span className="text-[10px] text-slate-400 font-medium block">
-                  Aland & Kalaburagi • Shri Harshanand Guttedar Platform
+                  Aland • Shri Harshanand Guttedar Platform
                 </span>
               </div>
             </div>

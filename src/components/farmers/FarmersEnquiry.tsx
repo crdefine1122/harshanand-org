@@ -137,8 +137,8 @@ export default function FarmersEnquiry() {
                   </h3>
                   <p className="text-slate-600 text-sm max-w-sm mx-auto">
                     {language === "kn"
-                      ? "ನಮ್ಮ ಕಲಬುರಗಿ ಕೃಷಿ ತಜ್ಞರ ತಂಡವು ಶೀಘ್ರದಲ್ಲೇ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ ಸೂಕ್ತ ಮಾರ್ಗದರ್ಶನ ನೀಡಲಿದೆ."
-                      : "Our Kalaburagi agronomy and export team will contact you shortly with customized guidance."}
+                      ? "ನಮ್ಮ ಆಳಂದ ಕೃಷಿ ತಜ್ಞರ ತಂಡವು ಶೀಘ್ರದಲ್ಲೇ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ ಸೂಕ್ತ ಮಾರ್ಗದರ್ಶನ ನೀಡಲಿದೆ."
+                      : "Our Aland agronomy and export team will contact you shortly with customized guidance."}
                   </p>
                 </div>
               ) : (
@@ -200,7 +200,7 @@ export default function FarmersEnquiry() {
                         className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-lime-500 transition-all"
                       >
                         <option value="Aland">Aland / ಆಳಂದ</option>
-                        <option value="Kalaburagi">Kalaburagi / ಕಲಬುರಗಿ</option>
+                        <option value="Aland Rural">Aland Rural / ಆಳಂದ ಗ್ರಾಮೀಣ</option>
                         <option value="Afzalpur">Afzalpur / ಅಫ್ಜಲ್‌ಪುರ</option>
                         <option value="Sedam">Sedam / ಸೇಡಂ</option>
                         <option value="Chincholi">Chincholi / ಚಿಂಚೋಳಿ</option>

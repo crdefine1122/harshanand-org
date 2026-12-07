@@ -11,15 +11,7 @@ export default function FarmersNetwork() {
 
   const taluks = [
     "Aland",
-    "Kalaburagi",
-    "Afzalpur",
-    "Sedam",
-    "Chincholi",
-    "Chittapur",
-    "Jevargi",
-    "APEDA Export Ports",
-    "Aland",
-    "Kalaburagi",
+    "Aland Rural",
     "Afzalpur",
     "Sedam",
     "Chincholi",
@@ -66,7 +58,7 @@ export default function FarmersNetwork() {
           <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               {language === "kn"
-                ? "ಕಲಬುರಗಿಯ ಪ್ರತಿ ತಾಲೂಕಿನಲ್ಲಿ ತಜ್ಞರ ಸೇವಾ ಕೇಂದ್ರಗಳನ್ನು ಸ್ಥಾಪಿಸಿ, ರೈತರಿಗೆ ಮಾರ್ಗದರ್ಶನ ನೀಡುವ ಮುಖಂಡರು ಸ್ಥಳೀಯ ಕೃಷಿ ವಾಸ್ತವಗಳನ್ನು ಅರಿತಿರುವಂತೆ ನೋಡಿಕೊಳ್ಳುತ್ತೇವೆ."
+                ? "ಆಳಂದದ ಪ್ರತಿ ತಾಲೂಕಿನಲ್ಲಿ ತಜ್ಞರ ಸೇವಾ ಕೇಂದ್ರಗಳನ್ನು ಸ್ಥಾಪಿಸಿ, ರೈತರಿಗೆ ಮಾರ್ಗದರ್ಶನ ನೀಡುವ ಮುಖಂಡರು ಸ್ಥಳೀಯ ಕೃಷಿ ವಾಸ್ತವಗಳನ್ನು ಅರಿತಿರುವಂತೆ ನೋಡಿಕೊಳ್ಳುತ್ತೇವೆ."
                 : "We appoint dedicated farmer service centers across every taluk, training local agronomy coordinators so the guidance you receive is deeply rooted in local farming realities."}
             </p>
 
@@ -95,18 +87,38 @@ export default function FarmersNetwork() {
       </div>
 
       {/* =========================================================
-          HIGH-VISIBILITY NEON LIME RIBBON (Exact Reference Screenshot 2)
+          HIGH-VISIBILITY NEON LIME SCROLLING RIBBON
           ========================================================= */}
       <div className="w-full bg-[#d4f933] py-4 overflow-hidden border-y border-lime-400 select-none">
-        <div className="flex whitespace-nowrap gap-8 text-base sm:text-lg font-extrabold text-slate-950 uppercase tracking-wide">
-          <div className="flex shrink-0 items-center gap-8 animate-marquee">
-            {taluks.map((item, idx) => (
-              <span key={idx} className="flex items-center gap-8">
-                <span>{item}</span>
-                <span className="text-xs">◆</span>
-              </span>
-            ))}
-          </div>
+        <style>{`
+          @keyframes farmersRibbonMarquee {
+            0% {
+              transform: translate3d(0, 0, 0);
+            }
+            100% {
+              transform: translate3d(-100%, 0, 0);
+            }
+          }
+        `}</style>
+        <div className="flex w-max whitespace-nowrap text-base sm:text-lg font-extrabold text-slate-950 uppercase tracking-wide">
+          {[0, 1].map((trackIdx) => (
+            <div
+              key={trackIdx}
+              aria-hidden={trackIdx === 1}
+              style={{
+                animation: "farmersRibbonMarquee 24s linear infinite",
+                willChange: "transform",
+              }}
+              className="flex shrink-0 items-center gap-8 pr-8"
+            >
+              {taluks.map((item, idx) => (
+                <span key={`${trackIdx}-${idx}`} className="flex items-center gap-8 shrink-0">
+                  <span>{item}</span>
+                  <span className="text-xs">◆</span>
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
 

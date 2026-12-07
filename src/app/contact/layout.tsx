@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact Public Office & 24/7 Citizen Helpline | ಸಾರ್ವಜನಿಕ ಸಂಪರ್ಕ",
   description:
-    "Connect with Shri Harshanand Guttedar's public office in Aland and Kalaburagi. Submit grievances, request farmer guidance, or schedule appointments directly.",
+    "Connect with Shri Harshanand Guttedar's public office in Aland. Submit grievances, request farmer guidance, or schedule appointments directly.",
   openGraph: {
     title: "Contact Public Office & 24/7 Citizen Helpline | Harshanand Guttedar",
     description: "Official contact coordinates, constituency helpline, and direct grievance submission portal.",

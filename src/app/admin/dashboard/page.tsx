@@ -4,6 +4,8 @@ import React, { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { copyToClipboard } from "@/lib/clipboard";
+import AlandCmsManager from "@/components/admin/AlandCmsManager";
+import InitiativesCmsManager from "@/components/admin/InitiativesCmsManager";
 import {
   Search,
   Download,
@@ -37,7 +39,9 @@ import {
   Eye,
   FileText,
   Sprout,
-  MessageSquare
+  MessageSquare,
+  Landmark,
+  Sparkles
 } from "lucide-react";
 
 interface ActivityLog {
@@ -182,8 +186,8 @@ export default function AdminDashboardPage() {
   const [adminUser, setAdminUser] = useState<any>(null);
   const [initialLoading, setInitialLoading] = useState(true);
 
-  // Active Tab: 'logs' | 'memberships' | 'events' | 'articles' | 'concerns' | 'farmer_requests' | 'general_enquiries' | 'users' | 'sessions'
-  const [activeTab, setActiveTab] = useState<"logs" | "memberships" | "events" | "articles" | "concerns" | "farmer_requests" | "general_enquiries" | "users" | "sessions">("logs");
+  // Active Tab
+  const [activeTab, setActiveTab] = useState<"logs" | "memberships" | "events" | "articles" | "concerns" | "farmer_requests" | "general_enquiries" | "users" | "sessions" | "aland_cms" | "initiatives_cms">("logs");
 
   // Mobile sidebar open state
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -342,6 +346,11 @@ export default function AdminDashboardPage() {
         search: appliedSearch,
       });
 
+      if (activeTab === "aland_cms" || activeTab === "initiatives_cms") {
+        setLoadingData(false);
+        return;
+      }
+
       if (activeTab === "logs") {
         queryParams.set("filter", selectedFilter);
         const res = await fetch(`/api/admin/activity-logs?${queryParams.toString()}`);
@@ -465,7 +474,7 @@ export default function AdminDashboardPage() {
   }, [fetchData, adminUser]);
 
   // Reset to page 1 when switching tabs or filter
-  const handleTabChange = (newTab: "logs" | "memberships" | "events" | "articles" | "concerns" | "farmer_requests" | "general_enquiries" | "users" | "sessions") => {
+  const handleTabChange = (newTab: "logs" | "memberships" | "events" | "articles" | "concerns" | "farmer_requests" | "general_enquiries" | "users" | "sessions" | "aland_cms" | "initiatives_cms") => {
     setActiveTab(newTab);
     setPage(1);
     setSearchQuery("");
@@ -1254,6 +1263,46 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
+            {/* 7. WEBSITE CONTENT CMS */}
+            <div>
+              <span className="px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                {language === "kn" ? "ವೆಬ್‌ಸೈಟ್ ಪುಟ ನಿರ್ವಹಣೆ" : "Website Content"}
+              </span>
+              <div className="space-y-0.5">
+                <button
+                  type="button"
+                  onClick={() => handleTabChange("aland_cms")}
+                  className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[12px] font-semibold transition-all cursor-pointer ${
+                    activeTab === "aland_cms" ? "bg-blue-50 text-blue-600" : "text-slate-600 hover:bg-slate-50"
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <Landmark className={`w-3.5 h-3.5 ${activeTab === "aland_cms" ? "text-blue-600" : "text-slate-400"}`} />
+                    <span>{language === "kn" ? "ಕನಸಿನ ಆಳಂದ CMS" : "Aland Page CMS"}</span>
+                  </div>
+                  <span className="text-[9px] px-1.5 py-0.2 rounded-full font-bold bg-amber-100 text-amber-800">
+                    CMS
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleTabChange("initiatives_cms")}
+                  className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[12px] font-semibold transition-all cursor-pointer ${
+                    activeTab === "initiatives_cms" ? "bg-blue-50 text-blue-600" : "text-slate-600 hover:bg-slate-50"
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <Sparkles className={`w-3.5 h-3.5 ${activeTab === "initiatives_cms" ? "text-blue-600" : "text-slate-400"}`} />
+                    <span>{language === "kn" ? "ಯೋಜನೆಗಳು CMS" : "Initiatives CMS"}</span>
+                  </div>
+                  <span className="text-[9px] px-1.5 py-0.2 rounded-full font-bold bg-amber-100 text-amber-800">
+                    CMS
+                  </span>
+                </button>
+              </div>
+            </div>
+
           </div>
         </div>
 
@@ -1309,11 +1358,17 @@ export default function AdminDashboardPage() {
                 {activeTab === "concerns" && (language === "kn" ? "ಸಾರ್ವಜನಿಕ ಕುಂದುಕೊರತೆ & ಜನಸ್ಪಂದನ ಅರ್ಜಿಗಳು" : "Public Grievances & Citizen Concerns")}
                 {activeTab === "users" && (language === "kn" ? "ನೋಂದಾಯಿತ ನಾಗರಿಕರ ಪಟ್ಟಿ" : "Registered Citizens & Accounts")}
                 {activeTab === "sessions" && (language === "kn" ? "ಸಕ್ರಿಯ ಲಾಗಿನ್ ಸೆಷನ್‌ಗಳು" : "Active Authentication Sessions")}
+                {activeTab === "aland_cms" && (language === "kn" ? "ಕನಸಿನ ಆಳಂದ (/aland) ಪುಟ ನಿರ್ವಹಣೆ" : "Aland Page (/aland) Content & Media CMS")}
+                {activeTab === "initiatives_cms" && (language === "kn" ? "ಅಭಿವೃದ್ಧಿ ಯೋಜನೆಗಳು (/initiatives) CMS" : "Development Initiatives (/initiatives) CMS")}
               </h1>
               <span className="text-[10px] text-slate-400 block truncate">
-                {loadingData
-                  ? (language === "kn" ? "ಲೋಡ್ ಆಗುತ್ತಿದೆ..." : "Refreshing live records...")
-                  : `${pagination.total} ${language === "kn" ? "ದಾಖಲೆಗಳು" : "records"} • P.${pagination.page}/${pagination.totalPages}`}
+                {activeTab === "aland_cms"
+                  ? (language === "kn" ? "ಪಠ್ಯ, ಚಿತ್ರಗಳು, ಹೋಬಳಿಗಳು ಮತ್ತು ಅಭಿವೃದ್ಧಿ ಅಂಶಗಳ ನೇರ ಸಂಪಾದನೆ" : "Live management of hero, KPIs, Hoblis, roadmap & photos")
+                  : activeTab === "initiatives_cms"
+                    ? (language === "kn" ? "ಯೋಜನೆ ಕಾರ್ಡ್‌ಗಳು, ಚಿತ್ರಗಳು ಮತ್ತು ಬ್ಯಾನರ್ ಸಂಪಾದನೆ" : "Live management of initiative cards, images & page banners")
+                    : loadingData
+                    ? (language === "kn" ? "ಲೋಡ್ ಆಗುತ್ತಿದೆ..." : "Refreshing live records...")
+                    : `${pagination.total} ${language === "kn" ? "ದಾಖಲೆಗಳು" : "records"} • P.${pagination.page}/${pagination.totalPages}`}
               </span>
             </div>
           </div>
@@ -1365,6 +1420,12 @@ export default function AdminDashboardPage() {
         </header>
 
 
+        {activeTab === "aland_cms" ? (
+          <AlandCmsManager language={language} />
+        ) : activeTab === "initiatives_cms" ? (
+          <InitiativesCmsManager language={language} />
+        ) : (
+        <>
         {/* Controls Row: Filters + Live Search Input */}
         <div className="shrink-0 px-3 sm:px-6 pt-3 pb-2 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
 
@@ -1560,7 +1621,7 @@ export default function AdminDashboardPage() {
           ) : (
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] font-semibold text-slate-600 px-2.5 py-1 rounded-lg bg-slate-100">
-                {activeTab === "memberships" && "Official Aland & Kalaburagi Citizen Memberships"}
+                {activeTab === "memberships" && "Official Aland Citizen Memberships"}
                 {activeTab === "users" && "Live Registered Citizens & Administrators"}
                 {activeTab === "sessions" && "Live Active Authentication Sessions"}
               </span>
@@ -2903,6 +2964,8 @@ export default function AdminDashboardPage() {
           </div>
 
         </div>
+        </>
+        )}
 
         {/* =========================================================================
             EVENT CREATE / EDIT MODAL (Strict 10px / 12px Admin Design)
@@ -3219,7 +3282,7 @@ export default function AdminDashboardPage() {
                     <input
                       type="text"
                       required
-                      placeholder="ಉದಾ: ಕಲಬುರಗಿ ತೊಗರಿ ಬೇಳೆಗೆ ಜಿಐ ಮಾನ್ಯತೆ"
+                      placeholder="ಉದಾ: ಆಳಂದ ತೊಗರಿ ಬೇಳೆಗೆ ಜಿಐ ಮಾನ್ಯತೆ"
                       value={articleForm.title_kn}
                       onChange={(e) => setArticleForm({ ...articleForm, title_kn: e.target.value })}
                       className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50/50 text-[12px] text-slate-900 font-anek focus:bg-white focus:border-blue-500 focus:outline-none"
@@ -3232,7 +3295,7 @@ export default function AdminDashboardPage() {
                     <input
                       type="text"
                       required
-                      placeholder="e.g. GI Recognition for Kalaburagi Red Gram"
+                      placeholder="e.g. GI Recognition for Aland Red Gram"
                       value={articleForm.title_en}
                       onChange={(e) => setArticleForm({ ...articleForm, title_en: e.target.value })}
                       className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50/50 text-[12px] text-slate-900 focus:bg-white focus:border-blue-500 focus:outline-none"

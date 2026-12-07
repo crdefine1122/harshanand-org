@@ -3,17 +3,13 @@
 import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import PageHeroBanner from "@/components/common/PageHeroBanner";
 import { useLanguage } from "@/context/LanguageContext";
-import { 
-  Phone, 
-  Mail, 
-  MapPin, 
-  ArrowRight, 
-  CheckCircle2, 
-  MessageSquare, 
-  Clock, 
-  Send
+import {
+  Phone,
+  Mail,
+  MapPin,
+  ArrowRight,
+  CheckCircle2,
 } from "lucide-react";
 
 export default function ContactPage() {
@@ -25,7 +21,7 @@ export default function ContactPage() {
     name: "",
     email: "",
     phone: "",
-    location: "Aland, Kalaburagi",
+    location: "Aland",
     message: "",
   });
 
@@ -51,7 +47,7 @@ export default function ContactPage() {
           name: "",
           email: "",
           phone: "",
-          location: "Aland, Kalaburagi",
+          location: "Aland",
           message: "",
         });
       } else {
@@ -66,115 +62,14 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen bg-white text-slate-900 relative overflow-x-hidden">
+    <main className="min-h-screen bg-white text-slate-900 relative overflow-x-hidden pt-20 sm:pt-24">
       <Navbar />
 
-      <PageHeroBanner
-        badgeKn="ಪ್ರಜಾಸಂಪರ್ಕ"
-        badgeEn="PUBLIC CONTACT"
-        titleKn={
-          <>
-            ಸಮಸ್ಯೆಗಳಿಗೆ ಸ್ಪಂದನೆ,{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-red-400">
-              ಅಭಿವೃದ್ಧಿಗೆ ಬದ್ಧತೆ!
-            </span>
-          </>
-        }
-        titleEn={
-          <>
-            Response to Problems,{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-200 to-red-400">
-              Commitment to Development!
-            </span>
-          </>
-        }
-        subtitleKn="ಆಳಂದ ನನ್ನ ಕನಸಿನ ಕ್ಷೇತ್ರ. ಕ್ಷೇತ್ರದ ಸಮಗ್ರ ಅಭಿವೃದ್ಧಿಗಾಗಿ ನಿಮ್ಮೆಲ್ಲರ ಸೇವಕನಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದ್ದೇನೆ. ಬನ್ನಿ, ಜೊತೆಯಾಗಿ ಸಾಗೋಣ!"
-        subtitleEn="Aland is my dream constituency. Working wholeheartedly as your servant for comprehensive progress. Let us walk together as one!"
-        breadcrumbLabelKn="ಪ್ರಜಾಸಂಪರ್ಕ"
-        breadcrumbLabelEn="Contact"
-        icon={Phone}
-      />
-
       {/* =========================================================
-          SECTION 1: INTERACTIVE MAP & 3 CONTACT CARDS (Screenshot 1 Match)
-          ========================================================= */}
-      <section className="py-12 sm:py-16 bg-[#f8f9fa] border-b border-slate-200" aria-label="Locations and Direct Channels">
-        <div className="w-full px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 2xl:px-20 max-w-7xl mx-auto space-y-10 sm:space-y-12">
-          
-          {/* Top Embedded Regional Map Mockup / Frame */}
-          <div className="relative w-full rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-slate-100">
-            <div className="w-full h-72 sm:h-96 relative">
-              <iframe
-                title="Aland and Kalaburagi Regional Office Location"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d121768.65345710645!2d76.50570395!3d17.3297372!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc88319f36f6631%3A0x8e8aa0631f4762cf!2sKalaburagi%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
-                className="w-full h-full border-0 filter contrast-105"
-                loading="lazy"
-              />
-              <div className="absolute top-4 left-4 z-10 px-4 py-2 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-md flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#b91c1c] animate-pulse" />
-                <span className="text-xs font-bold text-slate-800">
-                  {language === "kn" ? "ಕಲಬುರಗಿ & ಆಳಂದ ಜನಸಂಪರ್ಕ ಕಚೇರಿ" : "Kalaburagi & Aland Constituency Secretariat"}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* 3 Contact Cards (Exact Red Rounded Square Icon & Layout from Screenshot 1) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-            {/* Card 1: Phone */}
-            <div className="rounded-2xl p-6 sm:p-8 bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 rounded-xl bg-[#b91c1c] text-white flex items-center justify-center mb-6 shadow-md shadow-red-900/20">
-                <Phone className="w-5 h-5" />
-              </div>
-              <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
-                {language === "kn" ? "ದೂರವಾಣಿ ಸಂಖ್ಯೆ" : "PHONE NUMBER"}
-              </div>
-              <div className="space-y-1 text-sm sm:text-base font-bold text-slate-900">
-                <div>+91 8472 250148 <span className="text-xs font-normal text-slate-500">(Office Helpline)</span></div>
-                <div>+91 8472 250149 <span className="text-xs font-normal text-slate-500">(Farmer Grievance)</span></div>
-              </div>
-            </div>
-
-            {/* Card 2: Email */}
-            <div className="rounded-2xl p-6 sm:p-8 bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 rounded-xl bg-[#b91c1c] text-white flex items-center justify-center mb-6 shadow-md shadow-red-900/20">
-                <Mail className="w-5 h-5" />
-              </div>
-              <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
-                {language === "kn" ? "ಇಮೇಲ್ ವಿಳಾಸ" : "EMAIL ADDRESS"}
-              </div>
-              <div className="space-y-1 text-sm sm:text-base font-bold text-slate-900">
-                <div>connect@harshanand.org</div>
-                <div>grievance@harshanand.org</div>
-              </div>
-            </div>
-
-            {/* Card 3: Address */}
-            <div className="rounded-2xl p-6 sm:p-8 bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 rounded-xl bg-[#b91c1c] text-white flex items-center justify-center mb-6 shadow-md shadow-red-900/20">
-                <MapPin className="w-5 h-5" />
-              </div>
-              <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
-                {language === "kn" ? "ಕಚೇರಿ ವಿಳಾಸ" : "OFFICE ADDRESS"}
-              </div>
-              <div className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
-                {language === "kn" 
-                  ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಜನಸಂಪರ್ಕ ಕಾರ್ಯಾಲಯ, ಮುಖ್ಯ ರಸ್ತೆ, ಆಳಂದ / ಕಲಬುರಗಿ, ಕರ್ನಾಟಕ 585302"
-                  : "Shri Harshanand Guttedar Secretariat, Main Road, Aland / Kalaburagi, Karnataka 585302"}
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* =========================================================
-          SECTION 2: HAVE QUESTIONS? CONTACT US TODAY (Screenshot 2 Match)
+          SECTION 1: HAVE QUESTIONS? CONTACT US TODAY (GET IN TOUCH)
           Leader Speech Photo on Left | Contact Form on Right
           ========================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-white" aria-label="Send a Direct Message Form">
+      <section className="py-12 sm:py-16 lg:py-20 bg-white" aria-label="Send a Direct Message Form">
         <div className="w-full px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 2xl:px-20 max-w-7xl mx-auto">
           
           <div className="max-w-2xl mb-10 sm:mb-14">
@@ -305,8 +200,8 @@ export default function ContactPage() {
                           className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-600 transition-all"
                         >
                           <option value="Aland">Aland / ಆಳಂದ</option>
-                          <option value="Kalaburagi City">Kalaburagi City / ಕಲಬುರಗಿ ನಗರ</option>
-                          <option value="Kalaburagi Rural">Kalaburagi Rural / ಕಲಬುರಗಿ ಗ್ರಾಮೀಣ</option>
+                          <option value="Aland Town">Aland Town / ಆಳಂದ ಪಟ್ಟಣ</option>
+                          <option value="Aland Rural">Aland Rural / ಆಳಂದ ಗ್ರಾಮೀಣ</option>
                           <option value="Afzalpur">Afzalpur / ಅಫ್ಜಲ್‌ಪುರ</option>
                           <option value="Sedam">Sedam / ಸೇಡಂ</option>
                           <option value="Chincholi">Chincholi / ಚಿಂಚೋಳಿ</option>
@@ -355,6 +250,67 @@ export default function ContactPage() {
 
           </div>
 
+        </div>
+      </section>
+
+      {/* =========================================================
+          SECTION 2: DIRECT CHANNELS (Phone, Email & Office Boxes Below Get In Touch)
+          ========================================================= */}
+      <section
+        className="py-12 sm:py-16 bg-[#f8f9fa] border-t border-slate-200"
+        aria-label="Direct Contact Channels"
+      >
+        <div className="w-full px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 2xl:px-20 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Card 1: Phone */}
+            <div className="rounded-2xl p-6 sm:p-8 bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 rounded-xl bg-[#b91c1c] text-white flex items-center justify-center mb-6 shadow-md shadow-red-900/20">
+                <Phone className="w-5 h-5" />
+              </div>
+              <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
+                {language === "kn" ? "ದೂರವಾಣಿ ಸಂಖ್ಯೆ" : "PHONE NUMBER"}
+              </div>
+              <div className="space-y-1 text-sm sm:text-base font-bold text-slate-900">
+                <div>
+                  +91 8472 250148{" "}
+                  <span className="text-xs font-normal text-slate-500">(Office Helpline)</span>
+                </div>
+                <div>
+                  +91 8472 250149{" "}
+                  <span className="text-xs font-normal text-slate-500">(Farmer Grievance)</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Card 2: Email */}
+            <div className="rounded-2xl p-6 sm:p-8 bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 rounded-xl bg-[#b91c1c] text-white flex items-center justify-center mb-6 shadow-md shadow-red-900/20">
+                <Mail className="w-5 h-5" />
+              </div>
+              <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
+                {language === "kn" ? "ಇಮೇಲ್ ವಿಳಾಸ" : "EMAIL ADDRESS"}
+              </div>
+              <div className="space-y-1 text-sm sm:text-base font-bold text-slate-900">
+                <div>connect@harshanand.org</div>
+                <div>grievance@harshanand.org</div>
+              </div>
+            </div>
+
+            {/* Card 3: Address */}
+            <div className="rounded-2xl p-6 sm:p-8 bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 rounded-xl bg-[#b91c1c] text-white flex items-center justify-center mb-6 shadow-md shadow-red-900/20">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
+                {language === "kn" ? "ಕಚೇರಿ ವಿಳಾಸ" : "OFFICE ADDRESS"}
+              </div>
+              <div className="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                {language === "kn"
+                  ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಜನಸಂಪರ್ಕ ಕಾರ್ಯಾಲಯ, ಮುಖ್ಯ ರಸ್ತೆ, ಆಳಂದ, ಕರ್ನಾಟಕ 585302"
+                  : "Shri Harshanand Guttedar Secretariat, Main Road, Aland, Karnataka 585302"}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

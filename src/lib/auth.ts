@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
+import type { NextRequest } from 'next/server';
 import pool from './db';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'fallback_harshanand_secret_key_please_change_in_production_12345';
@@ -174,4 +175,21 @@ export function getAuthCookieOptions(
     path: '/',
     maxAge,
   };
+}
+
+/**
+ * Shared helper to verify Admin authorization via anti-hijack JWT cookie session.
+ */
+export async function authenticateAdmin(req: NextRequest): Promise<TokenPayload | null> {
+  const token = req.cookies.get('auth_token')?.value;
+  if (!token) return null;
+
+  const userAgent = req.headers.get('user-agent') || 'Unknown';
+  const verification = await verifyAuthToken(token, userAgent);
+
+  if (!verification.valid || !verification.payload || verification.payload.role !== 'admin') {
+    return null;
+  }
+
+  return verification.payload;
 }

@@ -79,8 +79,8 @@ export default function JourneyPage() {
       statValue: "Aland",
       statLabelKn: "ಜನಸೇವೆಯ ಮೂಲ ಬೇರು",
       statLabelEn: "Roots of Service",
-      locationKn: "ಆಳಂದ • ಕಲಬುರಗಿ",
-      locationEn: "Aland • Kalaburagi",
+      locationKn: "ಆಳಂದ",
+      locationEn: "Aland",
       imageUrl: "/images/tur-dal-farms.jpg",
       imageAltKn: "ಆಳಂದ ಕೃಷಿ ಭೂಮಿ ಮತ್ತು ಕೌಟುಂಬಿಕ ಪರಂಪರೆ",
       imageAltEn: "Aland rural farmlands and agricultural heritage",
@@ -99,10 +99,10 @@ export default function JourneyPage() {
       step: "02",
       phaseKn: "ಅಧ್ಯಾಯ ೦೨ • ಜನಾದೇಶ & ಹ್ಯಾಟ್ರಿಕ್",
       phaseEn: "CHAPTER 02 • 3X MANDATE",
-      titleKn: "ಕಲಬುರಗಿ ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಸತತ 3 ಬಾರಿ ಹ್ಯಾಟ್ರಿಕ್ ಜಯ",
-      titleEn: "Historic Hat-Trick in Kalaburagi Zilla Panchayat",
+      titleKn: "ಆಳಂದ ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಸತತ 3 ಬಾರಿ ಹ್ಯಾಟ್ರಿಕ್ ಜಯ",
+      titleEn: "Historic Hat-Trick in Aland Zilla Panchayat",
       descKn: "ಆಳಂದ ಭಾಗದ ಜನರ ವಿಶ್ವಾಸದಿಂದ ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಚುನಾವಣೆಯಲ್ಲಿ ಸತತ 3 ಬಾರಿ ಜಯಗಳಿಸಿ ಗ್ರಾಮ ಅಭಿವೃದ್ಧಿಗೆ ವೇಗ ನೀಡಿದರು.",
-      descEn: "Won Kalaburagi Zilla Panchayat elections three consecutive times with sweeping citizen support across rural Aland.",
+      descEn: "Won Aland Zilla Panchayat elections three consecutive times with sweeping citizen support across rural Aland.",
       highlightsKn: [
         "ಸತತ 3 ಬಾರಿ ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಚುನಾವಣೆಯಲ್ಲಿ ವಿಜಯ",
         "ಮಟಕಿ ತಾಂಡಾ ಸೇರಿದಂತೆ ಹತ್ತಾರು ಗ್ರಾಮಗಳಲ್ಲಿ ಗ್ರಾಮ ವಾಸ್ತವ್ಯ",
@@ -114,8 +114,8 @@ export default function JourneyPage() {
       statValue: "3x",
       statLabelKn: "ಸತತ ಹ್ಯಾಟ್ರಿಕ್ ಗೆಲುವು",
       statLabelEn: "ZP Victories",
-      locationKn: "ಕಲಬುರಗಿ ಜಿಲ್ಲಾ ಪಂಚಾಯತ್",
-      locationEn: "Kalaburagi Zilla Panchayat",
+      locationKn: "ಆಳಂದ ಜಿಲ್ಲಾ ಪಂಚಾಯತ್",
+      locationEn: "Aland Zilla Panchayat",
       imageUrl: "/images/townhall-aland.jpg",
       imageAltKn: "ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಜನಸಂಪರ್ಕ ಸಭೆ",
       imageAltEn: "Citizen town hall and grassroots mandate",
@@ -149,8 +149,8 @@ export default function JourneyPage() {
       statValue: "120+",
       statLabelKn: "ಉಚಿತ ಆರೋಗ್ಯ ಶಿಬಿರಗಳು",
       statLabelEn: "Health Camps",
-      locationKn: "ಗ್ರಾಮೀಣ ಆಳಂದ & ಕಲಬುರಗಿ",
-      locationEn: "Rural Aland & Kalaburagi",
+      locationKn: "ಗ್ರಾಮೀಣ ಆಳಂದ",
+      locationEn: "Rural Aland",
       imageUrl: "/images/health-camp.jpg",
       imageAltKn: "ಸಂಚಾರಿ ಆರೋಗ್ಯ ಶಿಬಿರ ಮತ್ತು ವೈದ್ಯಕೀಯ ನೆರವು",
       imageAltEn: "Community health camp and medical aid",
@@ -241,7 +241,7 @@ export default function JourneyPage() {
       phaseEn: "CHAPTER 06 • LEADER AWARD & VISION 2030",
       titleKn: "ಜನಮೆಚ್ಚಿದ ಯುವನಾಯಕ ಪ್ರಶಸ್ತಿ & ತೊಗರಿ ರಫ್ತು ಕ್ರಾಂತಿ",
       titleEn: "Karnataka TV Leader Award & GI Tur Dal Hub",
-      descKn: "ಕರ್ನಾಟಕ ಟಿವಿ ಲೀಡರ್ ಅವಾರ್ಡ್ ಗೌರವದೊಂದಿಗೆ, ಕಲಬುರಗಿ ಜಿಐ ತೊಗರಿಗೆ APEDA ನೇರ ರಫ್ತು ಹಾಗೂ Vision 2030 ಕಡೆಗೆ ಮುನ್ನಡೆ.",
+      descKn: "ಕರ್ನಾಟಕ ಟಿವಿ ಲೀಡರ್ ಅವಾರ್ಡ್ ಗೌರವದೊಂದಿಗೆ, ಆಳಂದ ಜಿಐ ತೊಗರಿಗೆ APEDA ನೇರ ರಫ್ತು ಹಾಗೂ Vision 2030 ಕಡೆಗೆ ಮುನ್ನಡೆ.",
       descEn: "Honored with Karnataka TV Leader Award. Advancing Vision 2030 with APEDA direct export access and 10,000 MT warehousing.",
       highlightsKn: [
         "ರಾಜ್ಯ ಮಟ್ಟದ 'ಕರ್ನಾಟಕ ಟಿವಿ ಲೀಡರ್ ಅವಾರ್ಡ್' ಗೌರವ",
@@ -357,7 +357,7 @@ export default function JourneyPage() {
 
               <p className="text-[#5c403e] text-sm sm:text-lg leading-relaxed max-w-2xl pt-1">
                 {language === "kn"
-                  ? "ಗ್ರಾಮೀಣ ಕೃಷಿ ಹಿನ್ನೆಲೆಯಿಂದ ಕಲಬುರಗಿಯ ವಿಶ್ವಾಸಾರ್ಹ ಜನನಾಯಕನಾಗಿ ಬೆಳೆದ ಸೇವಾ ಮಾರ್ಗದ ಪ್ರತಿಯೊಂದು ಪ್ರಮುಖ ಮೈಲಿಗಲ್ಲನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಪರಿಶೀಲಿಸಿ."
+                  ? "ಗ್ರಾಮೀಣ ಕೃಷಿ ಹಿನ್ನೆಲೆಯಿಂದ ಆಳಂದದ ವಿಶ್ವಾಸಾರ್ಹ ಜನನಾಯಕನಾಗಿ ಬೆಳೆದ ಸೇವಾ ಮಾರ್ಗದ ಪ್ರತಿಯೊಂದು ಪ್ರಮುಖ ಮೈಲಿಗಲ್ಲನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಪರಿಶೀಲಿಸಿ."
                   : "Hover or click any milestone pin or card along the road to explore each chapter from Aland roots to Vision 2030."}
               </p>
             </div>
@@ -398,7 +398,7 @@ export default function JourneyPage() {
                 {language === "kn" ? "— ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ" : "— Shri Harshanand Guttedar"}
               </span>
               <span className="text-xs font-semibold text-[#5c403e]">
-                {language === "kn" ? "ಆಳಂದ • ಕಲಬುರಗಿ" : "Aland Constituency • Kalaburagi"}
+                {language === "kn" ? "ಆಳಂದ" : "Aland Constituency • Aland"}
               </span>
             </div>
           </div>
@@ -613,7 +613,7 @@ export default function JourneyPage() {
           <div className="max-w-5xl mx-auto p-6 sm:p-10 rounded-3xl bg-gradient-to-r from-[#9c0019] via-[#b91c1c] to-[#853108] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
             <div className="space-y-1.5">
               <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-                {language === "kn" ? "ಕಲಬುರಗಿ & ಆಳಂದದ ಭವಿಷ್ಯದ ದೂರದೃಷ್ಟಿ 2030" : "Explore Our Vision 2030 Roadmap"}
+                {language === "kn" ? "ಆಳಂದದ ಭವಿಷ್ಯದ ದೂರದೃಷ್ಟಿ 2030" : "Explore Our Vision 2030 Roadmap"}
               </h3>
               <p className="text-xs sm:text-sm text-white/85 max-w-xl">
                 {language === "kn"

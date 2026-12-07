@@ -117,7 +117,7 @@ export default function Footer() {
                     {language === "kn" ? "ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ" : "Harshanand Guttedar"}
                   </span>
                   <span className="text-[#5c403e] text-xs sm:text-sm font-semibold">
-                    {language === "kn" ? "ಜನನಾಯಕ • ಕಲಬುರಗಿ" : "Public Leader • Kalaburagi"}
+                    {language === "kn" ? "ಜನನಾಯಕ • ಆಳಂದ" : "Public Leader • Aland"}
                   </span>
                 </div>
               </Link>
@@ -292,7 +292,7 @@ export default function Footer() {
             {/* Address */}
             <div className="flex items-start gap-2.5 text-xs sm:text-sm text-[#5c403e]">
               <MapPin className="w-4 h-4 text-[#9c0019] shrink-0 mt-0.5" />
-              <span>{language === "kn" ? "ಕಲಬುರಗಿ, ಕರ್ನಾಟಕ, ಭಾರತ" : "Kalaburagi, Karnataka, India"}</span>
+              <span>{language === "kn" ? "ಆಳಂದ, ಕರ್ನಾಟಕ, ಭಾರತ" : "Aland, Karnataka, India"}</span>
             </div>
 
             {/* Email */}

@@ -24,13 +24,13 @@ export default function FarmersStories() {
     {
       nameKn: "ಬಸವರಾಜ್ ಗುತ್ತೇದಾರ",
       nameEn: "Basavaraj Guttedar",
-      roleKn: "ಪ್ರಮಾಣೀಕೃತ ಬೆಳೆಗಾರ, ಕಲಬುರಗಿ",
-      roleEn: "GI Tag Pulse Grower, Kalaburagi",
+      roleKn: "ಪ್ರಮಾಣೀಕೃತ ಬೆಳೆಗಾರ, ಆಳಂದ",
+      roleEn: "GI Tag Pulse Grower, Aland",
       quoteKn:
         "ಉಚಿತ ಮಣ್ಣು ಪರೀಕ್ಷೆ ಮತ್ತು ಜಿಐ ಟ್ಯಾಗ್ ರಫ್ತು ಪ್ರಮಾಣೀಕರಣವು ನನ್ನ ಬೆಳೆಗೆ ಅಧಿಕ ಬೆಲೆ ತಂದುಕೊಟ್ಟಿತು. ದಲ್ಲಾಳಿಗಳಿಲ್ಲದೆ ನೇರ ರಫ್ತು ಮಾರುಕಟ್ಟೆ ಸಿಕ್ಕಿದೆ.",
       quoteEn:
         "Better soil management and APEDA certification made a real difference in my harvest. My produce fetched premium export prices.",
-      imageLabelKn: "ಶ್ರೀ ಬಸವರಾಜ್ ಗುತ್ತೇದಾರ, ಕಲಬುರಗಿ",
+      imageLabelKn: "ಶ್ರೀ ಬಸವರಾಜ್ ಗುತ್ತೇದಾರ, ಆಳಂದ",
       imageLabelEn: "Basavaraj Guttedar, Pulse Producer",
       imageUrl: "/images/processing-hub.jpg",
     },
@@ -84,7 +84,7 @@ export default function FarmersStories() {
 
           <p className="text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed">
             {language === "kn"
-              ? "ಕಲಬುರಗಿಯ ರೈತರು ನಮ್ಮ ಕೃಷಿ ಮತ್ತು ರಫ್ತು ಪರಿಹಾರಗಳ ಮೂಲಕ ಬೆಳೆ ರಕ್ಷಿಸಿ, ಆದಾಯ ಹೆಚ್ಚಿಸಿಕೊಂಡ ಬಗೆಯನ್ನು ತಿಳಿಯಿರಿ."
+              ? "ಆಳಂದದ ರೈತರು ನಮ್ಮ ಕೃಷಿ ಮತ್ತು ರಫ್ತು ಪರಿಹಾರಗಳ ಮೂಲಕ ಬೆಳೆ ರಕ್ಷಿಸಿ, ಆದಾಯ ಹೆಚ್ಚಿಸಿಕೊಂಡ ಬಗೆಯನ್ನು ತಿಳಿಯಿರಿ."
               : "Discover how our agricultural solutions help farmers protect their crops, improve harvests, and build more profitable farms."}
           </p>
         </div>

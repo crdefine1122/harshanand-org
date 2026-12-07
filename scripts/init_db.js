@@ -82,6 +82,105 @@ async function run() {
   `);
   console.log('Created user_sessions table');
 
+  await c.query(`
+    CREATE TABLE IF NOT EXISTS aland_page_settings (
+      id INT PRIMARY KEY,
+      settings_json JSON NOT NULL,
+      updated_by INT NULL,
+      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `);
+
+  await c.query(`
+    CREATE TABLE IF NOT EXISTS aland_hoblis (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      name_kn VARCHAR(200) NOT NULL,
+      name_en VARCHAR(200) NOT NULL,
+      tagline_kn VARCHAR(255) NOT NULL DEFAULT '',
+      tagline_en VARCHAR(255) NOT NULL DEFAULT '',
+      description_kn TEXT NOT NULL,
+      description_en TEXT NOT NULL,
+      villages_count INT NOT NULL DEFAULT 0,
+      key_highlights_kn VARCHAR(255) NOT NULL DEFAULT '',
+      key_highlights_en VARCHAR(255) NOT NULL DEFAULT '',
+      image_url VARCHAR(500) NOT NULL DEFAULT '/images/townhall-aland.jpg',
+      sort_order INT NOT NULL DEFAULT 0,
+      is_active TINYINT(1) NOT NULL DEFAULT 1,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `);
+
+  await c.query(`
+    CREATE TABLE IF NOT EXISTS aland_roadmap_items (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      badge_kn VARCHAR(120) NOT NULL DEFAULT '',
+      badge_en VARCHAR(120) NOT NULL DEFAULT '',
+      title_kn VARCHAR(255) NOT NULL,
+      title_en VARCHAR(255) NOT NULL,
+      description_kn TEXT NOT NULL,
+      description_en TEXT NOT NULL,
+      icon_name VARCHAR(60) NOT NULL DEFAULT 'Landmark',
+      accent_theme VARCHAR(40) NOT NULL DEFAULT 'crimson',
+      image_url VARCHAR(500) NOT NULL DEFAULT '',
+      highlights_kn JSON NULL,
+      highlights_en JSON NULL,
+      sort_order INT NOT NULL DEFAULT 0,
+      is_active TINYINT(1) NOT NULL DEFAULT 1,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `);
+
+  await c.query(`
+    CREATE TABLE IF NOT EXISTS aland_gallery (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      title_kn VARCHAR(255) NOT NULL,
+      title_en VARCHAR(255) NOT NULL,
+      caption_kn TEXT NOT NULL,
+      caption_en TEXT NOT NULL,
+      category VARCHAR(60) NOT NULL DEFAULT 'landmarks',
+      image_url VARCHAR(500) NOT NULL,
+      sort_order INT NOT NULL DEFAULT 0,
+      is_active TINYINT(1) NOT NULL DEFAULT 1,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `);
+  console.log('Ensured Aland CMS tables');
+
+  await c.query(`
+    CREATE TABLE IF NOT EXISTS initiatives_page_settings (
+      id INT PRIMARY KEY,
+      settings_json JSON NOT NULL,
+      updated_by INT NULL,
+      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `);
+
+  await c.query(`
+    CREATE TABLE IF NOT EXISTS initiatives_items (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      category VARCHAR(60) NOT NULL DEFAULT 'economy',
+      badge_kn VARCHAR(120) NOT NULL DEFAULT '',
+      badge_en VARCHAR(120) NOT NULL DEFAULT '',
+      title_kn VARCHAR(255) NOT NULL,
+      title_en VARCHAR(255) NOT NULL,
+      description_kn TEXT NOT NULL,
+      description_en TEXT NOT NULL,
+      icon_name VARCHAR(60) NOT NULL DEFAULT 'Landmark',
+      accent_theme VARCHAR(40) NOT NULL DEFAULT 'crimson',
+      image_url VARCHAR(500) NOT NULL DEFAULT '',
+      status_label_kn VARCHAR(120) NOT NULL DEFAULT 'ಸಕ್ರಿಯ ಯೋಜನೆ',
+      status_label_en VARCHAR(120) NOT NULL DEFAULT 'Active Priority',
+      sort_order INT NOT NULL DEFAULT 0,
+      is_active TINYINT(1) NOT NULL DEFAULT 1,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `);
+  console.log('Ensured Initiatives CMS tables');
+
   const [tables] = await c.query('SHOW TABLES;');
   console.log('Current Tables:', tables);
   await c.end();

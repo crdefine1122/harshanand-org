@@ -400,7 +400,7 @@ export default function AdminLoginPage() {
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mb-8">
             {language === "kn"
-              ? "ಕಲಬುರಗಿ ಮತ್ತು ಆಳಂದ ಕಚೇರಿಯ ಅಧಿಕೃತ ಸಿಬ್ಬಂದಿಗೆ ಮಾತ್ರ"
+              ? "ಆಳಂದ ಕಚೇರಿಯ ಅಧಿಕೃತ ಸಿಬ್ಬಂದಿಗೆ ಮಾತ್ರ"
               : "Restricted gateway for authorized constituency staff only"}
           </p>
 
@@ -535,7 +535,7 @@ export default function AdminLoginPage() {
 
         {/* Footer */}
         <div className="text-center text-xs text-slate-400 pt-8 mt-auto border-t border-slate-100">
-          <span>© 2026 Harshanand Guttedar • Aland & Kalaburagi Constituency Admin Console</span>
+          <span>© 2026 Harshanand Guttedar • Aland Constituency Admin Console</span>
         </div>
 
       </div>

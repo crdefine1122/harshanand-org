@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
       name,
       email,
       phone,
-      location = 'Aland, Kalaburagi',
+      location = 'Aland',
       message,
       source = 'contact_page',
     } = body;

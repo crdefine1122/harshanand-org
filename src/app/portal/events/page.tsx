@@ -215,7 +215,7 @@ export default function PortalEventsPage() {
                   {language === "kn" ? "ಸಾರ್ವಜನಿಕ ಕಾರ್ಯಕ್ರಮಗಳು" : "Events & Rallies"}
                 </h1>
                 <span className="text-[10px] text-slate-400 font-medium block">
-                  Aland & Kalaburagi • Shri Harshanand Guttedar Platform
+                  Aland • Shri Harshanand Guttedar Platform
                 </span>
               </div>
             </div>

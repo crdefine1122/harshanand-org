@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About Shri Harshanand Guttedar | ಸಾರ್ವಜನಿಕ ನಾಯಕತ್ವ & ಜೀವನ ಪಯಣ",
   description:
-    "Learn about Shri Harshanand Guttedar (ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ), young dynamic leader dedicated to public service, farmer empowerment, and holistic development in Aland and Kalaburagi.",
+    "Learn about Shri Harshanand Guttedar (ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ), young dynamic leader dedicated to public service, farmer empowerment, and holistic development in Aland.",
   openGraph: {
     title: "About Shri Harshanand Guttedar | ಸಾರ್ವಜನಿಕ ನಾಯಕತ್ವ & ಜೀವನ ಪಯಣ",
     description: "Life journey, ancestral roots, educational background, and public commitment of Harshanand Guttedar.",

@@ -65,20 +65,20 @@ export default function FarmersHero() {
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lime-400/15 backdrop-blur-md border border-lime-400/30 text-xs font-bold text-lime-300 mb-4 shadow-sm">
             <Sprout className="w-4 h-4 text-lime-400" />
-            <span>{language === "kn" ? "ಕಲಬುರಗಿ ತೊಗರಿ ರಫ್ತು ಕ್ರಾಂತಿ" : "Kalaburagi GI Tur Dal Export Mission"}</span>
+            <span>{language === "kn" ? "ಆಳಂದ ತೊಗರಿ ರಫ್ತು ಕ್ರಾಂತಿ" : "Aland GI Tur Dal Export Mission"}</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.15] mb-4">
             {language === "kn" ? (
               <>
-                ಕಲಬುರಗಿ ಅನ್ನದಾತರ ಸಬಲೀಕರಣ &{" "}
+                ಆಳಂದ ಅನ್ನದಾತರ ಸಬಲೀಕರಣ &{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-lime-300 via-amber-200 to-emerald-400">
                   ತೊಗರಿ ರಫ್ತು ಕೇಂದ್ರ
                 </span>
               </>
             ) : (
               <>
-                Empowering Kalaburagi Farmers &{" "}
+                Empowering Aland Farmers &{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-lime-300 via-amber-200 to-emerald-400">
                   Global Agricultural Export
                 </span>
@@ -88,8 +88,8 @@ export default function FarmersHero() {
 
           <p className="text-white/85 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl font-light mb-8">
             {language === "kn"
-              ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರ ನೇತೃತ್ವದಲ್ಲಿ ಕಲಬುರಗಿಯ ಭೌಗೋಳಿಕ ಮಾನ್ಯತೆಯುಳ್ಳ (GI Tag) ತೊಗರಿ ಬೆಳೆಗೆ ಜಾಗತಿಕ ಮಾರುಕಟ್ಟೆ, ದಲ್ಲಾಳಿಗಳ ಹಾವಳಿ ಮುಕ್ತ ನೇರ ಬೆಂಬಲ ಬೆಲೆ ಮತ್ತು ಹೊಲಕ್ಕೇ ತಲುಪುವ ಆಧುನಿಕ ಕೃಷಿ ತಂತ್ರಜ್ಞಾನ ಸೇವೆ."
-              : "Led by Harshanand Guttedar, connecting Kalaburagi's GI-tagged red gram growers to international markets, eliminating middleman exploitation, and providing modern farm-gate agronomy services."}
+              ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರ ನೇತೃತ್ವದಲ್ಲಿ ಆಳಂದದ ಭೌಗೋಳಿಕ ಮಾನ್ಯತೆಯುಳ್ಳ (GI Tag) ತೊಗರಿ ಬೆಳೆಗೆ ಜಾಗತಿಕ ಮಾರುಕಟ್ಟೆ, ದಲ್ಲಾಳಿಗಳ ಹಾವಳಿ ಮುಕ್ತ ನೇರ ಬೆಂಬಲ ಬೆಲೆ ಮತ್ತು ಹೊಲಕ್ಕೇ ತಲುಪುವ ಆಧುನಿಕ ಕೃಷಿ ತಂತ್ರಜ್ಞಾನ ಸೇವೆ."
+              : "Led by Harshanand Guttedar, connecting Aland's GI-tagged red gram growers to international markets, eliminating middleman exploitation, and providing modern farm-gate agronomy services."}
           </p>
 
           {/* Key Feature Chips */}

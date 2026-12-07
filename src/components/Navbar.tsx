@@ -234,7 +234,7 @@ export default function Navbar() {
                   {language === "kn" ? "ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ" : "Harshanand Guttedar"}
                 </span>
                 <span className="text-[10px] sm:text-[11px] text-[#5c403e] font-medium tracking-wide">
-                  {language === "kn" ? "ಜನನಾಯಕ • ಕಲಬುರಗಿ" : "Public Leader • Kalaburagi"}
+                  {language === "kn" ? "ಜನನಾಯಕ • ಆಳಂದ" : "Public Leader • Aland"}
                 </span>
               </div>
             </Link>
@@ -540,7 +540,7 @@ export default function Navbar() {
                   </div>
                   <div className="flex flex-col">
                     <span className="text-[10px] text-[#5c403e] uppercase tracking-wider">
-                      {language === "kn" ? "ಕಲಬುರಗಿ ಕಚೇರಿ ಸಹಾಯವಾಣಿ" : "Office Helpline"}
+                      {language === "kn" ? "ಆಳಂದ ಕಚೇರಿ ಸಹಾಯವಾಣಿ" : "Office Helpline"}
                     </span>
                     <span className="text-xs font-bold text-[#9c0019]">+91 8472 250148</span>
                   </div>

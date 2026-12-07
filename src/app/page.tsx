@@ -6,7 +6,7 @@ import Hero from "@/components/Hero";
 import QuickServicesSection from "@/components/QuickServicesSection";
 import AboutSection from "@/components/AboutSection";
 import AgendaSection from "@/components/AgendaSection";
-import WhySupportSection from "@/components/WhySupportSection";
+// import WhySupportSection from "@/components/WhySupportSection";
 import FAQSection from "@/components/FAQSection";
 import SocialMediaSection from "@/components/SocialMediaSection";
 import Footer from "@/components/Footer";
@@ -29,8 +29,8 @@ export default function Home() {
       {/* 5. Section 3: Political Agenda & Priorities (Expandable hover cards) */}
       <AgendaSection />
 
-      {/* 6. Section 4: Why Support Us (Bg #f4f2ee, 6 Bento boxes of varied sizes) */}
-      <WhySupportSection />
+      {/* 6. Section 4: Why Support Us (Commented out on home page) */}
+      {/* <WhySupportSection /> */}
 
       {/* 7. Section 5: Common Questions / FAQ Accordion */}
       <FAQSection />

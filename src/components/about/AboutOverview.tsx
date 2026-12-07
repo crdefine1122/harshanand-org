@@ -33,8 +33,8 @@ export default function AboutOverview() {
           {/* Subtitle (Authentic background from docx) */}
           <p className="text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed font-normal">
             {language === "kn"
-              ? "ಕಲಬುರಗಿ ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಸದಸ್ಯರಾಗಿ (ಸತತ 3 ಬಾರಿ ಹ್ಯಾಟ್ರಿಕ್ ಗೆಲುವು), ಎಸ್.ಆರ್.ಜಿ. ಫೌಂಡೇಶನ್ ಕಾರ್ಯದರ್ಶಿಯಾಗಿ ಹಾಗೂ ಆಳಂದ ಭಾರತ ವಿಕಾಸ ಅಕಾಡೆಮಿಯ ಸಂಚಾಲಕರಾಗಿ ತಳಮಟ್ಟದ ಜನಸೇವೆಯಲ್ಲಿ ಮುಂಚೂಣಿಯಲ್ಲಿರುವ ಯುವ ನಾಯಕ."
-              : "Serving as a 3-time consecutive Kalaburagi District Panchayat member, Secretary of S.R.G. Foundation, and Convenor of Aland Bharat Vikas Academy."}
+              ? "ಆಳಂದ ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಸದಸ್ಯರಾಗಿ (ಸತತ 3 ಬಾರಿ ಹ್ಯಾಟ್ರಿಕ್ ಗೆಲುವು), ಎಸ್.ಆರ್.ಜಿ. ಫೌಂಡೇಶನ್ ಕಾರ್ಯದರ್ಶಿಯಾಗಿ ಹಾಗೂ ಆಳಂದ ಭಾರತ ವಿಕಾಸ ಅಕಾಡೆಮಿಯ ಸಂಚಾಲಕರಾಗಿ ತಳಮಟ್ಟದ ಜನಸೇವೆಯಲ್ಲಿ ಮುಂಚೂಣಿಯಲ್ಲಿರುವ ಯುವ ನಾಯಕ."
+              : "Serving as a 3-time consecutive Aland District Panchayat member, Secretary of S.R.G. Foundation, and Convenor of Aland Bharat Vikas Academy."}
           </p>
         </div>
 

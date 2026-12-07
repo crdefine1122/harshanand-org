@@ -428,7 +428,7 @@ function ArticleReadingContent({ params }: { params: Promise<{ id: string }> }) 
                     {articleLang === "kn" ? "ಸಾರ್ವಜನಿಕ ಲೇಖನ" : "Constituency Article"}
                   </h1>
                   <span className="text-[10px] text-slate-400 font-medium block">
-                    Aland & Kalaburagi • Shri Harshanand Guttedar Platform
+                    Aland • Shri Harshanand Guttedar Platform
                   </span>
                 </div>
               </div>

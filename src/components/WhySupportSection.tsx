@@ -101,7 +101,7 @@ export default function WhySupportSection() {
               </h3>
               <p className="text-white/90 text-sm sm:text-base leading-relaxed">
                 {language === "kn"
-                  ? "ಪ್ರತಿಯೊಂದು ಉಪಕ್ರಮವು ಜನರ ನೈಜ ಅಗತ್ಯಗಳಿಗೆ ಸ್ಪಂದಿಸುವಂತೆ ಹಾಗೂ ಕಲಬುರಗಿಯ ಪ್ರತಿ ಹಳ್ಳಿಗೆ ತಲುಪುವಂತೆ ರೂಪಿಸಲಾಗಿದೆ."
+                  ? "ಪ್ರತಿಯೊಂದು ಉಪಕ್ರಮವು ಜನರ ನೈಜ ಅಗತ್ಯಗಳಿಗೆ ಸ್ಪಂದಿಸುವಂತೆ ಹಾಗೂ ಆಳಂದದ ಪ್ರತಿ ಹಳ್ಳಿಗೆ ತಲುಪುವಂತೆ ರೂಪಿಸಲಾಗಿದೆ."
                   : "Every initiative is designed around the needs of people, ensuring real impact at the local level."}
               </p>
             </div>
@@ -172,7 +172,7 @@ export default function WhySupportSection() {
               </h3>
               <p className="text-emerald-100/80 text-xs sm:text-sm leading-relaxed">
                 {language === "kn"
-                  ? "ಕಲಬುರಗಿಯ ತೊಗರಿಗೆ APEDA ರಫ್ತು ಪ್ರಮಾಣೀಕರಣ, ಮಧ್ಯವರ್ತಿಗಳಿಲ್ಲದೆ ಅಂತಾರಾಷ್ಟ್ರೀಯ ಮಾರುಕಟ್ಟೆ ಹಾಗೂ ಗೋದಾಮು ನೆರವು."
+                  ? "ಆಳಂದದ ತೊಗರಿಗೆ APEDA ರಫ್ತು ಪ್ರಮಾಣೀಕರಣ, ಮಧ್ಯವರ್ತಿಗಳಿಲ್ಲದೆ ಅಂತಾರಾಷ್ಟ್ರೀಯ ಮಾರುಕಟ್ಟೆ ಹಾಗೂ ಗೋದಾಮು ನೆರವು."
                   : "Empowering 10,000+ local pulse growers with APEDA export certification, direct buyer access, and cold storage."}
               </p>
             </div>
@@ -189,8 +189,8 @@ export default function WhySupportSection() {
               </h3>
               <p className="text-white/70 text-xs sm:text-sm leading-relaxed">
                 {language === "kn"
-                  ? "ಬಲಿಷ್ಠ, ಸ್ವಾವಲಂಬಿ ಮತ್ತು ಸಮೃದ್ಧ ಕಲಬುರಗಿ ನಿರ್ಮಾಣಕ್ಕೆ ನಾವು ಸದಾ ಬದ್ಧ."
-                  : "We are committed to building an empowered, progressive Kalaburagi."}
+                  ? "ಬಲಿಷ್ಠ, ಸ್ವಾವಲಂಬಿ ಮತ್ತು ಸಮೃದ್ಧ ಆಳಂದ ನಿರ್ಮಾಣಕ್ಕೆ ನಾವು ಸದಾ ಬದ್ಧ."
+                  : "We are committed to building an empowered, progressive Aland."}
               </p>
             </div>
 
@@ -248,7 +248,7 @@ export default function WhySupportSection() {
               <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
                 {language === "kn"
                   ? "ನಾಗರಿಕರಿಂದ ಸ್ವೀಕರಿಸಲಾಗುವ ಪ್ರತಿ ಕುಂದುಕೊರತೆಯನ್ನು ಡಿಜಿಟಲ್ ರೂಪದಲ್ಲಿ ದಾಖಲಿಸಿ, ಪರಿಹಾರಕ್ಕೆ ನೇರ ಆದ್ಯತೆ ನೀಡಲಾಗುತ್ತದೆ."
-                  : "Every citizen issue raised in Kalaburagi is digitally tracked with prompt, transparent resolution."}
+                  : "Every citizen issue raised in Aland is digitally tracked with prompt, transparent resolution."}
               </p>
             </div>
           </div>

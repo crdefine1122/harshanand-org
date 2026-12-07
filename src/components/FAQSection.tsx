@@ -30,13 +30,13 @@ export default function FAQSection() {
       num: "01",
       qKn: "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರ ಸಾರ್ವಜನಿಕ ಚಳವಳಿಯ ಮುಖ್ಯ ಗುರಿ ಏನು?",
       qEn: "What is the main goal of this campaign?",
-      aKn: "ನಮ್ಮ ಮುಖ್ಯ ಗುರಿ ಸಮರ್ಥ ನಾಯಕತ್ವ, ಸದೃಢ ಸಮುದಾಯ, ಆರ್ಥಿಕ ಸಮೃದ್ಧಿ, ಕಲಬುರಗಿ ತೊಗರಿಗೆ ಜಾಗತಿಕ ರಫ್ತು ಅವಕಾಶಗಳು, ಗುಣಮಟ್ಟದ ಶಿಕ್ಷಣ ಮತ್ತು ಎಲ್ಲರಿಗೂ ಪಾರದರ್ಶಕ ಸಾರ್ವಜನಿಕ ಸೇವೆಗಳನ್ನು ಒದಗಿಸುವುದಾಗಿದೆ.",
-      aEn: "Our goal is to create positive change through effective leadership, stronger communities, economic growth, agricultural export access for Kalaburagi farmers, quality education, and improved public services for everyone.",
+      aKn: "ನಮ್ಮ ಮುಖ್ಯ ಗುರಿ ಸಮರ್ಥ ನಾಯಕತ್ವ, ಸದೃಢ ಸಮುದಾಯ, ಆರ್ಥಿಕ ಸಮೃದ್ಧಿ, ಆಳಂದ ತೊಗರಿಗೆ ಜಾಗತಿಕ ರಫ್ತು ಅವಕಾಶಗಳು, ಗುಣಮಟ್ಟದ ಶಿಕ್ಷಣ ಮತ್ತು ಎಲ್ಲರಿಗೂ ಪಾರದರ್ಶಕ ಸಾರ್ವಜನಿಕ ಸೇವೆಗಳನ್ನು ಒದಗಿಸುವುದಾಗಿದೆ.",
+      aEn: "Our goal is to create positive change through effective leadership, stronger communities, economic growth, agricultural export access for Aland farmers, quality education, and improved public services for everyone.",
     },
     {
       id: "farmers",
       num: "02",
-      qKn: "ಕಲಬುರಗಿಯ ತೊಗರಿ ಬೆಳೆಗಾರರಿಗೆ ಯಾವ ರೀತಿಯ ರಫ್ತು ಮಾರ್ಗದರ್ಶನ ನೀಡಲಾಗುತ್ತದೆ?",
+      qKn: "ಆಳಂದದ ತೊಗರಿ ಬೆಳೆಗಾರರಿಗೆ ಯಾವ ರೀತಿಯ ರಫ್ತು ಮಾರ್ಗದರ್ಶನ ನೀಡಲಾಗುತ್ತದೆ?",
       qEn: "What export support is provided to local pulse farmers?",
       aKn: "ಸ್ಥಳೀಯ ರೈತ ಉತ್ಪಾದಕ ಸಂಘಗಳಿಗೆ (FPOs) APEDA ರಫ್ತು ಪರವಾನಗಿ, ಜಿಐ ಟ್ಯಾಗ್ ಗುಣಮಟ್ಟ ಪ್ರಮಾಣೀಕರಣ, ಆಧುನಿಕ ಗೋದಾಮು ಶೇಖರಣೆ ಹಾಗೂ ಅಂತಾರಾಷ್ಟ್ರೀಯ ಮಾರುಕಟ್ಟೆ ಖರೀದಿದಾರರೊಂದಿಗೆ ನೇರ ಸಂಪರ್ಕ ಕಲ್ಪಿಸಲಾಗುತ್ತದೆ.",
       aEn: "We assist Farmer Producer Organizations (FPOs) with APEDA exporter licensing, GI-tag quality compliance, modern storage logistics, and direct linkage to international buyers without middleman cuts.",
@@ -46,8 +46,8 @@ export default function FAQSection() {
       num: "03",
       qKn: "ನಾಗರಿಕರು ತಮ್ಮ ಕುಂದುಕೊರತೆಗಳನ್ನು ಹೇಗೆ ಸಲ್ಲಿಸಬಹುದು ಅಥವಾ ಭೇಟಿಗೆ ವಿನಂತಿಸಬಹುದೇ?",
       qEn: "How can citizens submit a grievance or request a meeting?",
-      aKn: "ಈ ಜಾಲತಾಣದ ಮೂಲಕ ಅಥವಾ ನಮ್ಮ ಕಲಬುರಗಿ ಕಚೇರಿಯನ್ನು ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ ಕುಡಿಯುವ ನೀರು, ರಸ್ತೆ, ಶಿಕ್ಷಣ ಅಥವಾ ಸಾರ್ವಜನಿಕ ಸಮಸ್ಯೆಗಳ ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು. ಪ್ರತಿ ಅರ್ಜಿಗೂ ಟ್ರ್ಯಾಕಿಂಗ್ ಸಂಖ್ಯೆ ನೀಡಿ ನೇರ ಪರಿಹಾರ ನೀಡಲಾಗುತ್ತದೆ.",
-      aEn: "Citizens can submit civic concerns directly via our online portal or by calling our Kalaburagi helpline. Every petition is digitally tracked and scheduled for direct consultation.",
+      aKn: "ಈ ಜಾಲತಾಣದ ಮೂಲಕ ಅಥವಾ ನಮ್ಮ ಆಳಂದ ಕಚೇರಿಯನ್ನು ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ ಕುಡಿಯುವ ನೀರು, ರಸ್ತೆ, ಶಿಕ್ಷಣ ಅಥವಾ ಸಾರ್ವಜನಿಕ ಸಮಸ್ಯೆಗಳ ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು. ಪ್ರತಿ ಅರ್ಜಿಗೂ ಟ್ರ್ಯಾಕಿಂಗ್ ಸಂಖ್ಯೆ ನೀಡಿ ನೇರ ಪರಿಹಾರ ನೀಡಲಾಗುತ್ತದೆ.",
+      aEn: "Citizens can submit civic concerns directly via our online portal or by calling our Aland helpline. Every petition is digitally tracked and scheduled for direct consultation.",
     },
     {
       id: "membership",
@@ -55,7 +55,7 @@ export default function FAQSection() {
       qKn: "ಸದಸ್ಯತ್ವ ನೋಂದಣಿ ಮಾಡಿಕೊಂಡು ಆಳಂದದ ಪ್ರಗತಿಯಲ್ಲಿ ಹೇಗೆ ಭಾಗವಹಿಸಬಹುದು?",
       qEn: "How can citizens get official membership and get involved?",
       aKn: "ನಮ್ಮ ಜಾಲತಾಣದಲ್ಲಿ ಸದಸ್ಯತ್ವ ನೋಂದಣಿ ಫಾರ್ಮ್ ಭರ್ತಿ ಮಾಡುವ ಮೂಲಕ ಜನಸೇವಾ ಚಟುವಟಿಕೆಗಳು, ಯುವಜನರ ಕಾರ್ಯಕ್ರಮಗಳು, ರೈತ ಸಂಪರ್ಕ ಸಭೆಗಳು ಹಾಗೂ ಸಮಾಜಸೇವಾ ಯೋಜನೆಗಳಲ್ಲಿ ನೇರವಾಗಿ ಕೈಜೋಡಿಸಬಹುದು.",
-      aEn: "Citizens can register through our online Membership Registration Form to join hands in public service activities, youth development programs, farmer advisory forums, and local community leadership across Aland & Kalaburagi.",
+      aEn: "Citizens can register through our online Membership Registration Form to join hands in public service activities, youth development programs, farmer advisory forums, and local community leadership across Aland.",
     },
     {
       id: "foundation",
@@ -122,7 +122,7 @@ export default function FAQSection() {
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
                 {language === "kn"
                   ? "ಯಾವುದೇ ಮಾಹಿತಿ, ಸಲಹೆ ಅಥವಾ ಸಮಸ್ಯೆಯಿದ್ದಲ್ಲಿ ನಮ್ಮ ಕಚೇರಿಯನ್ನು ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಿ."
-                  : "Directly reach our Kalaburagi office team for answers, grievances, or meeting requests."}
+                  : "Directly reach our Aland office team for answers, grievances, or meeting requests."}
               </p>
 
               <Link

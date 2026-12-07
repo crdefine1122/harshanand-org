@@ -34,12 +34,12 @@ export default function AboutTimeline() {
     },
     {
       year: "ಹ್ಯಾಟ್ರಿಕ್ ಜಯ",
-      titleKn: "ಕಲಬುರಗಿ ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಸತತ 3 ಬಾರಿ ಗೆಲುವು",
+      titleKn: "ಆಳಂದ ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಸತತ 3 ಬಾರಿ ಗೆಲುವು",
       titleEn: "Hat-trick Win in District Panchayat Elections",
       descriptionKn:
-        "ಕಲಬುರಗಿ ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಚುನಾವಣೆಯಲ್ಲಿ ಜನಸಾಮಾನ್ಯರ ಪ್ರೀತಿ-ವಿಶ್ವಾಸದಿಂದ ಸತತವಾಗಿ 3 ಬಾರಿ ವಿಜಯ ಸಾಧಿಸಿ, ಹ್ಯಾಟ್ರಿಕ್ ಗೆಲುವಿನ ಮೂಲಕ ಅಭಿವೃದ್ಧಿ ಕಾಮಗಾರಿಗಳ ನೇತೃತ್ವ ವಹಿಸಿದರು.",
+        "ಆಳಂದ ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಚುನಾವಣೆಯಲ್ಲಿ ಜನಸಾಮಾನ್ಯರ ಪ್ರೀತಿ-ವಿಶ್ವಾಸದಿಂದ ಸತತವಾಗಿ 3 ಬಾರಿ ವಿಜಯ ಸಾಧಿಸಿ, ಹ್ಯಾಟ್ರಿಕ್ ಗೆಲುವಿನ ಮೂಲಕ ಅಭಿವೃದ್ಧಿ ಕಾಮಗಾರಿಗಳ ನೇತೃತ್ವ ವಹಿಸಿದರು.",
       descriptionEn:
-        "Achieved a historic hat-trick victory by winning the Kalaburagi District Panchayat elections three consecutive times with sweeping citizen support.",
+        "Achieved a historic hat-trick victory by winning the Aland District Panchayat elections three consecutive times with sweeping citizen support.",
       imageLabelKn: "ಜಿಲ್ಲಾ ಪಂಚಾಯತ್ ಸಾರ್ವಜನಿಕ ಸಭೆ",
       imageLabelEn: "District Panchayat citizen review and community assemblies",
       imageUrl: "/images/tur-dal-farms.jpg",
@@ -97,66 +97,86 @@ export default function AboutTimeline() {
         </div>
 
         {/* =========================================================
-            TIMELINE CONTENT: 
-            Desktop: 3-column [Image | Line & Dots | Year + Text]
-            Mobile: Responsive vertical timeline with connected line
+            TIMELINE CONTENT:
+            Desktop: Alternating zigzag [Left <-> Right] around center line
+            Mobile: Clean stacked Image -> Text per milestone
             ========================================================= */}
         <div className="relative">
-          
+
           {/* Desktop Central Continuous Vertical Line */}
-          <div className="hidden lg:block absolute left-[45%] top-8 bottom-16 w-[2px] bg-slate-200 -translate-x-1/2 z-0" />
+          <div className="hidden lg:block absolute left-1/2 top-8 bottom-16 w-[2px] bg-gradient-to-b from-[#9c0019]/30 via-[#e5bdba] to-[#ffc329]/50 -translate-x-1/2 z-0" />
 
           {/* Timeline Milestones List */}
           <div className="space-y-16 sm:space-y-20 lg:space-y-24">
-            {milestones.map((milestone, idx) => (
-              <div 
-                key={idx}
-                className="relative lg:grid lg:grid-cols-12 lg:gap-8 xl:gap-12 items-center"
-              >
-                
-                {/* 1. LEFT: Milestone Image (lg:col-span-5) */}
-                <div className="lg:col-span-5 mb-6 lg:mb-0">
-                  <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-slate-200/90 bg-slate-50 group hover:shadow-xl transition-all duration-300">
-                    <img
-                      src={milestone.imageUrl}
-                      alt={language === "kn" ? milestone.imageLabelKn : milestone.imageLabelEn}
-                      className="w-full h-[220px] sm:h-[280px] lg:h-[300px] object-cover group-hover:scale-105 transition-transform duration-500 rounded-2xl sm:rounded-3xl"
-                    />
-                    
-                    {/* Corner Tag */}
-                    <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm border border-slate-200 text-xs font-bold text-slate-700 shadow-sm">
-                      {milestone.year === "2024 - ಇಂದಿಗೆ" && language === "en" ? "2024 - Present" : milestone.year}
+            {milestones.map((milestone, idx) => {
+              const isReversed = idx % 2 === 1;
+
+              return (
+                <div
+                  key={idx}
+                  className="relative lg:grid lg:grid-cols-11 lg:gap-8 xl:gap-10 items-center"
+                >
+                  {/* IMAGE BLOCK (Alternates Left on even rows, Right on odd rows on Desktop) */}
+                  <div
+                    className={`lg:col-span-5 mb-6 lg:mb-0 ${
+                      isReversed ? "lg:order-3" : "lg:order-1"
+                    }`}
+                  >
+                    <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-[#e5bdba]/70 bg-[#fff8f5] group hover:shadow-xl transition-all duration-300">
+                      <img
+                        src={milestone.imageUrl}
+                        alt={
+                          language === "kn"
+                            ? milestone.imageLabelKn
+                            : milestone.imageLabelEn
+                        }
+                        className="w-full h-[220px] sm:h-[280px] lg:h-[300px] object-cover group-hover:scale-105 transition-transform duration-500 rounded-2xl sm:rounded-3xl"
+                      />
+
+                      {/* Corner Tag */}
+                      <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-[#e5bdba]/80 text-xs font-bold text-[#9c0019] shadow-sm">
+                        {milestone.year}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* 2. CENTER: Timeline Dot & Connecting Node (lg:col-span-1) */}
-                <div className="hidden lg:flex lg:col-span-1 justify-center relative z-10">
-                  <div className={`w-5 h-5 rounded-full ${milestone.dotColor} ring-8 shadow-md flex items-center justify-center transition-transform hover:scale-125`}>
-                    <div className="w-1.5 h-1.5 rounded-full bg-white" />
-                  </div>
-                </div>
-
-                {/* 3. RIGHT: Year + Title + Description (lg:col-span-6) */}
-                <div className="lg:col-span-6 flex flex-col justify-center space-y-2 sm:space-y-3 lg:pl-4">
-                  {/* Big Year Heading (Exact style from screenshot: 2012, 2016, 2020) */}
-                  <div className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-400/80 tracking-tight leading-none">
-                    {milestone.year === "2024 - ಇಂದಿಗೆ" && language === "en" ? "2024" : milestone.year}
+                  {/* CENTER: Timeline Dot & Connecting Node */}
+                  <div className="hidden lg:flex lg:col-span-1 lg:order-2 justify-center relative z-10">
+                    <div
+                      className={`w-5 h-5 rounded-full ${milestone.dotColor} ring-8 shadow-md flex items-center justify-center transition-transform hover:scale-125`}
+                    >
+                      <div className="w-1.5 h-1.5 rounded-full bg-white" />
+                    </div>
                   </div>
 
-                  {/* Milestone Title */}
-                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight pt-1">
-                    {language === "kn" ? milestone.titleKn : milestone.titleEn}
-                  </h3>
+                  {/* TEXT BLOCK (Alternates Right on even rows, Left on odd rows on Desktop) */}
+                  <div
+                    className={`lg:col-span-5 flex flex-col justify-center space-y-2 sm:space-y-3 ${
+                      isReversed
+                        ? "lg:order-1 lg:text-right lg:items-end lg:pr-4"
+                        : "lg:order-3 lg:text-left lg:items-start lg:pl-4"
+                    }`}
+                  >
+                    {/* Big Year / Era Heading */}
+                    <div className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#9c0019]/25 tracking-tight leading-none">
+                      {milestone.year}
+                    </div>
 
-                  {/* Milestone Description */}
-                  <p className="text-slate-600 text-sm sm:text-base lg:text-[1.05rem] leading-relaxed max-w-xl">
-                    {language === "kn" ? milestone.descriptionKn : milestone.descriptionEn}
-                  </p>
+                    {/* Milestone Title */}
+                    <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#1e1b19] tracking-tight pt-1">
+                      {language === "kn" ? milestone.titleKn : milestone.titleEn}
+                    </h3>
+
+                    {/* Milestone Description */}
+                    <p className="text-[#5c403e] text-sm sm:text-base lg:text-[1.05rem] leading-relaxed max-w-xl">
+                      {language === "kn"
+                        ? milestone.descriptionKn
+                        : milestone.descriptionEn}
+                    </p>
+                  </div>
                 </div>
-
-              </div>
-            ))}
+              );
+            })}
           </div>
 
         </div>

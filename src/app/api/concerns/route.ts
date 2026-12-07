@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
       village,
       village_name,
       taluk = 'Aland',
-      district = 'Kalaburagi',
+      district = 'Aland',
       pincode = '585302',
       title,
       description,

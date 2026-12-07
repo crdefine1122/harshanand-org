@@ -203,7 +203,7 @@ export default function AboutSection() {
                 src="/images/townhall-aland.jpg"
                 alt={
                   language === "kn"
-                    ? "ಕಲಬುರಗಿ ಜನರೊಂದಿಗೆ ಸಮಾವೇಶ & ರೈತ ಸಮ್ಮೇಳನ"
+                    ? "ಆಳಂದ ಜನರೊಂದಿಗೆ ಸಮಾವೇಶ & ರೈತ ಸಮ್ಮೇಳನ"
                     : "Community Gathering & Farmer Assembly in Aland"
                 }
                 className="w-full h-[320px] sm:h-[420px] lg:h-[480px] object-cover group-hover:scale-105 transition-transform duration-500 rounded-2xl sm:rounded-3xl"

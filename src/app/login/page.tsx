@@ -255,7 +255,7 @@ export default function LoginPage() {
                 {language === "kn" ? "ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ" : "Harshanand Guttedar"}
               </span>
               <span className="text-[11px] text-amber-700 font-bold uppercase tracking-wider">
-                {language === "kn" ? "ಜನನಾಯಕ • ಕಲಬುರಗಿ & ಆಳಂದ" : "Public Leader • Kalaburagi & Aland"}
+                {language === "kn" ? "ಜನನಾಯಕ • ಆಳಂದ" : "Public Leader • Aland"}
               </span>
             </div>
           </Link>
@@ -389,8 +389,8 @@ export default function LoginPage() {
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mb-8">
             {language === "kn"
-              ? "ಕಲಬುರಗಿ ಮತ್ತು ಆಳಂದ ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರದ ಡಿಜಿಟಲ್ ವೇದಿಕೆ"
-              : "Official Digital Gateway for Kalaburagi & Aland Citizens"}
+              ? "ಆಳಂದ ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರದ ಡಿಜಿಟಲ್ ವೇದಿಕೆ"
+              : "Official Digital Gateway for Aland Citizens"}
           </p>
 
           {/* Dynamic Single Status Notification Box (Updates In-Place) */}
@@ -517,7 +517,7 @@ export default function LoginPage() {
 
         {/* Footer */}
         <div className="text-center text-xs text-slate-400 pt-8 mt-auto border-t border-slate-100">
-          <span>© 2026 Harshanand Guttedar • Aland & Kalaburagi</span>
+          <span>© 2026 Harshanand Guttedar • Aland</span>
         </div>
 
       </div>

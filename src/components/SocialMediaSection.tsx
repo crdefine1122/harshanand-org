@@ -2,7 +2,17 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { ExternalLink, Camera, Share2, ArrowRight } from "lucide-react";
+import {
+  ExternalLink,
+  Camera,
+  Share2,
+  ArrowRight,
+  MapPin,
+  BadgeCheck,
+  Heart,
+  Repeat2,
+} from "lucide-react";
+import type { XProfilePayload } from "@/app/api/social/x-profile/route";
 
 const SOCIAL_URLS = {
   facebook: "https://www.facebook.com/profile.php?id=100063403647001",
@@ -16,7 +26,7 @@ declare global {
   interface Window {
     twttr?: {
       widgets?: {
-        load: (element?: HTMLElement | null) => void;
+        load: (element?: HTMLElement | null) => Promise<HTMLElement[]> | void;
       };
     };
   }
@@ -27,6 +37,9 @@ export default function SocialMediaSection() {
   const fbBoxRef = useRef<HTMLDivElement>(null);
   const xBoxRef = useRef<HTMLDivElement>(null);
   const [fbWidth, setFbWidth] = useState<number>(400);
+  const [xEmbedReady, setXEmbedReady] = useState<boolean>(false);
+  const [xFallbackVisible, setXFallbackVisible] = useState<boolean>(false);
+  const [xData, setXData] = useState<XProfilePayload | null>(null);
 
   // Match Facebook Page Plugin width parameter cleanly to its responsive column (180..500px)
   useEffect(() => {
@@ -46,28 +59,101 @@ export default function SocialMediaSection() {
     return () => observer.disconnect();
   }, []);
 
-  // Load official X (Twitter) widgets.js once and re-bind timeline container
+  // Fetch live X profile + any available server-side timeline posts
   useEffect(() => {
-    if (window.twttr?.widgets) {
-      window.twttr.widgets.load(xBoxRef.current);
-      return;
-    }
+    let active = true;
+    fetch("/api/social/x-profile")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: XProfilePayload | null) => {
+        if (active && data) {
+          setXData(data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Load official X (Twitter) widgets.js once and fall back cleanly if X rate-limits or browser shields block it
+  useEffect(() => {
+    let cancelled = false;
+    const container = xBoxRef.current;
+
+    const inspectRenderedWidget = () => {
+      if (cancelled || !container) return false;
+      const iframe = container.querySelector<HTMLIFrameElement>("iframe");
+      if (iframe && iframe.getBoundingClientRect().height > 120) {
+        setXEmbedReady(true);
+        setXFallbackVisible(false);
+        return true;
+      }
+      return false;
+    };
+
+    const runWidgetLoad = () => {
+      const loader = window.twttr?.widgets?.load(container);
+      if (loader && typeof (loader as Promise<unknown>).then === "function") {
+        (loader as Promise<HTMLElement[]>)
+          .then(() => {
+            window.setTimeout(() => {
+              if (!inspectRenderedWidget() && !cancelled) {
+                setXFallbackVisible(true);
+              }
+            }, 1500);
+          })
+          .catch(() => {
+            if (!cancelled) setXFallbackVisible(true);
+          });
+      }
+    };
 
     const existing = document.querySelector<HTMLScriptElement>(
-      'script[src="https://platform.x.com/widgets.js"]'
+      'script[src*="platform.twitter.com/widgets.js"], script[src*="platform.x.com/widgets.js"]'
     );
-    if (existing) {
-      const onLoad = () => window.twttr?.widgets?.load(xBoxRef.current);
+
+    if (window.twttr?.widgets) {
+      runWidgetLoad();
+    } else if (existing) {
+      const onLoad = () => runWidgetLoad();
+      const onError = () => {
+        if (!cancelled) setXFallbackVisible(true);
+      };
       existing.addEventListener("load", onLoad);
-      return () => existing.removeEventListener("load", onLoad);
+      existing.addEventListener("error", onError);
+    } else {
+      const script = document.createElement("script");
+      script.src = "https://platform.twitter.com/widgets.js";
+      script.async = true;
+      script.charset = "utf-8";
+      script.onload = runWidgetLoad;
+      script.onerror = () => {
+        if (!cancelled) setXFallbackVisible(true);
+      };
+      document.body.appendChild(script);
     }
 
-    const script = document.createElement("script");
-    script.src = "https://platform.x.com/widgets.js";
-    script.async = true;
-    script.charset = "utf-8";
-    script.onload = () => window.twttr?.widgets?.load(xBoxRef.current);
-    document.body.appendChild(script);
+    // Watch for delayed iframe insertion & avoid getting stuck on "Loading live posts..."
+    const observer = container
+      ? new MutationObserver(() => {
+          inspectRenderedWidget();
+        })
+      : null;
+    if (container && observer) {
+      observer.observe(container, { childList: true, subtree: true, attributes: true });
+    }
+
+    const fallbackTimer = window.setTimeout(() => {
+      if (!inspectRenderedWidget() && !cancelled) {
+        setXFallbackVisible(true);
+      }
+    }, 3500);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(fallbackTimer);
+      observer?.disconnect();
+    };
   }, []);
 
   const fbEmbedSrc =
@@ -232,31 +318,192 @@ export default function SocialMediaSection() {
             </div>
 
             {/* Live X Timeline Container */}
-            <div
-              ref={xBoxRef}
-              className="h-[520px] w-full rounded-xl border border-[#e9e1dd] bg-[#fff8f5] overflow-y-auto custom-scrollbar"
-            >
-              <a
-                className="twitter-timeline flex flex-col items-center justify-center h-full p-6 text-center space-y-3 text-[#5c403e] hover:text-[#9c0019] transition-colors"
-                data-height="518"
-                data-theme="light"
-                data-chrome="noborders transparent"
-                href={SOCIAL_URLS.xTimelineHref}
+            <div className="relative h-[520px] w-full rounded-xl border border-[#e9e1dd] bg-[#fff8f5] overflow-hidden">
+              {/* Official X widgets.js container (kept mounted so logged-in browsers render live embed) */}
+              <div
+                ref={xBoxRef}
+                className={`h-full w-full overflow-y-auto custom-scrollbar ${
+                  xFallbackVisible && !xEmbedReady ? "hidden" : "block"
+                }`}
               >
-                <span className="w-14 h-14 rounded-full bg-[#faf2ee] border border-[#e5bdba] flex items-center justify-center text-2xl font-black text-[#1e1b19]">
-                  𝕏
-                </span>
-                <span className="font-bold text-sm text-[#1e1b19]">
-                  {language === "kn"
-                    ? "@harshaguttedar7 ಅವರ ಎಕ್ಸ್ ಪೋಸ್ಟ್‌ಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ..."
-                    : "Loading live posts from @harshaguttedar7..."}
-                </span>
-                <span className="text-xs text-[#5c403e] max-w-xs">
-                  {language === "kn"
-                    ? "ನೇರ ಟೈಮ್‌ಲೈನ್ ಕಾಣಿಸದಿದ್ದರೆ (ಅಥವಾ ಬ್ರೌಸರ್ ನಿರ್ಬಂಧಿಸಿದ್ದರೆ), ಕೆಳಗಿನ ಬಟನ್ ಮೂಲಕ X ಪ್ರೊಫೈಲ್ ವೀಕ್ಷಿಸಿ."
-                    : "If your browser blocks third-party embeds, tap below to open the live X profile directly."}
-                </span>
-              </a>
+                <a
+                  className="twitter-timeline flex flex-col items-center justify-center h-full p-6 text-center space-y-3 text-[#5c403e] hover:text-[#9c0019] transition-colors"
+                  data-height="518"
+                  data-theme="light"
+                  data-chrome="noborders transparent"
+                  href={SOCIAL_URLS.xTimelineHref}
+                >
+                  <span className="w-14 h-14 rounded-full bg-[#faf2ee] border border-[#e5bdba] flex items-center justify-center text-2xl font-black text-[#1e1b19]">
+                    𝕏
+                  </span>
+                  <span className="font-bold text-sm text-[#1e1b19]">
+                    {language === "kn"
+                      ? "@harshaguttedar7 ಅವರ ಎಕ್ಸ್ ಪೋಸ್ಟ್‌ಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ..."
+                      : "Loading live posts from @harshaguttedar7..."}
+                  </span>
+                </a>
+              </div>
+
+              {/* Clean Live-Data Fallback when X syndication returns 429 or browser blocks embed */}
+              {xFallbackVisible && !xEmbedReady && (
+                <div className="h-full w-full overflow-y-auto custom-scrollbar bg-white flex flex-col">
+                  {/* Live Profile Banner */}
+                  <div className="relative h-28 w-full bg-gradient-to-r from-[#1e1b19] via-[#5c1218] to-[#9c0019] shrink-0 overflow-hidden">
+                    {xData?.profile?.bannerUrl && (
+                      <img
+                        src={xData.profile.bannerUrl}
+                        alt="X Profile Banner"
+                        className="w-full h-full object-cover"
+                      />
+                    )}
+                  </div>
+
+                  {/* Live Profile Details */}
+                  <div className="px-4 pb-4 relative">
+                    <div className="flex items-end justify-between -mt-8 mb-3">
+                      <div className="w-16 h-16 rounded-full border-4 border-white bg-[#faf2ee] overflow-hidden shadow-md shrink-0 flex items-center justify-center">
+                        {xData?.profile?.avatarUrl ? (
+                          <img
+                            src={xData.profile.avatarUrl}
+                            alt={xData.profile.name}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <span className="text-xl font-black text-[#1e1b19]">𝕏</span>
+                        )}
+                      </div>
+
+                      <a
+                        href={SOCIAL_URLS.x}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-1.5 rounded-full bg-[#1e1b19] hover:bg-[#9c0019] text-white font-bold text-xs transition-colors"
+                      >
+                        {language === "kn" ? "ಪ್ರೊಫೈಲ್ ತೆರೆಯಿರಿ" : "View Profile"}
+                      </a>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <h3 className="text-sm sm:text-base font-extrabold text-[#1e1b19] leading-tight">
+                        {xData?.profile?.name ?? "Harrsha S Guttedar BJP"}
+                      </h3>
+                      {(xData?.profile?.verified ?? true) && (
+                        <BadgeCheck className="w-4 h-4 text-[#1d9bf0] shrink-0" />
+                      )}
+                    </div>
+                    <p className="text-xs text-[#5c403e] font-medium">
+                      @{xData?.profile?.screenName ?? "harshaguttedar7"}
+                    </p>
+
+                    {xData?.profile?.description && (
+                      <p className="mt-2.5 text-xs text-[#1e1b19]/90 leading-relaxed whitespace-pre-line">
+                        {xData.profile.description}
+                      </p>
+                    )}
+
+                    {xData?.profile?.location && (
+                      <p className="mt-2 inline-flex items-center gap-1 text-[11px] text-[#5c403e] font-medium">
+                        <MapPin className="w-3.5 h-3.5 text-[#9c0019]" />
+                        <span>{xData.profile.location}</span>
+                      </p>
+                    )}
+
+                    {/* Live Counters */}
+                    {xData?.profile && (
+                      <div className="mt-3 pt-3 border-t border-[#e9e1dd] grid grid-cols-3 gap-2 text-center">
+                        <div className="rounded-lg bg-[#fff8f5] py-2 px-1 border border-[#e9e1dd]/70">
+                          <span className="block text-sm font-extrabold text-[#1e1b19]">
+                            {xData.profile.tweets.toLocaleString()}
+                          </span>
+                          <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#5c403e]">
+                            {language === "kn" ? "ಪೋಸ್ಟ್‌ಗಳು" : "Posts"}
+                          </span>
+                        </div>
+                        <div className="rounded-lg bg-[#fff8f5] py-2 px-1 border border-[#e9e1dd]/70">
+                          <span className="block text-sm font-extrabold text-[#1e1b19]">
+                            {xData.profile.followers.toLocaleString()}
+                          </span>
+                          <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#5c403e]">
+                            {language === "kn" ? "ಹಿಂಬಾಲಕರು" : "Followers"}
+                          </span>
+                        </div>
+                        <div className="rounded-lg bg-[#fff8f5] py-2 px-1 border border-[#e9e1dd]/70">
+                          <span className="block text-sm font-extrabold text-[#1e1b19]">
+                            {xData.profile.following.toLocaleString()}
+                          </span>
+                          <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#5c403e]">
+                            {language === "kn" ? "ಅನುಸರಣೆ" : "Following"}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Live Parsed Posts (if X syndication succeeded) OR Direct Feed Link */}
+                    {xData?.tweets && xData.tweets.length > 0 ? (
+                      <div className="mt-4 space-y-3">
+                        {xData.tweets.map((tweet) => (
+                          <a
+                            key={tweet.id}
+                            href={tweet.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block rounded-xl border border-[#e9e1dd] bg-[#fff8f5] hover:border-[#9c0019]/50 p-3 transition-colors"
+                          >
+                            <p className="text-xs text-[#1e1b19] leading-relaxed whitespace-pre-line">
+                              {tweet.text}
+                            </p>
+                            <div className="mt-2 flex items-center justify-between text-[11px] text-[#5c403e]">
+                              <div className="flex items-center gap-3">
+                                {typeof tweet.retweets === "number" && (
+                                  <span className="inline-flex items-center gap-1">
+                                    <Repeat2 className="w-3 h-3" />
+                                    {tweet.retweets}
+                                  </span>
+                                )}
+                                {typeof tweet.likes === "number" && (
+                                  <span className="inline-flex items-center gap-1">
+                                    <Heart className="w-3 h-3" />
+                                    {tweet.likes}
+                                  </span>
+                                )}
+                              </div>
+                              <span className="font-semibold text-[#9c0019]">
+                                {language === "kn" ? "X ನಲ್ಲಿ ಓದಿ →" : "Read on X →"}
+                              </span>
+                            </div>
+                          </a>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="mt-4 rounded-xl border border-[#e5bdba]/70 bg-[#fff8f5] p-4 text-center space-y-2.5">
+                        <p className="text-xs font-bold text-[#1e1b19]">
+                          {language === "kn"
+                            ? "X (Twitter) ಲಾಗ್-ಔಟ್ ಬ್ರೌಸರ್‌ಗಳಲ್ಲಿ ಎಂಬೆಡ್ ಟೈಮ್‌ಲೈನ್ ಮಿತಿಗೊಳಿಸಿದೆ"
+                            : "Live X timeline requires viewing on X"}
+                        </p>
+                        <p className="text-[11px] text-[#5c403e] leading-relaxed">
+                          {language === "kn"
+                            ? "X ಸಂಸ್ಥೆಯ ನೀತಿಯ ಕಾರಣ ಲಾಗಿನ್ ಇಲ್ಲದೆ ನೇರ ಪೋಸ್ಟ್ ಪಟ್ಟಿ ಲೋಡ್ ಆಗುವುದಿಲ್ಲ. ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ ಅಧಿಕೃತ @harshaguttedar7 ಪೋಸ್ಟ್‌ಗಳನ್ನು ನೋಡಿ."
+                            : "X restricts embedded timeline feeds for logged-out browsers (HTTP 429) and privacy shields. Open the official X feed to read the latest posts."}
+                        </p>
+                        <a
+                          href={SOCIAL_URLS.x}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#9c0019] hover:bg-[#c51628] text-white font-bold text-xs transition-colors shadow-xs"
+                        >
+                          <span>
+                            {language === "kn"
+                              ? "@harshaguttedar7 ಪೋಸ್ಟ್‌ಗಳನ್ನು ನೋಡಿ"
+                              : "Open Latest Posts on X"}
+                          </span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Card Footer CTA */}

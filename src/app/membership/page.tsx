@@ -33,7 +33,7 @@ export default function MembershipPage() {
     age: "",
     village: "",
     taluk: "Aland",
-    district: "Kalaburagi",
+    district: "Aland",
     pincode: "585302",
     interest: "Public Service Activities",
     suggestion: "",
@@ -85,7 +85,7 @@ export default function MembershipPage() {
 
   const talukOptions = [
     { id: "Aland", kn: "ಆಳಂದ (Aland)", en: "Aland" },
-    { id: "Kalaburagi", kn: "ಕಲಬುರಗಿ (Kalaburagi)", en: "Kalaburagi" },
+    { id: "Aland Rural", kn: "ಆಳಂದ ಗ್ರಾಮೀಣ (Aland Rural)", en: "Aland Rural" },
     { id: "Afzalpur", kn: "ಅಫಜಲಪುರ (Afzalpur)", en: "Afzalpur" },
     { id: "Chincholi", kn: "ಚಿಂಚೋಳಿ (Chincholi)", en: "Chincholi" },
     { id: "Chittapur", kn: "ಚಿತ್ತಾಪುರ (Chittapur)", en: "Chittapur" },
@@ -492,8 +492,8 @@ export default function MembershipPage() {
                       <label
                         key={opt.id}
                         className={`flex items-start gap-3 p-3 rounded-2xl border transition-all cursor-pointer ${isSelected
-                            ? "bg-blue-50/80 border-blue-500 text-blue-900 shadow-xs"
-                            : "bg-white border-slate-200/90 text-slate-700 hover:bg-slate-50"
+                          ? "bg-blue-50/80 border-blue-500 text-blue-900 shadow-xs"
+                          : "bg-white border-slate-200/90 text-slate-700 hover:bg-slate-50"
                           }`}
                       >
                         <input
@@ -536,42 +536,7 @@ export default function MembershipPage() {
               </div>
 
 
-              {/* SECTION 5: CONSENT DECLARATIONS */}
-              <div className="space-y-2.5 pt-2 border-t border-slate-100">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block">
-                  {language === "kn" ? "ಒಪ್ಪಿಗೆ (Consent)" : "Consent & Declarations"}
-                </span>
 
-                {/* Consent 1 */}
-                <label className="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={formData.consent_info_correct}
-                    onChange={(e) => setFormData({ ...formData, consent_info_correct: e.target.checked })}
-                    className="mt-0.5 w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500"
-                  />
-                  <span>
-                    1. {language === "kn"
-                      ? "ನಾನು ನೀಡಿರುವ ಮಾಹಿತಿಯು ಸರಿಯಾಗಿದೆ."
-                      : "The information provided by me is correct."}
-                  </span>
-                </label>
-
-                {/* Consent 2 */}
-                <label className="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={formData.consent_contact}
-                    onChange={(e) => setFormData({ ...formData, consent_contact: e.target.checked })}
-                    className="mt-0.5 w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500"
-                  />
-                  <span>
-                    2. {language === "kn"
-                      ? "ನನ್ನ ನೋಂದಣಿಗೆ ಸಂಬಂಧಿಸಿದಂತೆ ನನ್ನನ್ನು ಸಂಪರ್ಕಿಸಲು ನಾನು ಒಪ್ಪಿಗೆ ನೀಡುತ್ತೇನೆ."
-                      : "I give my consent to be contacted regarding my registration."}
-                  </span>
-                </label>
-              </div>
 
 
               {/* SUBMIT BUTTON */}

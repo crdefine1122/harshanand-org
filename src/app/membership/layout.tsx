@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     "Register for the official digital Citizen Membership Card of Shri Harshanand Guttedar platform. Get direct grievance tracking, welfare alerts, and constituency support.",
   openGraph: {
     title: "Official Citizen Membership Registration | Harshanand Guttedar",
-    description: "Join thousands of citizens across Aland & Kalaburagi in building an accountable community.",
+    description: "Join thousands of citizens across Aland in building an accountable community.",
     images: [{ url: "/images/membership-card-bg.jpg", width: 1000, height: 630, alt: "Citizen Membership Card" }],
   },
 };

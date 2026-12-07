@@ -35,7 +35,7 @@ export default function FAQPage() {
     {
       id: "q1",
       category: "farmer",
-      qKn: "ಕಲಬುರಗಿ ತೊಗರಿ ಬೆಳೆಗಾರರಿಗೆ ರಫ್ತು ಕೇಂದ್ರದಿಂದ ಯಾವ ನೆರವು ಸಿಗುತ್ತದೆ?",
+      qKn: "ಆಳಂದ ತೊಗರಿ ಬೆಳೆಗಾರರಿಗೆ ರಫ್ತು ಕೇಂದ್ರದಿಂದ ಯಾವ ನೆರವು ಸಿಗುತ್ತದೆ?",
       qEn: "What support does the Farmer Export Hub provide to local pulse growers?",
       aKn: "ರೈತ ಉತ್ಪಾದಕ ಸಂಘಗಳ (FPO) ಮೂಲಕ ನೇರ ಅಪೆಡಾ (APEDA) ರಫ್ತು ಪರವಾನಗಿ, ಜಿಐ-ಟ್ಯಾಗ್ ಗುಣಮಟ್ಟ ಪ್ರಮಾಣೀಕರಣ, ಆಧುನಿಕ ಸೋಲಾರ್ ಶೀತಲ ಗೋದಾಮು ಸೌಲಭ್ಯ ಮತ್ತು ಮಧ್ಯವರ್ತಿಗಳಿಲ್ಲದೆ ಅಂತಾರಾಷ್ಟ್ರೀಯ ಮಾರುಕಟ್ಟೆಗೆ ನೇರ ಸಂಪರ್ಕ ಕಲ್ಪಿಸಲಾಗುತ್ತದೆ.",
       aEn: "We assist Farmer Producer Organizations (FPOs) with APEDA export licensing, GI-tag compliance, solar cold storage, and direct international buyer linkage to ensure farmers get top dollar without middlemen exploitation.",
@@ -45,8 +45,8 @@ export default function FAQPage() {
       category: "meeting",
       qKn: "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರನ್ನು ಸಾರ್ವಜನಿಕರು ಹೇಗೆ ಭೇಟಿ ಮಾಡಬಹುದು?",
       qEn: "How can citizens meet Shri Harshanand Guttedar for personal grievances?",
-      aKn: "ಆಳಂದ ಮತ್ತು ಕಲಬುರಗಿಯ ಜನಸಂಪರ್ಕ ಕಾರ್ಯಾಲಯದಲ್ಲಿ ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರು ನಿಯಮಿತವಾಗಿ ಸಾರ್ವಜನಿಕರನ್ನು ಭೇಟಿ ಮಾಡುತ್ತಾರೆ. ನಮ್ಮ ಸಹಾಯವಾಣಿ ಸಂಖ್ಯೆ (+91 8472 250148) ಕರೆ ಮಾಡಿ ಅಥವಾ ಈ ವೆಬ್‌ಸೈಟ್‌ನ 'Contact' ಪುಟದ ಮೂಲಕ ಮುಂಚಿತವಾಗಿಯೇ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ನಿಗದಿಪಡಿಸಿಕೊಳ್ಳಬಹುದು.",
-      aEn: "Citizens can meet Shri Harshanand Guttedar during open grievance hours at the Aland or Kalaburagi secretariat. Appointments can be scheduled via helpline (+91 8472 250148) or online via our Contact page.",
+      aKn: "ಆಳಂದಯ ಜನಸಂಪರ್ಕ ಕಾರ್ಯಾಲಯದಲ್ಲಿ ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರು ನಿಯಮಿತವಾಗಿ ಸಾರ್ವಜನಿಕರನ್ನು ಭೇಟಿ ಮಾಡುತ್ತಾರೆ. ನಮ್ಮ ಸಹಾಯವಾಣಿ ಸಂಖ್ಯೆ (+91 8472 250148) ಕರೆ ಮಾಡಿ ಅಥವಾ ಈ ವೆಬ್‌ಸೈಟ್‌ನ 'Contact' ಪುಟದ ಮೂಲಕ ಮುಂಚಿತವಾಗಿಯೇ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ನಿಗದಿಪಡಿಸಿಕೊಳ್ಳಬಹುದು.",
+      aEn: "Citizens can meet Shri Harshanand Guttedar during open grievance hours at the Aland or Aland secretariat. Appointments can be scheduled via helpline (+91 8472 250148) or online via our Contact page.",
     },
     {
       id: "q3",
@@ -61,7 +61,7 @@ export default function FAQPage() {
       category: "youth",
       qKn: "ಯುವಜನರಿಗೆ ಉಚಿತ ಸ್ಪರ್ಧಾತ್ಮಕ ಪರೀಕ್ಷಾ ತರಬೇತಿ ಮತ್ತು ಗ್ರಂಥಾಲಯ ಪ್ರವೇಶ ಹೇಗೆ ಪಡೆಯುವುದು?",
       qEn: "How can students access free competitive exam coaching and digital libraries?",
-      aKn: "ಆಳಂದ ಹಾಗೂ ಕಲಬುರಗಿಯಲ್ಲಿರುವ ನಮ್ಮ ಅಧ್ಯಯನ ಕೇಂದ್ರಗಳಲ್ಲಿ ಕೆಪಿಎಸ್‌ಸಿ, ಯುಪಿಎಸ್‌ಸಿ, ಬ್ಯಾಂಕಿಂಗ್ ಮತ್ತು ಎಸ್‌ಎಸ್‌ಸಿ ಪರೀಕ್ಷೆಗಳ ಪುಸ್ತಕಗಳು ಮತ್ತು ಉಚಿತ ಇಂಟರ್ನೆಟ್ ಸೌಲಭ್ಯವಿದೆ. ಯಾವುದೇ ಶುಲ್ಕವಿಲ್ಲದೆ ನಿಮ್ಮ ಆಧಾರ್ ಕಾರ್ಡ್ ತೋರಿಸಿ ಸದಸ್ಯತ್ವ ಪಡೆಯಬಹುದು.",
+      aKn: "ಆಳಂದಯಲ್ಲಿರುವ ನಮ್ಮ ಅಧ್ಯಯನ ಕೇಂದ್ರಗಳಲ್ಲಿ ಕೆಪಿಎಸ್‌ಸಿ, ಯುಪಿಎಸ್‌ಸಿ, ಬ್ಯಾಂಕಿಂಗ್ ಮತ್ತು ಎಸ್‌ಎಸ್‌ಸಿ ಪರೀಕ್ಷೆಗಳ ಪುಸ್ತಕಗಳು ಮತ್ತು ಉಚಿತ ಇಂಟರ್ನೆಟ್ ಸೌಲಭ್ಯವಿದೆ. ಯಾವುದೇ ಶುಲ್ಕವಿಲ್ಲದೆ ನಿಮ್ಮ ಆಧಾರ್ ಕಾರ್ಡ್ ತೋರಿಸಿ ಸದಸ್ಯತ್ವ ಪಡೆಯಬಹುದು.",
       aEn: "Our modern study libraries provide free digital access, reference books, and mentorship for competitive exams. Membership is 100% free with a simple identity verification.",
     },
     {
@@ -121,7 +121,7 @@ export default function FAQPage() {
             </span>
           </>
         }
-        subtitleKn="ಕಲಬುರಗಿ ತೊಗರಿ ರಫ್ತು, ಕುಂದುಕೊರತೆ ಪರಿಹಾರ, ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರ ಭೇಟಿ ಮತ್ತು ಯುವ ಸೌಲಭ್ಯಗಳ ಕುರಿತಾದ ಸಂಪೂರ್ಣ ಮಾಹಿತಿ."
+        subtitleKn="ಆಳಂದ ತೊಗರಿ ರಫ್ತು, ಕುಂದುಕೊರತೆ ಪರಿಹಾರ, ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರ ಭೇಟಿ ಮತ್ತು ಯುವ ಸೌಲಭ್ಯಗಳ ಕುರಿತಾದ ಸಂಪೂರ್ಣ ಮಾಹಿತಿ."
         subtitleEn="Find clear answers about farmer export support, citizen services, leader meeting schedules, and youth welfare initiatives."
         breadcrumbLabelKn="ಪ್ರಶ್ನೋತ್ತರ (FAQ)"
         breadcrumbLabelEn="FAQ"

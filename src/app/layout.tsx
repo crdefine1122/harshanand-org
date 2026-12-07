@@ -5,11 +5,11 @@ import { LanguageProvider } from "@/context/LanguageContext";
 export const metadata: Metadata = {
   metadataBase: new URL("https://harshanand.org"),
   title: {
-    default: "Harshanand Guttedar | ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ - Official Platform | Aland & Kalaburagi",
+    default: "Harshanand Guttedar | ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ - Official Platform | Aland",
     template: "%s | Harshanand Guttedar | ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ",
   },
   description:
-    "Official platform of Shri Harshanand Guttedar (ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ) - Public Leader, Aland Constituency, Kalaburagi. Dedicated to 24/7 citizen grievance darshan, Aland GI Tur Dal farmer empowerment, youth career opportunities, and rural infrastructure development.",
+    "Official platform of Shri Harshanand Guttedar (ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ) - Public Leader, Aland Constituency. Dedicated to 24/7 citizen grievance darshan, Aland GI Tur Dal farmer empowerment, youth career opportunities, and rural infrastructure development.",
   keywords: [
     "Harshanand Guttedar",
     "ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ",
@@ -18,18 +18,16 @@ export const metadata: Metadata = {
     "ಆಳಂದ",
     "Aland Constituency",
     "ಆಳಂದ ಮತಕ್ಷೇತ್ರ",
-    "Kalaburagi",
-    "ಕಲಬುರಗಿ",
     "Gulbarga",
     "Aland MLA",
     "Subhash Guttedar",
     "Guttedar family Aland",
-    "Kalaburagi Red Gram",
+    "Aland Red Gram",
     "Tur Dal Export",
     "Aland GI Tur Dal",
-    "ಕಲಬುರಗಿ ತೊಗರಿ",
+    "ಆಳಂದ ತೊಗರಿ",
     "ರೈತ ಮಿತ್ರ ಆಳಂದ",
-    "Farmer Guidance Kalaburagi",
+    "Farmer Guidance Aland",
     "Janaspandana Aland",
     "ಜನಸ್ಪಂದನ ಆಳಂದ",
     "Karnataka Leadership",
@@ -66,13 +64,13 @@ export const metadata: Metadata = {
     siteName: "Harshanand Guttedar | ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ",
     title: "Harshanand Guttedar | ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ - Leadership That Delivers Results",
     description:
-      "Official citizen and constituency platform for Shri Harshanand Guttedar. 24/7 grievance redressal, farmer export linkages for Kalaburagi GI Tur Dal, and sustainable rural progress.",
+      "Official citizen and constituency platform for Shri Harshanand Guttedar. 24/7 grievance redressal, farmer export linkages for Aland GI Tur Dal, and sustainable rural progress.",
     images: [
       {
         url: "/images/og-preview.jpg",
         width: 1200,
         height: 630,
-        alt: "Shri Harshanand Guttedar - Official Platform | Aland & Kalaburagi",
+        alt: "Shri Harshanand Guttedar - Official Platform | Aland",
       },
     ],
   },
@@ -80,7 +78,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Harshanand Guttedar | ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ",
     description:
-      "Leadership that delivers results. Dedicated to citizens of Aland & Kalaburagi, and agricultural export growth for farmers.",
+      "Leadership that delivers results. Dedicated to citizens of Aland, and agricultural export growth for farmers.",
     images: ["/images/og-preview.jpg"],
   },
 };
@@ -105,11 +103,11 @@ export default function RootLayout({
         url: "https://harshanand.org",
         image: "https://harshanand.org/images/portrait-harshanand.jpg",
         jobTitle: "Public Leader & Agricultural Reformer",
-        description: "Public Leader serving Aland Constituency and Kalaburagi district with focus on agricultural reform, youth career coaching, and citizen grievance resolution.",
+        description: "Public Leader serving Aland Constituency and Aland district with focus on agricultural reform, youth career coaching, and citizen grievance resolution.",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Aland",
-          addressRegion: "Kalaburagi, Karnataka",
+          addressRegion: "Aland, Karnataka",
           postalCode: "585302",
           addressCountry: "IN",
         },
@@ -125,7 +123,7 @@ export default function RootLayout({
         url: "https://harshanand.org",
         name: "Harshanand Guttedar Official Platform",
         alternateName: "ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅಧಿಕೃತ ಪೋರ್ಟಲ್",
-        description: "Official public leadership platform for Shri Harshanand Guttedar, Aland & Kalaburagi.",
+        description: "Official public leadership platform for Shri Harshanand Guttedar, Aland.",
         publisher: {
           "@id": "https://harshanand.org/#person",
         },

@@ -1,204 +1,136 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import { useLanguage } from "@/context/LanguageContext";
-import { 
-  TrendingUp, 
-  HeartPulse, 
-  GraduationCap, 
-  Landmark, 
-  Building2, 
-  Droplets, 
-  SunMedium, 
-  Briefcase, 
-  ShieldAlert, 
-  Scale, 
-  Sprout, 
-  Users, 
-  ArrowRight, 
-  Phone, 
-  CheckCircle2, 
+import type {
+  InitiativeItemCms,
+  InitiativesCmsBundle,
+} from "@/lib/initiatives-cms-defaults";
+import {
+  TrendingUp,
+  HeartPulse,
+  GraduationCap,
+  Landmark,
+  Building2,
+  Droplets,
+  SunMedium,
+  Briefcase,
+  ShieldAlert,
+  Scale,
+  Sprout,
+  Users,
+  ArrowRight,
+  Phone,
+  CheckCircle2,
   Calendar,
-  Sparkles
+  Sparkles,
+  Home,
+  ChevronRight,
+  X,
 } from "lucide-react";
 
-interface InitiativeItem {
-  id: string;
-  category: "all" | "economy" | "infrastructure" | "education" | "health" | "governance";
-  categoryLabelKn: string;
-  categoryLabelEn: string;
-  icon: React.ElementType;
-  titleKn: string;
-  titleEn: string;
-  descKn: string;
-  descEn: string;
-  badgeKn: string;
-  badgeEn: string;
-}
+const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  TrendingUp,
+  HeartPulse,
+  GraduationCap,
+  Landmark,
+  Building2,
+  Droplets,
+  SunMedium,
+  Briefcase,
+  ShieldAlert,
+  Scale,
+  Sprout,
+  Users,
+};
 
-export default function InitiativesSection() {
+const THEME_CONFIG: Record<
+  string,
+  {
+    topBar: string;
+    cardBg: string;
+    border: string;
+    headerBand: string;
+    iconOrb: string;
+    badge: string;
+    hoverTitle: string;
+    statusDot: string;
+  }
+> = {
+  crimson: {
+    topBar: "from-[#9c0019] via-[#c51628] to-[#e11d48]",
+    cardBg: "from-white via-[#fffafa] to-[#fff1f2]/85",
+    border: "border-[#e5bdba]/75 hover:border-[#9c0019]/50",
+    headerBand: "from-[#9c0019]/10 via-[#ffdad7]/40 to-transparent",
+    iconOrb: "bg-gradient-to-br from-[#9c0019] to-[#c51628] text-white shadow-red-900/20",
+    badge: "bg-[#ffdad7]/70 text-[#9c0019] border-[#e5bdba]",
+    hoverTitle: "group-hover:text-[#9c0019]",
+    statusDot: "bg-[#9c0019]",
+  },
+  emerald: {
+    topBar: "from-[#15803d] via-[#16a34a] to-[#22c55e]",
+    cardBg: "from-white via-[#f9fefb] to-[#ecfdf5]/85",
+    border: "border-emerald-200/80 hover:border-emerald-600/50",
+    headerBand: "from-emerald-100/70 via-emerald-50/40 to-transparent",
+    iconOrb: "bg-gradient-to-br from-[#15803d] to-[#16a34a] text-white shadow-emerald-900/20",
+    badge: "bg-emerald-100/80 text-emerald-900 border-emerald-200",
+    hoverTitle: "group-hover:text-emerald-800",
+    statusDot: "bg-emerald-600",
+  },
+  saffron: {
+    topBar: "from-[#d97706] via-[#f59e0b] to-[#ffc329]",
+    cardBg: "from-white via-[#fffdf7] to-[#fef9e7]/90",
+    border: "border-amber-200/80 hover:border-amber-500/60",
+    headerBand: "from-[#ffc329]/25 via-amber-50/50 to-transparent",
+    iconOrb: "bg-gradient-to-br from-[#d97706] to-[#ffc329] text-[#1e1b19] shadow-amber-900/15",
+    badge: "bg-[#ffc329]/25 text-[#795900] border-amber-300/70",
+    hoverTitle: "group-hover:text-[#854d0e]",
+    statusDot: "bg-[#d97706]",
+  },
+  terracotta: {
+    topBar: "from-[#853108] via-[#c2410c] to-[#ea580c]",
+    cardBg: "from-white via-[#fffaf7] to-[#fff3eb]/90",
+    border: "border-orange-200/80 hover:border-orange-600/50",
+    headerBand: "from-orange-100/70 via-orange-50/40 to-transparent",
+    iconOrb: "bg-gradient-to-br from-[#853108] to-[#c2410c] text-white shadow-orange-900/20",
+    badge: "bg-orange-100/80 text-[#853108] border-orange-200",
+    hoverTitle: "group-hover:text-[#9a3412]",
+    statusDot: "bg-[#c2410c]",
+  },
+  blue: {
+    topBar: "from-[#1d4ed8] via-[#2563eb] to-[#3b82f6]",
+    cardBg: "from-white via-[#f8fbff] to-[#eff6ff]/90",
+    border: "border-blue-200/80 hover:border-blue-600/50",
+    headerBand: "from-blue-100/70 via-blue-50/40 to-transparent",
+    iconOrb: "bg-gradient-to-br from-[#1d4ed8] to-[#2563eb] text-white shadow-blue-900/20",
+    badge: "bg-blue-100/80 text-blue-900 border-blue-200",
+    hoverTitle: "group-hover:text-blue-800",
+    statusDot: "bg-blue-600",
+  },
+  violet: {
+    topBar: "from-[#6d28d9] via-[#7c3aed] to-[#9333ea]",
+    cardBg: "from-white via-[#fcfaff] to-[#f5f3ff]/90",
+    border: "border-violet-200/80 hover:border-violet-600/50",
+    headerBand: "from-violet-100/70 via-violet-50/40 to-transparent",
+    iconOrb: "bg-gradient-to-br from-[#6d28d9] to-[#7c3aed] text-white shadow-violet-900/20",
+    badge: "bg-violet-100/80 text-violet-900 border-violet-200",
+    hoverTitle: "group-hover:text-violet-800",
+    statusDot: "bg-violet-600",
+  },
+};
+
+export default function InitiativesSection({
+  initialData,
+}: {
+  initialData: InitiativesCmsBundle;
+}) {
   const { language } = useLanguage();
+  const { settings, items } = initialData;
   const [activeTab, setActiveTab] = useState<string>("all");
-
-  const initiatives: InitiativeItem[] = [
-    {
-      id: "economic-prosperity",
-      category: "economy",
-      categoryLabelKn: "ಆರ್ಥಿಕತೆ",
-      categoryLabelEn: "Economy",
-      icon: TrendingUp,
-      titleKn: "ಆರ್ಥಿಕ ಸಮೃದ್ಧಿ & ಕೃಷಿ ವಾಣಿಜ್ಯ",
-      titleEn: "Economic prosperity",
-      descKn: "ಕಲಬುರಗಿಯ ಸ್ಥಳೀಯ ವ್ಯಾಪಾರಿಗಳಿಗೆ ನೆರವು, ಕೃಷಿ ಸಂಸ್ಕರಣಾ ಕೈಗಾರಿಕೆಗಳಿಗೆ ಹೂಡಿಕೆ ಆಕರ್ಷಣೆ ಮತ್ತು ಉನ್ನತ ಗುಣಮಟ್ಟದ ಸ್ಥಳೀಯ ಉದ್ಯೋಗ ಸೃಷ್ಟಿ.",
-      descEn: "We will support local businesses, encourage agro-industrial investment, and create quality employment across Kalaburagi.",
-      badgeKn: "ಕೃಷಿ ಆರ್ಥಿಕತೆ",
-      badgeEn: "Agro-Economy",
-    },
-    {
-      id: "affordable-healthcare",
-      category: "health",
-      categoryLabelKn: "ಆರೋಗ್ಯ",
-      categoryLabelEn: "Healthcare",
-      icon: HeartPulse,
-      titleKn: "ಉಚಿತ & ಗುಣಮಟ್ಟದ ಗ್ರಾಮೀಣ ಆರೋಗ್ಯ",
-      titleEn: "Affordable healthcare",
-      descKn: "ಗ್ರಾಮೀಣ ಭಾಗದ ಜನರಿಗೆ ಸಂಚಾರಿ ಆಸ್ಪತ್ರೆಗಳು, ಪ್ರಾಥಮಿಕ ಆರೋಗ್ಯ ಕೇಂದ್ರಗಳ ಉನ್ನತೀಕರಣ ಮತ್ತು ಉಚಿತ ಔಷಧ ವಿತರಣೆ.",
-      descEn: "We are committed to expanding access to quality healthcare, modern mobile rural clinics, and ensuring families thrive.",
-      badgeKn: "ಸಂಚಾರಿ ಆಸ್ಪತ್ರೆ",
-      badgeEn: "Mobile Clinics",
-    },
-    {
-      id: "education-excellence",
-      category: "education",
-      categoryLabelKn: "ಶಿಕ್ಷಣ",
-      categoryLabelEn: "Education",
-      icon: GraduationCap,
-      titleKn: "ಗುಣಮಟ್ಟದ ಶಿಕ್ಷಣ & ಮಾದರಿ ಶಾಲೆಗಳು",
-      titleEn: "Education excellence",
-      descKn: "ಸರ್ಕಾರಿ ಶಾಲೆಗಳಲ್ಲಿ ಡಿಜಿಟಲ್ ಸ್ಮಾರ್ಟ್ ತರಗತಿಗಳು, ವಿಜ್ಞಾನ ಪ್ರಯೋಗಾಲಯಗಳು ಮತ್ತು ಗ್ರಾಮೀಣ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಉಚಿತ ಶಾಲಾ ಬಸ್ ಸೌಲಭ್ಯ.",
-      descEn: "Upgrading government schools with digital learning tools, modern science labs, and free transport support for rural students.",
-      badgeKn: "ಸ್ಮಾರ್ಟ್ ಶಾಲೆ",
-      badgeEn: "Smart Schools",
-    },
-    {
-      id: "government-reform",
-      category: "governance",
-      categoryLabelKn: "ಆಡಳಿತ",
-      categoryLabelEn: "Governance",
-      icon: Landmark,
-      titleKn: "ಆಡಳಿತ ಸುಧಾರಣೆ & ದಕ್ಷತೆ",
-      titleEn: "Government reform",
-      descKn: "ಸಾರ್ವಜನಿಕ ಸೇವೆಗಳಲ್ಲಿ ವಿಳಂಬ ತಪ್ಪಿಸುವುದು, ಅನಗತ್ಯ ಮಧ್ಯವರ್ತಿಗಳ ನಿರ್ಮೂಲನೆ ಮತ್ತು ತ್ವರಿತ ಕಡತ ವಿಲೇವಾರಿ ಖಾತರಿ.",
-      descEn: "Reducing administrative inefficiency, increasing public service speed, and ensuring prompt, corruption-free file clearance.",
-      badgeKn: "ದಕ್ಷ ಸೇವೆ",
-      badgeEn: "Efficiency",
-    },
-    {
-      id: "public-safety",
-      category: "governance",
-      categoryLabelKn: "ಭದ್ರತೆ",
-      categoryLabelEn: "Safety",
-      icon: ShieldAlert,
-      titleKn: "ಸಾರ್ವಜನಿಕ ಸುರಕ್ಷತೆ & ಮಹಿಳಾ ರಕ್ಷಣೆ",
-      titleEn: "Public safety & security",
-      descKn: "ಪ್ರಮುಖ ಸಾರ್ವಜನಿಕ ಸ್ಥಳಗಳಲ್ಲಿ ಸಿಸಿಟಿವಿ ಕಣ್ಗಾವಲು, ಮಹಿಳಾ ಸುರಕ್ಷತಾ ಸಹಾಯವಾಣಿ ಮತ್ತು ಶಾಂತಿ ಸುವ್ಯವಸ್ಥೆ ಕಾಪಾಡುವ ಕ್ರಮಗಳು.",
-      descEn: "We will work to create safer communities through modern surveillance, dedicated women's helplines, and prompt response teams.",
-      badgeKn: "24/7 ಕಣ್ಗಾವಲು",
-      badgeEn: "24/7 Safety",
-    },
-    {
-      id: "government-transparency",
-      category: "governance",
-      categoryLabelKn: "ಆಡಳಿತ",
-      categoryLabelEn: "Transparency",
-      icon: Scale,
-      titleKn: "ಪಾರದರ್ಶಕ ಜನಸಂಪರ್ಕ & ಹೊಣೆಗಾರಿಕೆ",
-      titleEn: "Government transparency",
-      descKn: "ಸಾರ್ವಜನಿಕ ಅನುದಾನ ಬಳಕೆಯ ಮುಕ್ತ ವರದಿ, ನಿಯಮಿತ ಗ್ರಾಮ ಸಭೆಗಳು ಮತ್ತು ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರ ನೇರ ಜನಸಂಪರ್ಕ ಕಚೇರಿ.",
-      descEn: "Strengthening accountability, ethical leadership, open developmental audits, and direct citizen access to the leader's office.",
-      badgeKn: "ಮುಕ್ತ ಲೆಕ್ಕಪರಿಶೋಧನೆ",
-      badgeEn: "Open Audits",
-    },
-    {
-      id: "infrastructure",
-      category: "infrastructure",
-      categoryLabelKn: "ಮೂಲಸೌಕರ್ಯ",
-      categoryLabelEn: "Infrastructure",
-      icon: Building2,
-      titleKn: "ಗ್ರಾಮೀಣ ರಸ್ತೆಗಳು & ಸಂಪರ್ಕ ಕ್ರಾಂತಿ",
-      titleEn: "Infrastructure",
-      descKn: "ಪ್ರತಿ ಹಳ್ಳಿಯನ್ನು ಸಂಪರ್ಕಿಸುವ ಸುಸಜ್ಜಿತ ಡಾಂಬರು ರಸ್ತೆಗಳು, ಸೇತುವೆ ನಿರ್ಮಾಣ, ನಿರಂತರ ವಿದ್ಯುತ್ ಮತ್ತು ಹೈ-ಸ್ಪೀಡ್ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ.",
-      descEn: "Investing in all-weather village roads, durable bridges, round-the-clock utilities, and digital broadband connectivity.",
-      badgeKn: "ಸರ್ವಋತು ರಸ್ತೆಗಳು",
-      badgeEn: "All-Weather Roads",
-    },
-    {
-      id: "community-empowerment",
-      category: "health",
-      categoryLabelKn: "ಸಮುದಾಯ",
-      categoryLabelEn: "Community",
-      icon: Users,
-      titleKn: "ಸ್ತ್ರೀಶಕ್ತಿ & ಸಮುದಾಯ ಸಬಲೀಕರಣ",
-      titleEn: "Community empowerment",
-      descKn: "ಮಹಿಳಾ ಸ್ವಸಹಾಯ ಸಂಘಗಳಿಗೆ ಬಡ್ಡಿರಹಿತ ಆರ್ಥಿಕ ನೆರವು, ಗುಡಿ ಕೈಗಾರಿಕೆಗಳಿಗೆ ಪ್ರೋತ್ಸಾಹ ಮತ್ತು ಸಮುದಾಯ ಭವನಗಳ ನಿರ್ಮಾಣ.",
-      descEn: "Supporting local women's self-help groups through micro-capital, village craft incubation, and community centers.",
-      badgeKn: "ಸ್ತ್ರೀಶಕ್ತಿ ಸಂಘಗಳು",
-      badgeEn: "Women SHGs",
-    },
-    {
-      id: "energy-independence",
-      category: "economy",
-      categoryLabelKn: "ಇಂಧನ",
-      categoryLabelEn: "Energy",
-      icon: SunMedium,
-      titleKn: "ಸೌರ ವಿದ್ಯುತ್ & ಹಸಿರು ಇಂಧನ",
-      titleEn: "Energy independence",
-      descKn: "ರೈತರ ಪಂಪ್‌ಸೆಟ್‌ಗಳಿಗೆ ಸೋಲಾರ್ ವಿದ್ಯುತ್ ಸಬ್ಸಿಡಿ, ಸಾರ್ವಜನಿಕ ಕಟ್ಟಡಗಳಿಗೆ ಸೌರಫಲಕ ಅಳವಡಿಕೆ ಮತ್ತು ನಿರಂತರ ಕೃಷಿ ವಿದ್ಯುತ್.",
-      descEn: "Investing in reliable solar agricultural pump subsidies and clean energy microgrids that strengthen farm power security.",
-      badgeKn: "ಸೋಲಾರ್ ಪಂಪ್‌ಸೆಟ್",
-      badgeEn: "Solar Pumps",
-    },
-    {
-      id: "youth-opportunity",
-      category: "education",
-      categoryLabelKn: "ಯುವಜನತೆ",
-      categoryLabelEn: "Youth",
-      icon: Briefcase,
-      titleKn: "ಯುವ ಉದ್ಯೋಗಾವಕಾಶ & ಸ್ಪರ್ಧಾತ್ಮಕ ತರಬೇತಿ",
-      titleEn: "Youth opportunity",
-      descKn: "ಕೆಪಿಎಸ್‌ಸಿ, ಯುಪಿಎಸ್‌ಸಿ ಪರೀಕ್ಷೆಗಳಿಗೆ ಉಚಿತ ಮಾರ್ಗದರ್ಶನ ಕೇಂದ್ರಗಳು, ಸುಸಜ್ಜಿತ ಗ್ರಂಥಾಲಯಗಳು ಮತ್ತು ಬೃಹತ್ ಉದ್ಯೋಗ ಮೇಳಗಳು.",
-      descEn: "Creating free career coaching hubs for competitive exams, modern study libraries, and large-scale regional job fairs.",
-      badgeKn: "ಉಚಿತ ತರಬೇತಿ",
-      badgeEn: "Free Coaching",
-    },
-    {
-      id: "clean-water-irrigation",
-      category: "infrastructure",
-      categoryLabelKn: "ಜಲಸಂಪನ್ಮೂಲ",
-      categoryLabelEn: "Water",
-      icon: Droplets,
-      titleKn: "ಶುದ್ಧ ಕುಡಿಯುವ ನೀರು & ಕೆರೆ ಅಭಿವೃದ್ಧಿ",
-      titleEn: "Clean drinking water & lakes",
-      descKn: "ಪ್ರತಿ ಮನೆಗೂ ಜಲಜೀವನ್ ನಲ್ಲಿ ನೀರು, ಶುದ್ಧ ಕುಡಿಯುವ ನೀರಿನ ಶುದ್ಧೀಕರಣ ಘಟಕಗಳು ಮತ್ತು ಐತಿಹಾಸಿಕ ಕೆರೆ-ಬಾವಿಗಳ ಹೂಳೆತ್ತುವ ಯೋಜನೆ.",
-      descEn: "Ensuring pure piped drinking water in every village, installing community RO plants, and desilting historical water bodies.",
-      badgeKn: "ಜಲ ಸಂರಕ್ಷಣೆ",
-      badgeEn: "Water Mission",
-    },
-    {
-      id: "tur-dal-export",
-      category: "economy",
-      categoryLabelKn: "ರೈತರು",
-      categoryLabelEn: "Farmer Export",
-      icon: Sprout,
-      titleKn: "ಕಲಬುರಗಿ ತೊಗರಿ ರಫ್ತು ಕೇಂದ್ರ",
-      titleEn: "GI Tur Dal export mission",
-      descKn: "ಜಿಐ ಮಾನ್ಯತೆಯುಳ್ಳ ತೊಗರಿ ಬೆಳೆಗೆ ಜಾಗತಿಕ ಮಾರುಕಟ್ಟೆ, ದಲ್ಲಾಳಿಗಳ ಹಾವಳಿ ಮುಕ್ತ ನೇರ ಖರೀದಿ ಮತ್ತು ಆಧುನಿಕ ಶೀತಲ ಗೋದಾಮುಗಳು.",
-      descEn: "Elevating Kalaburagi's GI-tagged red gram to global markets with direct port connectivity and modern cold-storage facilities.",
-      badgeKn: "ರಫ್ತು ಮಂಡಿ",
-      badgeEn: "Global Trade",
-    },
-  ];
+  const [selectedItem, setSelectedItem] = useState<InitiativeItemCms | null>(null);
 
   const filterTabs = [
     { id: "all", labelKn: "ಎಲ್ಲಾ ಯೋಜನೆಗಳು", labelEn: "All Initiatives" },
@@ -209,208 +141,364 @@ export default function InitiativesSection() {
     { id: "governance", labelKn: "ಪಾರದರ್ಶಕ ಆಡಳಿತ", labelEn: "Governance" },
   ];
 
-  const filteredInitiatives = activeTab === "all" 
-    ? initiatives 
-    : initiatives.filter((item) => item.category === activeTab);
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: items.length };
+    for (const item of items) {
+      counts[item.category] = (counts[item.category] || 0) + 1;
+    }
+    return counts;
+  }, [items]);
+
+  const filteredInitiatives =
+    activeTab === "all"
+      ? items
+      : items.filter((item) => item.category === activeTab);
 
   return (
-    <section
-      id="initiatives"
-      className="relative z-10 bg-white text-slate-900 py-16 sm:py-24 lg:py-28 border-t border-slate-100"
-      aria-label="Development Initiatives Section"
-    >
-      <div className="w-full px-5 sm:px-8 md:px-10 lg:px-12 xl:px-16 2xl:px-20 max-w-7xl mx-auto">
-        
-        {/* =========================================================
-            1. SECTION HEADER
-            ========================================================= */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
-          <span className="text-xs sm:text-sm font-bold tracking-widest text-slate-800 uppercase flex items-center gap-1.5 mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#b91c1c]" />
-            {language === "kn" ? "ಅಭಿವೃದ್ಧಿ ಯೋಜನೆಗಳು" : "DEVELOPMENT INITIATIVES"}
-          </span>
+    <main className="min-h-screen bg-[#fff8f5] text-[#1e1b19] relative overflow-x-hidden">
+      <Navbar />
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-4">
-            {language === "kn" ? (
-              <>
-                ಕಲಬುರಗಿಯ ಸಮಗ್ರ ಪ್ರಗತಿಗಾಗಿ{" "}
-                <span className="block mt-1">ನಮ್ಮ ಅಭಿವೃದ್ಧಿ ಯೋಜನೆಗಳು</span>
-              </>
-            ) : (
-              <>
-                Transformative Initiatives for{" "}
-                <span className="block mt-1">Kalaburagi&apos;s Future</span>
-              </>
-            )}
-          </h2>
+      {/* =====================================================================
+          1. ADMIN-MANAGED INITIATIVES HERO BANNER
+          ===================================================================== */}
+      <section
+        className="relative pt-28 sm:pt-32 lg:pt-34 pb-10 sm:pb-12 text-white overflow-hidden"
+        style={{
+          background:
+            "linear-gradient(135deg, rgba(20,5,5,0.98) 0%, rgba(65,15,10,0.96) 30%, rgba(125,14,26,0.92) 65%, rgba(18,5,7,0.99) 100%)",
+        }}
+        aria-label="Initiatives Hero Banner"
+      >
+        <div
+          className="absolute top-0 left-1/4 w-[600px] h-[350px] pointer-events-none select-none"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 20%, rgba(255, 195, 41, 0.22) 0%, transparent 70%)",
+          }}
+        />
 
-          <p className="text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed">
-            {language === "kn"
-              ? "ಶ್ರೀ ಹರ್ಷಾನಂದ ಗುತ್ತೇದಾರ ಅವರ ನೇತೃತ್ವದಲ್ಲಿ ಪ್ರತಿಯೊಂದು ವರ್ಗದ ನಾಗರಿಕರ ಬದುಕು ಸುಧಾರಿಸಲು, ಹಳ್ಳಿಗಳ ಮೂಲಸೌಕರ್ಯ ಬಲಪಡಿಸಲು ಮತ್ತು ಪಾರದರ್ಶಕ ಆಡಳಿತ ನೀಡಲು ರೂಪಿಸಲಾದ ಕಾರ್ಯಕ್ರಮಗಳು."
-              : "Strategic, accountable development programs designed by Harshanand Guttedar to uplift every community, strengthen infrastructure, and empower rural livelihoods."}
-          </p>
+        <div className="w-[95%] max-w-[1440px] mx-auto relative z-10">
+          <nav aria-label="Breadcrumb" className="mb-6">
+            <ol className="flex items-center gap-2 text-xs sm:text-sm font-medium text-white/70">
+              <li>
+                <Link
+                  href="/"
+                  className="hover:text-[#ffc329] inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <Home className="w-3.5 h-3.5 text-[#ffc329]" />
+                  <span>{language === "kn" ? "ಮುಖಪುಟ" : "Home"}</span>
+                </Link>
+              </li>
+              <li>
+                <ChevronRight className="w-3.5 h-3.5 text-white/40" />
+              </li>
+              <li className="text-[#ffc329] font-semibold" aria-current="page">
+                {language === "kn" ? "ಅಭಿವೃದ್ಧಿ ಯೋಜನೆಗಳು" : "Development Initiatives"}
+              </li>
+            </ol>
+          </nav>
+
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-bold text-[#ffe8a3] mb-4">
+              <Sparkles className="w-3.5 h-3.5 text-[#ffc329]" />
+              <span>{language === "kn" ? settings.hero_badge_kn : settings.hero_badge_en}</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.15] mb-4">
+              {language === "kn" ? settings.hero_title_kn : settings.hero_title_en}{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffc329] via-[#ffe699] to-[#ff758f]">
+                {language === "kn" ? settings.hero_highlight_kn : settings.hero_highlight_en}
+              </span>
+            </h1>
+
+            <p className="text-white/85 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
+              {language === "kn" ? settings.hero_subtitle_kn : settings.hero_subtitle_en}
+            </p>
+          </div>
         </div>
+      </section>
 
-        {/* =========================================================
-            2. INTERACTIVE CATEGORY FILTER TABS
-            ========================================================= */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-10 sm:mb-14">
-          {filterTabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all shrink-0 cursor-pointer ${
-                activeTab === tab.id
-                  ? "bg-slate-900 text-white shadow-md shadow-slate-900/20"
-                  : "bg-slate-100 hover:bg-slate-200/80 text-slate-700 border border-slate-200/80"
-              }`}
-            >
-              {language === "kn" ? tab.labelKn : tab.labelEn}
-            </button>
-          ))}
-        </div>
+      {/* =====================================================================
+          2. REDESIGNED INITIATIVES SHOWCASE & FILTERABLE PROGRAM CARDS
+          ===================================================================== */}
+      <section
+        id="initiatives"
+        className="relative z-10 bg-gradient-to-b from-[#fff8f5] via-[#faf0ea] to-[#fff8f5] py-14 sm:py-20 lg:py-24 overflow-hidden"
+        aria-label="Development Initiatives Section"
+      >
+        <div
+          className="absolute inset-0 opacity-[0.035] pointer-events-none"
+          style={{
+            backgroundImage: "radial-gradient(#9c0019 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
+        <div className="absolute -top-20 right-0 w-80 h-80 rounded-full bg-[#ffc329]/15 blur-3xl pointer-events-none" />
 
-        {/* =========================================================
-            3. INITIATIVES GRID (Exact Reference Screenshot 2: 3-Column Multi-Row)
-            ========================================================= */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 mb-20 sm:mb-24">
-          {filteredInitiatives.map((item) => (
-            <div
-              key={item.id}
-              className="rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white p-7 sm:p-8 shadow-sm hover:shadow-xl hover:border-slate-400/80 transition-all duration-300 flex flex-col justify-between group"
-            >
-              <div>
-                {/* Top Row: Clean Outline Icon + Category Tag */}
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-800 group-hover:scale-105 group-hover:bg-slate-900 group-hover:text-amber-400 group-hover:border-slate-900 transition-all duration-300 shadow-xs">
-                    <item.icon className="w-5 h-5 sm:w-6 sm:h-6" />
+        <div className="w-[95%] max-w-[1440px] mx-auto relative z-10">
+          {/* Header */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10 sm:mb-12">
+            <div className="lg:col-span-7 space-y-2.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#9c0019]/10 border border-[#9c0019]/20 text-[11px] font-bold tracking-widest text-[#9c0019] uppercase">
+                <Sparkles className="w-3 h-3 text-[#c51628]" />
+                <span>
+                  {language === "kn" ? settings.section_eyebrow_kn : settings.section_eyebrow_en}
+                </span>
+              </span>
+
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#1e1b19] tracking-tight leading-[1.15]">
+                {language === "kn" ? settings.section_title_kn : settings.section_title_en}{" "}
+                <span className="block mt-1 text-[#9c0019]">
+                  {language === "kn"
+                    ? settings.section_highlight_kn
+                    : settings.section_highlight_en}
+                </span>
+              </h2>
+              <div className="h-1 w-20 rounded-full bg-gradient-to-r from-[#9c0019] via-[#c51628] to-[#ffc329]" />
+            </div>
+
+            <p className="lg:col-span-5 text-[#5c403e] text-sm sm:text-base leading-relaxed">
+              {language === "kn" ? settings.section_subtitle_kn : settings.section_subtitle_en}
+            </p>
+          </div>
+
+          {/* Interactive Category Filter Pills with Live Counts */}
+          <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-3 mb-10">
+            {filterTabs.map((tab) => {
+              const isActive = activeTab === tab.id;
+              const count = categoryCounts[tab.id] || 0;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer flex items-center gap-2 border ${
+                    isActive
+                      ? "bg-[#9c0019] text-white border-[#9c0019] shadow-md shadow-red-900/20"
+                      : "bg-white hover:bg-[#fff1f2] text-[#1e1b19] border-[#e5bdba]"
+                  }`}
+                >
+                  <span>{language === "kn" ? tab.labelKn : tab.labelEn}</span>
+                  <span
+                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
+                      isActive ? "bg-[#ffc329] text-[#1e1b19]" : "bg-[#faf2ee] text-[#9c0019]"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Redesigned Program Showcase Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 mb-16 sm:mb-20">
+            {filteredInitiatives.map((item, idx) => {
+              const theme = THEME_CONFIG[item.accent_theme] || THEME_CONFIG.crimson;
+              const Icon = ICON_MAP[item.icon_name] || Landmark;
+
+              return (
+                <div
+                  key={item.id}
+                  onClick={() => setSelectedItem(item)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedItem(item);
+                    }
+                  }}
+                  className={`group relative overflow-hidden rounded-3xl bg-gradient-to-br ${theme.cardBg} border ${theme.border} shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between cursor-pointer`}
+                >
+                  {/* Top Vibrant Gradient Strip */}
+                  <div className={`absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${theme.topBar} z-20`} />
+
+                  <div>
+                    {/* Either Visual Banner Image OR Colored Editorial Split Band */}
+                    {item.image_url ? (
+                      <div className="relative h-44 w-full overflow-hidden">
+                        <img
+                          src={item.image_url}
+                          alt={language === "kn" ? item.title_kn : item.title_en}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#1a0509]/85 via-[#1a0509]/25 to-transparent" />
+
+                        <div className="absolute bottom-3.5 inset-x-5 flex items-end justify-between gap-2">
+                          <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shadow-lg ${theme.iconOrb}`}>
+                            <Icon className="w-5 h-5" />
+                          </div>
+                          <span className="px-3 py-1 rounded-full bg-white/95 text-[#1e1b19] text-[10px] font-extrabold uppercase tracking-wider shadow-xs">
+                            {language === "kn" ? item.badge_kn : item.badge_en}
+                          </span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className={`relative px-6 pt-7 pb-5 bg-gradient-to-r ${theme.headerBand} border-b border-[#e9e1dd]/60 flex items-center justify-between gap-3`}>
+                        <div className="flex items-center gap-3">
+                          <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-md ${theme.iconOrb}`}>
+                            <Icon className="w-5 h-5" />
+                          </div>
+                          <span className={`px-3 py-1 rounded-full border text-[10px] font-extrabold uppercase tracking-wider ${theme.badge}`}>
+                            {language === "kn" ? item.badge_kn : item.badge_en}
+                          </span>
+                        </div>
+                        <span className="text-3xl font-black text-[#1e1b19]/10 font-mono select-none">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+                    )}
+
+                    {/* Body Content */}
+                    <div className="p-6 space-y-2.5">
+                      <h3
+                        className={`text-lg sm:text-xl font-extrabold text-[#1e1b19] tracking-tight leading-snug transition-colors ${theme.hoverTitle}`}
+                      >
+                        {language === "kn" ? item.title_kn : item.title_en}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-[#5c403e] leading-relaxed">
+                        {language === "kn" ? item.description_kn : item.description_en}
+                      </p>
+                    </div>
                   </div>
 
-                  <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                    {language === "kn" ? item.badgeKn : item.badgeEn}
-                  </span>
+                  {/* Card Footer */}
+                  <div className="px-6 py-4 border-t border-[#e9e1dd]/80 bg-white/60 flex items-center justify-between text-xs font-bold">
+                    <span className="inline-flex items-center gap-2 text-[#1e1b19]">
+                      <span className={`w-2 h-2 rounded-full ${theme.statusDot}`} />
+                      <span>
+                        {language === "kn" ? item.status_label_kn : item.status_label_en}
+                      </span>
+                    </span>
+
+                    <span className="inline-flex items-center gap-1 text-[#9c0019] group-hover:translate-x-1 transition-transform">
+                      <span>{language === "kn" ? "ವಿವರ" : "Details"}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
                 </div>
+              );
+            })}
+          </div>
 
-                {/* Title */}
-                <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3 group-hover:text-[#b91c1c] transition-colors">
-                  {language === "kn" ? item.titleKn : item.titleEn}
-                </h3>
+          {/* =====================================================================
+              3. HIGH-IMPACT CITIZEN CTA BANNER (ADMIN CONTROLLED)
+              ===================================================================== */}
+          <div className="relative rounded-3xl p-8 sm:p-12 lg:p-14 bg-gradient-to-br from-[#28070d] via-[#5c0815] to-[#1e1b19] text-white border border-[#ffc329]/30 shadow-2xl overflow-hidden text-center">
+            <div className="absolute -top-24 left-1/4 w-96 h-96 bg-[#ffc329]/15 rounded-full blur-3xl pointer-events-none" />
 
-                {/* Description */}
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                  {language === "kn" ? item.descKn : item.descEn}
-                </p>
+            <div className="relative z-10 max-w-2xl mx-auto space-y-5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ffc329]/20 border border-[#ffc329]/35 text-[#ffc329] text-xs font-bold">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>{language === "kn" ? "ಆಳಂದ 2030 ಸಂಕಲ್ಪ" : "Citizen First • Aland 2030"}</span>
               </div>
 
-              {/* Bottom Subtle Status Indicator */}
-              <div className="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
-                <span className="flex items-center gap-1.5 text-emerald-700">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>{language === "kn" ? "ಸಕ್ರಿಯ ಯೋಜನೆ" : "Active Priority"}</span>
+              <h3 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+                {language === "kn" ? settings.cta_title_kn : settings.cta_title_en}{" "}
+                <span className="text-[#ffc329]">
+                  {language === "kn" ? settings.cta_highlight_kn : settings.cta_highlight_en}
                 </span>
-                <span className="text-slate-400 group-hover:translate-x-1 group-hover:text-slate-900 transition-all">
-                  &rarr;
-                </span>
+              </h3>
+
+              <p className="text-xs sm:text-base text-[#fff8f5]/80 leading-relaxed max-w-xl mx-auto">
+                {language === "kn" ? settings.cta_subtitle_kn : settings.cta_subtitle_en}
+              </p>
+
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Link
+                  href={settings.cta_button_href || "/contact"}
+                  className="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#ffc329] to-[#f59e0b] hover:from-[#fde68a] hover:to-[#ffc329] text-[#1e1b19] font-extrabold text-xs sm:text-sm shadow-lg inline-flex items-center gap-2 transition-all"
+                >
+                  <Calendar className="w-4 h-4" />
+                  <span>{language === "kn" ? settings.cta_button_kn : settings.cta_button_en}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+
+                <a
+                  href={`tel:${settings.cta_helpline.replace(/\s+/g, "")}`}
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#ffe8a3] hover:text-white transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-[#ffc329]" />
+                  <span>Office Helpline: {settings.cta_helpline}</span>
+                </a>
               </div>
             </div>
-          ))}
+          </div>
         </div>
+      </section>
 
-        {/* =========================================================
-            4. HIGH-IMPACT CITIZEN CTA BANNER (Exact Reference Screenshot 1)
-            With balanced circular emblems on left and right, double-pill button, & phone helpline
-            ========================================================= */}
-        <div className="relative rounded-3xl p-8 sm:p-12 lg:p-16 border border-slate-200/90 shadow-2xl bg-white overflow-hidden text-center">
-          
-          {/* Subtle Ambient Background Flare */}
-          <div className="absolute inset-0 bg-radial from-amber-50/60 via-transparent to-transparent pointer-events-none" />
+      {/* Initiative Program Details Modal */}
+      {selectedItem && (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setSelectedItem(null)}
+        >
+          <div
+            className="relative w-full max-w-xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#e5bdba]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedItem(null)}
+              className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/65 text-white hover:bg-[#9c0019] flex items-center justify-center cursor-pointer"
+              aria-label="Close modal"
+            >
+              <X className="w-4 h-4" />
+            </button>
 
-          {/* LEFT CIRCULAR VISUAL EMBLEM (Screenshot 1 Balanced Element) */}
-          <div className="hidden lg:flex absolute left-8 xl:left-14 top-1/2 -translate-y-1/2 items-center justify-center pointer-events-none select-none">
-            <div className="relative w-40 h-40 xl:w-48 xl:h-48 rounded-full border-4 border-dashed border-amber-300/80 p-3 animate-spin-slow">
-              <div className="w-full h-full rounded-full bg-gradient-to-tr from-amber-100 via-red-50 to-amber-50 border border-amber-200 flex flex-col items-center justify-center p-3 text-center shadow-inner">
-                <span className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-400 via-red-500 to-amber-500 p-[2px] shadow-sm flex items-center justify-center mb-1">
-                  <span className="w-full h-full rounded-full bg-black flex items-center justify-center text-amber-400 font-extrabold text-sm">ಹ</span>
+            {selectedItem.image_url && (
+              <img
+                src={selectedItem.image_url}
+                alt={language === "kn" ? selectedItem.title_kn : selectedItem.title_en}
+                className="w-full h-56 object-cover"
+              />
+            )}
+
+            <div className="p-6 sm:p-8 space-y-4">
+              <div className="flex items-center gap-2">
+                <span className="px-3 py-1 rounded-full bg-[#ffdad7]/70 text-[#9c0019] border border-[#e5bdba] text-xs font-bold">
+                  {language === "kn" ? selectedItem.badge_kn : selectedItem.badge_en}
                 </span>
-                <span className="text-[10px] font-black uppercase tracking-wider text-slate-800">
-                  {language === "kn" ? "ಜನಸೇವೆಯ ಸಂಕಲ್ಪ" : "Citizen First"}
+                <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
+                  {language === "kn"
+                    ? selectedItem.status_label_kn
+                    : selectedItem.status_label_en}
                 </span>
-                <span className="text-[9px] text-red-700 font-bold">★★★★★</span>
+              </div>
+
+              <h3 className="text-2xl font-black text-[#1e1b19] leading-tight">
+                {language === "kn" ? selectedItem.title_kn : selectedItem.title_en}
+              </h3>
+
+              <p className="text-sm text-[#5c403e] leading-relaxed">
+                {language === "kn"
+                  ? selectedItem.description_kn
+                  : selectedItem.description_en}
+              </p>
+
+              <div className="pt-4 border-t border-[#e9e1dd] flex flex-wrap gap-3">
+                <Link
+                  href="/portal"
+                  className="px-5 py-2.5 rounded-full bg-[#9c0019] hover:bg-[#c51628] text-white text-xs font-bold inline-flex items-center gap-2"
+                >
+                  <span>{language === "kn" ? "ಸಲಹೆ / ಅರ್ಜಿ ಸಲ್ಲಿಸಿ" : "Submit Input / Petition"}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  href="/contact"
+                  className="px-5 py-2.5 rounded-full bg-[#faf2ee] hover:bg-[#e9e1dd] text-[#1e1b19] text-xs font-bold"
+                >
+                  {language === "kn" ? "ಕಚೇರಿ ಸಂಪರ್ಕಿಸಿ" : "Contact Office"}
+                </Link>
               </div>
             </div>
           </div>
-
-          {/* RIGHT CIRCULAR VISUAL EMBLEM (Screenshot 1 Balanced Element) */}
-          <div className="hidden lg:flex absolute right-8 xl:right-14 top-1/2 -translate-y-1/2 items-center justify-center pointer-events-none select-none">
-            <div className="relative w-40 h-40 xl:w-48 xl:h-48 rounded-full border-4 border-dashed border-emerald-300/80 p-3">
-              <div className="w-full h-full rounded-full bg-gradient-to-tr from-emerald-50 via-lime-50 to-white border border-emerald-200 flex flex-col items-center justify-center p-3 text-center shadow-inner">
-                <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center mb-1 shadow-sm">
-                  <Sparkles className="w-5 h-5 text-amber-300" />
-                </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-900">
-                  {language === "kn" ? "ಕಲಬುರಗಿ 2030" : "Vision 2030"}
-                </span>
-                <span className="text-[9px] text-emerald-700 font-bold">100% Focused</span>
-              </div>
-            </div>
-          </div>
-
-          {/* CENTER CONTENT */}
-          <div className="relative z-10 max-w-2xl mx-auto space-y-5">
-            
-            {/* Big Headline (Screenshot 1 Match) */}
-            <h3 className="text-2xl sm:text-4xl lg:text-[42px] font-black text-slate-900 tracking-tight leading-[1.2]">
-              {language === "kn" ? (
-                <>
-                  ಕಲಬುರಗಿಯ ಸಮಗ್ರ ಪ್ರಗತಿಯಲ್ಲಿ{" "}
-                  <span className="text-[#b91c1c]">ಜೊತೆಯಾಗಲು ಸಿದ್ಧರಿದ್ದೀರಾ?</span>
-                </>
-              ) : (
-                <>
-                  Ready to build a stronger{" "}
-                  <span className="text-[#b91c1c]">Kalaburagi together?</span>
-                </>
-              )}
-            </h3>
-
-            {/* Subtitle */}
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-lg mx-auto">
-              {language === "kn"
-                ? "ನಿಮ್ಮ ವಾರ್ಡ್ ಅಥವಾ ಗ್ರಾಮದ ಸಮಸ್ಯೆ ಪರಿಹರಿಸಲು ಅಥವಾ ಕಚೇರಿ ಭೇಟಿಗೆ ಉಚಿತವಾಗಿ ನೋಂದಾಯಿಸಿ."
-                : "Book a consultation with our public office, share local development ideas, or report a civic issue in your ward."}
-            </p>
-
-            {/* DOUBLE PILL BUTTON (Screenshot 1 Match: Outer Ring + Red Pill) */}
-            <div className="pt-2 flex justify-center">
-              <Link
-                href="#talk-to-us"
-                className="inline-flex items-center p-1 rounded-full border-2 border-red-600/60 shadow-lg hover:border-red-600 transition-all group"
-              >
-                <span className="px-6 sm:px-8 py-3 rounded-full bg-[#b91c1c] group-hover:bg-[#991b1b] text-white text-xs sm:text-sm font-extrabold tracking-wide transition-all shadow-md flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-amber-300" />
-                  <span>{language === "kn" ? "ಕಚೇರಿ ಭೇಟಿ ನಿಗದಿಪಡಿಸಿ" : "Reserve Office Visit"}</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-            </div>
-
-            {/* Direct Phone Helpline Below Button (Screenshot 1 Match) */}
-            <div className="pt-3">
-              <a
-                href="tel:+918472250148"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800 hover:text-[#b91c1c] transition-colors"
-              >
-                <Phone className="w-4 h-4 text-[#b91c1c]" />
-                <span>Office Helpline: +91 8472 250148</span>
-              </a>
-            </div>
-
-          </div>
-
         </div>
+      )}
 
-      </div>
-    </section>
+      <Footer />
+    </main>
   );
 }
-

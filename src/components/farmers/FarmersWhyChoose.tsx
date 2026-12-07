@@ -29,7 +29,7 @@ export default function FarmersWhyChoose() {
 
           <p className="text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed">
             {language === "kn"
-              ? "ಕಲಬುರಗಿಯ ರೈತರಿಗೆ ಉತ್ತಮ ಬೆಳೆ ಬೆಳೆಯಲು ಮತ್ತು ಆರ್ಥಿಕವಾಗಿ ಬಲಿಷ್ಠ ಕೃಷಿ ಜೀವನ ಕಟ್ಟಿಕೊಳ್ಳಲು ನಾವು ಕೃಷಿ ಪರಿಣತಿ, ಪ್ರಾಯೋಗಿಕ ಪರಿಹಾರಗಳು ಮತ್ತು ಸುಸ್ಥಿರ ತಂತ್ರಜ್ಞಾನವನ್ನು ಒಗ್ಗೂಡಿಸುತ್ತೇವೆ."
+              ? "ಆಳಂದದ ರೈತರಿಗೆ ಉತ್ತಮ ಬೆಳೆ ಬೆಳೆಯಲು ಮತ್ತು ಆರ್ಥಿಕವಾಗಿ ಬಲಿಷ್ಠ ಕೃಷಿ ಜೀವನ ಕಟ್ಟಿಕೊಳ್ಳಲು ನಾವು ಕೃಷಿ ಪರಿಣತಿ, ಪ್ರಾಯೋಗಿಕ ಪರಿಹಾರಗಳು ಮತ್ತು ಸುಸ್ಥಿರ ತಂತ್ರಜ್ಞಾನವನ್ನು ಒಗ್ಗೂಡಿಸುತ್ತೇವೆ."
               : "We combine agricultural expertise, practical solutions, and sustainable methods to help farmers grow better crops and build stronger farms."}
           </p>
         </div>
@@ -74,8 +74,8 @@ export default function FarmersWhyChoose() {
                 src="/images/tur-dal-farms.jpg"
                 alt={
                   language === "kn"
-                    ? "ಕಲಬುರಗಿ ಹೊಲದಲ್ಲಿ ಸಮೃದ್ಧ ಬೆಳೆ ಪರಿಶೀಲಿಸುತ್ತಿರುವ ರೈತ"
-                    : "Kalaburagi Farmer inspecting healthy pulse crops in sunlit field"
+                    ? "ಆಳಂದ ಹೊಲದಲ್ಲಿ ಸಮೃದ್ಧ ಬೆಳೆ ಪರಿಶೀಲಿಸುತ್ತಿರುವ ರೈತ"
+                    : "Aland Farmer inspecting healthy pulse crops in sunlit field"
                 }
                 className="w-full h-full object-cover"
               />
